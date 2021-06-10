@@ -24,5 +24,8 @@ codegen/
 # Simulink autosave extension
 *.autosave
 
+# Personal test files
+test*.m
+
 # Octave session info
 octave-workspace

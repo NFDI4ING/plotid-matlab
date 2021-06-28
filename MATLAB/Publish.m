@@ -61,6 +61,7 @@ disp('Start to copy research data ...');
        disp([num2str(i),' of ',num2str(numel(figures)),' figures exported']);
    end
 %catch 
+    %warning('Plot export was not sucessful')
 %end
 
 disp(['Publishing of ', ID , ' done']);

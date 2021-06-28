@@ -1,7 +1,7 @@
-function [figs] = TagPlot(figs, prefix)
+function [figs, ID] = TagPlot(figs, prefix)
 %TagPlot adds IDs to figures
 %   The ID is placed visual on the figure window and as Tag (Property of figure)
-%   TagPlot can Tag multiple figures at once
+%   TagPlot can tag multiple figures at once
 arguments
     figs (1,:) {mustBeFigure}
     prefix (1,:) {mustBeText}= ''
@@ -13,6 +13,7 @@ end
 
 for n = 1:numel(figs)
     ID = CreateID; % Create ID
+    ID = [prefix,'-',ID]; % add Prefix
     axes = get(figs(n),'CurrentAxes'); % Axes object for text annotation
     % Limits for relative Positioning
     ylim =get(axes,'YLim');

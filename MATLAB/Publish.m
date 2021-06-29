@@ -5,15 +5,20 @@ arguments
    DataPaths
    ID (1,:) {mustBeNonzeroLengthText} % ID must be provided
    figures (1,:) {mustBeFigure} % Checks if Figures are figures
-   options
+   options.Location {mustBeMember(options.Location ,['local','server'])} = 'local' % storage path
 end
 
-ServerPath = '\\FST-220\Jans-50GB-SMB\Lemmer'; 
+switch options.Location 
+    case 'local'
+        StorPath = fullfile(pwd,'export');
+    case 'server'
+        StorPath = '\\FST-220\Jans-50GB-SMB\Lemmer'; 
+end
 FolderName = char(ID);
 
 %% Create Data-Directory
-addpath(ServerPath);
-if mkdir(fullfile(ServerPath,FolderName))
+addpath(StorPath);
+if mkdir(fullfile(StorPath,FolderName))
 else
     error('Directory could not be created - check remote path and permissions');
 end
@@ -28,7 +33,7 @@ try
     newbackup=sprintf([ID,'_script.m']);
     currentfile=strcat(FileNameAndLocation, '.m');
     % Write a Copy of the Plotting Script 
-    RemotePath = fullfile(ServerPath,FolderName, newbackup);
+    RemotePath = fullfile(StorPath,FolderName, newbackup);
     copyfile(currentfile,RemotePath);
     disp('Script sucessfully published');
 catch
@@ -36,25 +41,27 @@ catch
 end
 %% Create a copy of the research data    
 disp('Start to copy research data ...');
-%try 
-    FileNameAndLocation = DataPaths.rdata;
-    [~,~,ext] = fileparts(DataPaths.rdata); % get the extension
-    newbackup=sprintf([ID,'_data',ext]);
-        
-    % Write a Copy of the Plotting Script 
-    RemotePath = fullfile(ServerPath,FolderName, newbackup);
-    copyfile(FileNameAndLocation,RemotePath);
-    disp('Script sucessfully published'); 
-%catch
- %warning('Research data export was not sucessful')
-%end
+try 
+    for i = 1:numel(DataPaths.rdata)
+        FileNameAndLocation = DataPaths.rdata{i};
+        [~,~,ext] = fileparts(DataPaths.rdata{i}); % get the extension
+        newbackup=sprintf([ID,'_data',ext]);
+
+        % Write a Copy of the Plotting Script 
+        RemotePath = fullfile(StorPath,FolderName, newbackup);
+        copyfile(FileNameAndLocation,RemotePath);
+    end
+    disp('Research data sucessfully published'); 
+catch
+ warning('Research data export was not sucessful')
+end
 
 %% Export the Plots
 %try 
    for i=1:numel(figures)
        fig = figures(i);
        PlotName = [ID,'_plot',num2str(i)]; % Der Plotnamen
-       RemotePath = fullfile(ServerPath ,FolderName, PlotName);
+       RemotePath = fullfile(StorPath ,FolderName, PlotName);
        % Matlab figure
        savefig(fig,RemotePath);
        exportgraphics(fig,[RemotePath,'.png'],'Resolution',300);

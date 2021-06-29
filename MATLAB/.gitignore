@@ -26,6 +26,7 @@ codegen/
 
 # Personal test files
 test*.m
+export/*
 
 # Octave session info
 octave-workspace

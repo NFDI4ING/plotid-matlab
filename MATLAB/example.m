@@ -1,9 +1,11 @@
 % test skript
 clear; clc; close all;
+addpath('fcn_core','fcn_help');
 
 try
     delete testdata_2.h5;
 end
+
 ProjectID = 'JL01';
 %% Data
 % some random data
@@ -47,7 +49,7 @@ set(gca, 'TickDir', 'out', 'YLim', [0,4]);
 
 % The functions needs the file location, the location of the data and the
 % figure
-path.script = mfilename('fullpath'); % filename of the m.script
+path.script = mfilename('fullpath') % filename of the m.script
 
 % file name of the data (should be extended to handle arrays)
 path.rdata =  {dataset1,dataset2} ; % don't forget the extension

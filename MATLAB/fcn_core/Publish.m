@@ -1,11 +1,18 @@
 function Publish(DataPaths, ID, figures, options)
 %Publishes Saves Plot, Data and Measuring script 
 %   Detailed explanation goes here
+%   Location sets the storage location. local is in the current folder (an
+%   export folder will be created), server is a remote Path
+%   two Methods are implemented individual stores the data for each plot
+%   while centralized uses a data folder and uses reference links to the
+%   original data
+
 arguments
    DataPaths
    ID (1,:) {mustBeNonzeroLengthText} % ID must be provided
    figures (1,:) {mustBeFigure} % Checks if Figures are figures
    options.Location {mustBeMember(options.Location ,['local','server'])} = 'local' % storage path
+   options.Method {mustBeMember(options.Method ,['individual','centraliced'])} = 'individual'
 end
 
 switch options.Location 
@@ -39,23 +46,33 @@ try
 catch
    warning('Script export was not sucessful')
 end
-%% Create a copy of the research data    
-disp('Start to copy research data ...');
-try 
-    for i = 1:numel(DataPaths.rdata)
-        FileNameAndLocation = DataPaths.rdata{i};
-        [~,~,ext] = fileparts(DataPaths.rdata{i}); % get the extension
-        newbackup=sprintf([ID,'_data',ext]);
+%% Research data handeling
+switch options.Method
+    case 'centralized' % Work in progresss!!!
+        %check if data folder exists
+        if ~isfolder(fullfile(StorPath,'data'))
+            mkdir(fullfile(StorPath,'data'));
+        end
+        
+        
+    case 'individual'
+        % Create a copy of the research data    
+        disp('Start to copy research data ...');
+        try 
+            for i = 1:numel(DataPaths.rdata)
+                FileNameAndLocation = DataPaths.rdata{i};
+                [~,~,ext] = fileparts(DataPaths.rdata{i}); % get the extension
+                newbackup=sprintf([ID,'_data',ext]);
 
-        % Write a Copy of the Plotting Script 
-        RemotePath = fullfile(StorPath,FolderName, newbackup);
-        copyfile(FileNameAndLocation,RemotePath);
-    end
-    disp('Research data sucessfully published'); 
-catch
- warning('Research data export was not sucessful')
+                % Write a Copy 
+                RemotePath = fullfile(StorPath,FolderName, newbackup);
+                copyfile(FileNameAndLocation,RemotePath);
+            end
+            disp('Research data sucessfully published'); 
+        catch
+         warning('Research data export was not sucessful')
+        end
 end
-
 %% Export the Plots
 %try 
    for i=1:numel(figures)

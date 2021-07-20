@@ -55,5 +55,5 @@ path.script = mfilename('fullpath') % filename of the m.script
 path.rdata =  {dataset1,dataset2} ; % don't forget the extension
 
 
-Publish(path, ID, figs, 'Location', 'local')
+Publish(path, ID, figs, 'Location', 'local','Method','individual')
 

@@ -11,8 +11,15 @@ switch method
         ID = posixtime(datetime('now')); %get current Unix time
         ID = dec2hex(int32(ID)); % get it as Hex
         pause(0.5); %Pausing for unique IDs
-    otherwise
+    case 2 % random UUID from Java 128 bit
+        %Static factory to retrieve a type 4 (pseudo randomly generated) UUID.
+        % The UUID is generated using a cryptographically strong pseudo random number generator.
+        temp =  java.util.UUID.randomUUID;
+        ID = temp.toString;           
+     otherwise
         error('The requested method is not defined yet');
 end
+
+
 
 end

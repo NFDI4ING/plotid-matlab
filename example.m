@@ -41,19 +41,22 @@ hold on
 %fig(2) =figure;
 plot(x1,y1,'-r');
 set(gca, 'TickDir', 'out', 'YLim', [0,4]);
-
-% Tag the plot
+%% Tag the plot
 [figs, ID] = TagPlot(fig, ProjectID);
+
+%% call dummy function
+% a=1;
+% a = test_2(a);
 
 %% publishing
 
 % The functions needs the file location, the location of the data and the
 % figure
-path.script = mfilename('fullpath') % filename of the m.script
+path.script = mfilename('fullpath'); % filename of the m.script
 
 % file name of the data (should be extended to handle arrays)
 path.rdata =  {dataset1,dataset2} ; % don't forget the extension
 
 
-Publish(path, ID, figs, 'Location', 'local','Method','individual')
+Publish(path, ID, figs, 'Location', 'local','Method','individual','CopyUserFCN',true)
 

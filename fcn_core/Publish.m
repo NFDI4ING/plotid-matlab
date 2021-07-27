@@ -13,6 +13,7 @@ arguments
    figures (1,:) {mustBeFigure} % Checks if Figures are figures
    options.Location {mustBeMember(options.Location ,['local','server'])} = 'local' % storage path
    options.Method {mustBeMember(options.Method ,['individual','centraliced'])} = 'individual'
+   options.CopyUserFCN (1,1) {mustBeNumericOrLogical} = 'false' % should be true in realease !
 end
 
 switch options.Location 
@@ -32,20 +33,15 @@ end
 
 disp('Publishing started');
 
-%% Create a Copy of the script
+%% Create a Copy of the script and User functions
+createFileCopy({[DataPaths.script,'.m']},folderName,storPath,ID, 'script');
 
-try
-    %FileNameAndLocation=['C:\Users\Lemmer\Documents\GitLab\plot_identifier\MATLAB\test'];
-    FileNameAndLocation= DataPaths.script;
-    newbackup=sprintf([ID,'_script.m']);
-    currentfile=strcat(FileNameAndLocation, '.m');
-    % Write a Copy of the Plotting Script 
-    RemotePath = fullfile(storPath,folderName, newbackup);
-    copyfile(currentfile,RemotePath);
-    disp('Script sucessfully published');
-catch
-   warning('Script export was not sucessful')
+if options.CopyUserFCN
+   [fList,pList] = matlab.codetools.requiredFilesAndProducts(DataPaths.script);
+   fList = fList(~ismember(fList,[DataPaths.script,'.m'])); % rmv script from list
+   fList = removePltIdFiles(fList); % Do not copy files that are part of plot ID
 end
+
 %% Research data handeling
 switch options.Method
     case 'centraliced' % Work in progresss!!!
@@ -55,14 +51,16 @@ switch options.Method
         end
         % Check if the new plot is based on the original data-set    
             % copy the data(once)
-            createFileCopy(DataPaths.rdata,'data',storPath,ID);
-        % create a linked (soft) copy
-            
-        
-               
+        for i=1:numel(DataPaths.rdata)
+            if fileCompare(filename1,filename2) % identical file exists
+               createLinkedHDF5(SourceFile,storPath,ID)
+            else % no identical file exists
+               createFileCopy(DataPaths.rdata{i},'data',storPath,ID,'data');
+            end
+        end
     case 'individual'
         % Create a copy of the research data    
-        createFileCopy(DataPaths.rdata,folderName,storPath,ID);
+        createFileCopy(DataPaths.rdata,folderName,storPath,ID, 'data');
 end
 %% Export the Plots
 %try 
@@ -83,24 +81,36 @@ disp(['Publishing of ', ID , ' done']);
 
 end %function
 
-function [] = createFileCopy(filePaths,folderName,storPath,ID)
+function [] = createFileCopy(filePaths,folderName,storPath,ID,type)
 % Creates a copy of the files (can used for multiple paths in a cell array)
 % folderName is the name of the exporting folder
-    disp('Start to copy research data ...');   
+    disp(['Start to copy ', type]);  
+    
+    switch type
+        case 'data'
+            sufix = '_data';
+        case 'script'
+            sufix = '_script';
+        case 'userFcn'
+            sufix = '';
+        otherwise 
+            error([type,' is not a valid type for createFileCopy'])
+    end %switch 
+            
     try        
         for i = 1:numel(filePaths)
             FileNameAndLocation = filePaths{i};
             [~,~,ext] = fileparts(filePaths{i}); % get the extension
-            newbackup = sprintf([ID,'_data',ext]);
+            newbackup = sprintf([ID, sufix ,ext]);
 
             % Write the copied file
             RemotePath = fullfile(storPath,folderName, newbackup);
             copyfile(FileNameAndLocation,RemotePath);
         end
-        disp('Research data sucessfully published');
+        disp([type, ' sucessfully published']);
     catch
-        warning('Research data export was not sucessful')
-    end %try
+        warning([type,' export was not sucessful'])
+   end %try
 end
 
 function tf = mustBeFigure(h)

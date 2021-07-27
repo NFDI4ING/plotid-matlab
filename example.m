@@ -45,8 +45,8 @@ set(gca, 'TickDir', 'out', 'YLim', [0,4]);
 [figs, ID] = TagPlot(fig, ProjectID);
 
 %% call dummy function
-a=1;
-a = test_2(a);
+% a=1;
+% a = test_2(a);
 
 %% publishing
 

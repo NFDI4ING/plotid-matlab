@@ -33,7 +33,7 @@ end
 
 disp('Publishing started');
 
-%% Create a Copy of the script and User functions
+%% Create a Copy of the script and User functions(optional)
 createFileCopy({[DataPaths.script,'.m']},folderName,storPath,ID, 'script');
 
 if options.CopyUserFCN
@@ -52,12 +52,15 @@ switch options.Method
         %check if data folder exists
         if ~isfolder(fullfile(storPath,'data'))
             mkdir(fullfile(storPath,'data'));
+        else %list all files
+            fList = dir(fullfile(storPath,'data', '**\*.*'));  %get list of files and folders in any subfolder
+            fList = fList(~[fList.isdir]);  %remove folders from list
         end
         % Check if the new plot is based on the original data-set    
             % copy the data(once)
         for i=1:numel(DataPaths.rdata)
-            if fileCompare(filename1,filename2) % identical file exists
-               createLinkedHDF5(SourceFile,storPath,ID)
+            if fileCompare(DataPaths.rdata{i},{fList.name}) % identical file exists
+               createLinkedHDF5(DataPaths.rdata{i},storPath,ID)
             else % no identical file exists
                createFileCopy(DataPaths.rdata{i},'data',storPath,ID,'data');
             end

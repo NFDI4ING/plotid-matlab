@@ -20,6 +20,4 @@ switch method
         error('The requested method is not defined yet');
 end
 
-
-
 end

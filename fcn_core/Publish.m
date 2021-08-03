@@ -58,11 +58,14 @@ switch options.Method
         end
         % Check if the new plot is based on the original data-set    
             % copy the data(once)
-        for i=1:numel(DataPaths.rdata)
-            if fileCompare(DataPaths.rdata{i},{fList.name}) % identical file exists
-               createLinkedHDF5(DataPaths.rdata{i},storPath,ID)
+        for i=1:numel(DataPaths.rdata)            
+            % check if identical file exists (status = 1)
+            [status, id] = fileCompare(DataPaths.rdata{i},fList);
+            if status
+               sourcePath = fullfile(fList(id).folder, fList(id).name);
+               createLinkedHDF5(sourcePath,storPath,ID);
             else % no identical file exists
-               createFileCopy(DataPaths.rdata{i},'data',storPath,ID,'data');
+               createFileCopy(DataPaths.rdata,'data',storPath,ID,'dataCentral');
             end
         end
     case 'individual'
@@ -93,7 +96,7 @@ function [] = createFileCopy(filePaths,folderName,storPath,ID,type)
 % folderName is the name of the exporting folder
     disp(['Start to copy ', type]);  
             
-    try        
+%     try        
         for i = 1:numel(filePaths)
             FileNameAndLocation = filePaths{i};
             [~,name,ext] = fileparts(filePaths{i}); % get the extension
@@ -102,6 +105,9 @@ function [] = createFileCopy(filePaths,folderName,storPath,ID,type)
                 case 'data'
                     sufix = '_data';
                     newfile = sprintf([ID, sufix, '_' , num2str(i) ,ext]);
+                case 'dataCentral'
+                    %keep original name
+                    newfile = sprintf([name,ext]);
                 case 'script'
                     sufix = '_script';
                     newfile = sprintf([ID, sufix ,ext]);
@@ -117,9 +123,9 @@ function [] = createFileCopy(filePaths,folderName,storPath,ID,type)
             copyfile(FileNameAndLocation,RemotePath);
         end
         disp([type, ' sucessfully published']);
-    catch
-        warning([type,' export was not sucessful'])
-   end %try
+%     catch
+%         warning([type,' export was not sucessful'])
+%    end %try
 end
 
 function tf = mustBeFigure(h)

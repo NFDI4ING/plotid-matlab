@@ -44,9 +44,9 @@ set(gca, 'TickDir', 'out', 'YLim', [0,4]);
 %% Tag the plot
 [figs, ID] = TagPlot(fig, ProjectID);
 
-%% call dummy function
-% a=1;
-% a = test_2(a);
+%% call a dummy function
+a=1;
+a = example_fcn(a);
 
 %% publishing
 
@@ -54,17 +54,18 @@ set(gca, 'TickDir', 'out', 'YLim', [0,4]);
 % figure
 path.script = mfilename('fullpath'); % filename of the m.script
 
-% file name of the data (should be extended to handle arrays)
+% file name of the data
 path.rdata =  {dataset1,dataset2} ; % don't forget the extension
 
+Publish(path, ID, figs, 'Location', 'local','Method','individual')
 
-Publish(path, ID, figs, 'Location', 'local','Method','centraliced','CopyUserFCN',true)
-
-% Second Plot to test centralized method
-
-fig(2) =figure;
-plot(x,y,'-k');
-hold on
-plot(x1,y1,'-r');
-
-Publish(path, ID, figs, 'Location', 'local','Method','centraliced','CopyUserFCN',true)
+%% Second Plot with identical data to test centralized method
+% 
+% fig2 =figure;
+% plot(x,y,'-k');
+% hold on
+% plot(x1,y1,'-r');
+% 
+% [fig2, ID] = TagPlot(fig2, ProjectID);
+% 
+% Publish(path, ID, fig2, 'Location', 'local','Method','centraliced')

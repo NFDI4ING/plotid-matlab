@@ -13,7 +13,7 @@ arguments
    figures (1,:) {mustBeFigure} % Checks if Figures are figures
    options.Location {mustBeMember(options.Location ,['local','server'])} = 'local' % storage path
    options.Method {mustBeMember(options.Method ,['individual','centraliced'])} = 'individual'
-   options.CopyUserFCN (1,1) {mustBeNumericOrLogical} = 'false' % should be true in realease !
+   options.CopyUserFCN (1,1) {mustBeNumericOrLogical} = true 
 end
 
 switch options.Location 
@@ -52,17 +52,19 @@ switch options.Method
         %check if data folder exists
         if ~isfolder(fullfile(storPath,'data'))
             mkdir(fullfile(storPath,'data'));
-        else %list all files
-            fList = dir(fullfile(storPath,'data', '**\*.*'));  %get list of files and folders in any subfolder
-            fList = fList(~[fList.isdir]);  %remove folders from list
         end
+        %list all files
+        fList = dir(fullfile(storPath,'data', '**\*.*'));  %get list of files and folders in any subfolder
+        fList = fList(~[fList.isdir]);  %remove folders from list
+        fList = struct2table(fList);
+        
         % Check if the new plot is based on the original data-set    
             % copy the data(once)
         for i=1:numel(DataPaths.rdata)            
             % check if identical file exists (status = 1)
-            [status, id] = fileCompare(DataPaths.rdata{i},fList);
+            [status, idx] = fileCompare(DataPaths.rdata{i},fList);
             if status
-               sourcePath = fullfile(fList(id).folder, fList(id).name);
+               sourcePath = fList.name{idx};
                createLinkedHDF5(sourcePath,storPath,ID);
             else % no identical file exists
                createFileCopy(DataPaths.rdata,'data',storPath,ID,'dataCentral');
@@ -87,14 +89,14 @@ end
     %warning('Plot export was not sucessful')
 %end
 
-disp(['Publishing of ', ID , ' done']);
+disp(['publishing of ', ID , ' done']);
 
 end %function
 
 function [] = createFileCopy(filePaths,folderName,storPath,ID,type)
 % Creates a copy of the files (can used for multiple paths in a cell array)
 % folderName is the name of the exporting folder
-    disp(['Start to copy ', type]);  
+    disp(['start to copy ', type]);  
             
 %     try        
         for i = 1:numel(filePaths)

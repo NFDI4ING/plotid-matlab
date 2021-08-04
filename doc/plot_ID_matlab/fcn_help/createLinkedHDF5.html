@@ -1,0 +1,68 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+                "http://www.w3.org/TR/REC-html40/loose.dtd">
+<html>
+<head>
+  <title>Description of createLinkedHDF5</title>
+  <meta name="keywords" content="createLinkedHDF5">
+  <meta name="description" content="createLinkedHDF5 creates a HDF file that references the Sourcefile">
+  <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+  <meta name="generator" content="m2html &copy; 2005 Guillaume Flandin">
+  <meta name="robots" content="index, follow">
+  <link type="text/css" rel="stylesheet" href="../../m2html.css">
+  <script type="text/javascript">
+    if (top.frames.length == 0) { top.location = "../../index.html"; };
+  </script>
+</head>
+<body>
+<a name="_top"></a>
+<!-- ../menu.html plot_ID_matlab --><!-- menu.html fcn_help -->
+<h1>createLinkedHDF5
+</h1>
+
+<h2><a name="_name"></a>PURPOSE <a href="#_top"><img alt="^" border="0" src="../../up.png"></a></h2>
+<div class="box"><strong>createLinkedHDF5 creates a HDF file that references the Sourcefile</strong></div>
+
+<h2><a name="_synopsis"></a>SYNOPSIS <a href="#_top"><img alt="^" border="0" src="../../up.png"></a></h2>
+<div class="box"><strong>function [status] = createLinkedHDF5(SourceFile,TargetPath,ID) </strong></div>
+
+<h2><a name="_description"></a>DESCRIPTION <a href="#_top"><img alt="^" border="0" src="../../up.png"></a></h2>
+<div class="fragment"><pre class="comment">createLinkedHDF5 creates a HDF file that references the Sourcefile
+   TargetPath is the STorage Location, ID the Foldername
+   Status returns true if the function was sucessfull</pre></div>
+
+<!-- crossreference -->
+<h2><a name="_cross"></a>CROSS-REFERENCE INFORMATION <a href="#_top"><img alt="^" border="0" src="../../up.png"></a></h2>
+This function calls:
+<ul style="list-style-image:url(../../matlabicon.gif)">
+</ul>
+This function is called by:
+<ul style="list-style-image:url(../../matlabicon.gif)">
+<li><a href="../../plot_ID_matlab/fcn_core/Publish.html" class="code" title="function Publish(DataPaths, ID, figures, options)">Publish</a>	Publishes Saves Plot, Data and Measuring script</li></ul>
+<!-- crossreference -->
+
+
+
+<h2><a name="_source"></a>SOURCE CODE <a href="#_top"><img alt="^" border="0" src="../../up.png"></a></h2>
+<div class="fragment"><pre>0001 <a name="_sub0" href="#_subfunctions" class="code">function [status] = createLinkedHDF5(SourceFile,TargetPath,ID)</a>
+0002 <span class="comment">%createLinkedHDF5 creates a HDF file that references the Sourcefile</span>
+0003 <span class="comment">%   TargetPath is the STorage Location, ID the Foldername</span>
+0004 <span class="comment">%   Status returns true if the function was sucessfull</span>
+0005 
+0006 plist_id = <span class="string">'H5P_DEFAULT'</span>;
+0007 
+0008 <span class="comment">% try</span>
+0009     fid = H5F.create(fullfile(TargetPath,ID,[ID,<span class="string">'_data.h5'</span>]));
+0010     <span class="comment">%create External Link to Sourcefile in the Group linkToExternal</span>
+0011     H5L.create_external([<span class="string">'..\data\'</span>,SourceFile],<span class="string">'/'</span>,fid, SourceFile ,plist_id,plist_id);
+0012     H5F.close(fid);
+0013     status = 1;
+0014 <span class="comment">% catch</span>
+0015 <span class="comment">%     warning('No linked HDF file was created');</span>
+0016 <span class="comment">%     status = 0;</span>
+0017 <span class="comment">% end</span>
+0018 
+0019 <span class="keyword">end</span>
+0020</pre></div>
+<hr><address>Generated on Tue 03-Aug-2021 18:32:18 by <strong><a href="http://www.artefact.tk/software/matlab/m2html/" target="_parent">m2html</a></strong> &copy; 2005</address>
+</body>
+</html>

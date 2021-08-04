@@ -1,0 +1,8 @@
+/* Created by mdot for Matlab */
+digraph m2html {
+
+  FileCompare [URL="FileCompare.html"];
+  FriendlyID [URL="FriendlyID.html"];
+  createLinkedHDF5 [URL="createLinkedHDF5.html"];
+  removePltIdFiles [URL="removePltIdFiles.html"];
+}

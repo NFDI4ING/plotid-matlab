@@ -1,0 +1,71 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+                "http://www.w3.org/TR/REC-html40/loose.dtd">
+<html>
+<head>
+  <title>Description of CreateID</title>
+  <meta name="keywords" content="CreateID">
+  <meta name="description" content="CreateID Creates an Identifier (char)">
+  <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+  <meta name="generator" content="m2html &copy; 2005 Guillaume Flandin">
+  <meta name="robots" content="index, follow">
+  <link type="text/css" rel="stylesheet" href="../../m2html.css">
+  <script type="text/javascript">
+    if (top.frames.length == 0) { top.location = "../../index.html"; };
+  </script>
+</head>
+<body>
+<a name="_top"></a>
+<!-- ../menu.html plot_ID_matlab --><!-- menu.html fcn_core -->
+<h1>CreateID
+</h1>
+
+<h2><a name="_name"></a>PURPOSE <a href="#_top"><img alt="^" border="0" src="../../up.png"></a></h2>
+<div class="box"><strong>CreateID Creates an Identifier (char)</strong></div>
+
+<h2><a name="_synopsis"></a>SYNOPSIS <a href="#_top"><img alt="^" border="0" src="../../up.png"></a></h2>
+<div class="box"><strong>function [ID] = CreateID(method) </strong></div>
+
+<h2><a name="_description"></a>DESCRIPTION <a href="#_top"><img alt="^" border="0" src="../../up.png"></a></h2>
+<div class="fragment"><pre class="comment">CreateID Creates an Identifier (char)
+   Creates an (sometimes unique) identifier based on the selected method
+   if no method is selected method 1 will be the default method</pre></div>
+
+<!-- crossreference -->
+<h2><a name="_cross"></a>CROSS-REFERENCE INFORMATION <a href="#_top"><img alt="^" border="0" src="../../up.png"></a></h2>
+This function calls:
+<ul style="list-style-image:url(../../matlabicon.gif)">
+</ul>
+This function is called by:
+<ul style="list-style-image:url(../../matlabicon.gif)">
+<li><a href="TagPlot.html" class="code" title="function [figs, ID] = TagPlot(figs, prefix)">TagPlot</a>	TagPlot adds IDs to figures</li></ul>
+<!-- crossreference -->
+
+
+
+<h2><a name="_source"></a>SOURCE CODE <a href="#_top"><img alt="^" border="0" src="../../up.png"></a></h2>
+<div class="fragment"><pre>0001 <a name="_sub0" href="#_subfunctions" class="code">function [ID] = CreateID(method)</a>
+0002 <span class="comment">%CreateID Creates an Identifier (char)</span>
+0003 <span class="comment">%   Creates an (sometimes unique) identifier based on the selected method</span>
+0004 <span class="comment">%   if no method is selected method 1 will be the default method</span>
+0005 arguments
+0006     method (1,1) {mustBeNumeric} = 1
+0007 <span class="keyword">end</span>
+0008 
+0009 <span class="keyword">switch</span> method 
+0010     <span class="keyword">case</span> 1 <span class="comment">% UNIX Time in seconds as HEX</span>
+0011         ID = posixtime(datetime(<span class="string">'now'</span>)); <span class="comment">%get current Unix time</span>
+0012         ID = dec2hex(int32(ID)); <span class="comment">% get it as Hex</span>
+0013         pause(0.5); <span class="comment">%Pausing for unique IDs</span>
+0014     <span class="keyword">case</span> 2 <span class="comment">% random UUID from Java 128 bit</span>
+0015         <span class="comment">%Static factory to retrieve a type 4 (pseudo randomly generated) UUID.</span>
+0016         <span class="comment">% The UUID is generated using a cryptographically strong pseudo random number generator.</span>
+0017         temp =  java.util.UUID.randomUUID;
+0018         ID = temp.toString;           
+0019      <span class="keyword">otherwise</span>
+0020         error(<span class="string">'The requested method is not defined yet'</span>);
+0021 <span class="keyword">end</span>
+0022 
+0023 <span class="keyword">end</span></pre></div>
+<hr><address>Generated on Tue 03-Aug-2021 18:32:18 by <strong><a href="http://www.artefact.tk/software/matlab/m2html/" target="_parent">m2html</a></strong> &copy; 2005</address>
+</body>
+</html>

@@ -1,0 +1,8 @@
+/* Created by mdot for Matlab */
+digraph m2html {
+  TagPlot -> CreateID;
+
+  CreateID [URL="CreateID.html"];
+  Publish [URL="Publish.html"];
+  TagPlot [URL="TagPlot.html"];
+}

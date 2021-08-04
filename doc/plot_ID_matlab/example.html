@@ -1,0 +1,118 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+                "http://www.w3.org/TR/REC-html40/loose.dtd">
+<html>
+<head>
+  <title>Description of example</title>
+  <meta name="keywords" content="example">
+  <meta name="description" content="test skript">
+  <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+  <meta name="generator" content="m2html &copy; 2005 Guillaume Flandin">
+  <meta name="robots" content="index, follow">
+  <link type="text/css" rel="stylesheet" href="../m2html.css">
+  <script type="text/javascript">
+    if (top.frames.length == 0) { top.location = "../index.html"; };
+  </script>
+</head>
+<body>
+<a name="_top"></a>
+<!-- menu.html plot_ID_matlab -->
+<h1>example
+</h1>
+
+<h2><a name="_name"></a>PURPOSE <a href="#_top"><img alt="^" border="0" src="../up.png"></a></h2>
+<div class="box"><strong>test skript</strong></div>
+
+<h2><a name="_synopsis"></a>SYNOPSIS <a href="#_top"><img alt="^" border="0" src="../up.png"></a></h2>
+<div class="box"><strong>This is a script file. </strong></div>
+
+<h2><a name="_description"></a>DESCRIPTION <a href="#_top"><img alt="^" border="0" src="../up.png"></a></h2>
+<div class="fragment"><pre class="comment"> test skript</pre></div>
+
+<!-- crossreference -->
+<h2><a name="_cross"></a>CROSS-REFERENCE INFORMATION <a href="#_top"><img alt="^" border="0" src="../up.png"></a></h2>
+This function calls:
+<ul style="list-style-image:url(../matlabicon.gif)">
+<li><a href="example_fcn.html" class="code" title="function [outputArg1] = example_fcn(inputArg1)">example_fcn</a>	TEST_2 just a dummy function</li><li><a href="../plot_ID_matlab/fcn_core/Publish.html" class="code" title="function Publish(DataPaths, ID, figures, options)">Publish</a>	Publishes Saves Plot, Data and Measuring script</li><li><a href="../plot_ID_matlab/fcn_core/TagPlot.html" class="code" title="function [figs, ID] = TagPlot(figs, prefix)">TagPlot</a>	TagPlot adds IDs to figures</li></ul>
+This function is called by:
+<ul style="list-style-image:url(../matlabicon.gif)">
+</ul>
+<!-- crossreference -->
+
+
+
+<h2><a name="_source"></a>SOURCE CODE <a href="#_top"><img alt="^" border="0" src="../up.png"></a></h2>
+<div class="fragment"><pre>0001 <span class="comment">% test skript</span>
+0002 clear; clc; close all;
+0003 addpath(<span class="string">'fcn_core'</span>,<span class="string">'fcn_help'</span>);
+0004 addpath(<span class="string">'CI_files'</span>); <span class="comment">% Test scripts</span>
+0005 
+0006 <span class="keyword">try</span>
+0007     delete testdata_2.h5;
+0008 <span class="keyword">end</span>
+0009 
+0010 ProjectID = <span class="string">'JL01'</span>;
+0011 <span class="comment">%% Data</span>
+0012 <span class="comment">% some random data</span>
+0013 
+0014 x = linspace(0,7);
+0015 y = rand(1,100)+2;
+0016 dataset1 = <span class="string">'test_data.mat'</span>;
+0017 save(<span class="string">'test_data.mat'</span>,<span class="string">'x'</span>,<span class="string">'y'</span>);
+0018 
+0019 
+0020 <span class="comment">% some data as .h5</span>
+0021 x1 = linspace(0,2*pi);
+0022 y1 = sin(x1)+2;
+0023 
+0024 <span class="comment">% define file path &amp; name</span>
+0025 fpath = &quot;./testdata_2.h5&quot;;
+0026 dataset2 = <span class="string">'testdata_2.h5'</span>;
+0027 
+0028 <span class="comment">% create hdf5 file and dataset &gt; write data to hdf5 file / dataset</span>
+0029 h5create(fpath, &quot;/x1&quot;, size(x1), &quot;Datatype&quot;, class(x1))
+0030 h5create(fpath, &quot;/y1&quot;, size(y1), &quot;Datatype&quot;, class(y1))
+0031 h5write(fpath, &quot;/x1&quot;, x1)
+0032 h5write(fpath, &quot;/y1&quot;, y1)
+0033 
+0034 <span class="comment">%% Plotting</span>
+0035 
+0036 fig(1) =figure;
+0037 plot(x,y,<span class="string">'-k'</span>);
+0038 box off
+0039 set(gca, <span class="string">'TickDir'</span>, <span class="string">'out'</span>, <span class="string">'YLim'</span>, [0,4]);
+0040 
+0041 hold on
+0042 <span class="comment">%fig(2) =figure;</span>
+0043 plot(x1,y1,<span class="string">'-r'</span>);
+0044 set(gca, <span class="string">'TickDir'</span>, <span class="string">'out'</span>, <span class="string">'YLim'</span>, [0,4]);
+0045 <span class="comment">%% Tag the plot</span>
+0046 [figs, ID] = <a href="../plot_ID_matlab/fcn_core/TagPlot.html" class="code" title="function [figs, ID] = TagPlot(figs, prefix)">TagPlot</a>(fig, ProjectID);
+0047 
+0048 <span class="comment">%% call a dummy function</span>
+0049 a=1;
+0050 a = <a href="example_fcn.html" class="code" title="function [outputArg1] = example_fcn(inputArg1)">example_fcn</a>(a);
+0051 
+0052 <span class="comment">%% publishing</span>
+0053 
+0054 <span class="comment">% The functions needs the file location, the location of the data and the</span>
+0055 <span class="comment">% figure</span>
+0056 path.script = mfilename(<span class="string">'fullpath'</span>); <span class="comment">% filename of the m.script</span>
+0057 
+0058 <span class="comment">% file name of the data</span>
+0059 path.rdata =  {dataset1,dataset2} ; <span class="comment">% don't forget the extension</span>
+0060 
+0061 <a href="../plot_ID_matlab/fcn_core/Publish.html" class="code" title="function Publish(DataPaths, ID, figures, options)">Publish</a>(path, ID, figs, <span class="string">'Location'</span>, <span class="string">'local'</span>,<span class="string">'Method'</span>,<span class="string">'individual'</span>)
+0062 
+0063 <span class="comment">%% Second Plot with identical data to test centralized method</span>
+0064 <span class="comment">%</span>
+0065 <span class="comment">% fig2 =figure;</span>
+0066 <span class="comment">% plot(x,y,'-k');</span>
+0067 <span class="comment">% hold on</span>
+0068 <span class="comment">% plot(x1,y1,'-r');</span>
+0069 <span class="comment">%</span>
+0070 <span class="comment">% [fig2, ID] = TagPlot(fig2, ProjectID);</span>
+0071 <span class="comment">%</span>
+0072 <span class="comment">% Publish(path, ID, fig2, 'Location', 'local','Method','centraliced')</span></pre></div>
+<hr><address>Generated on Tue 03-Aug-2021 18:32:18 by <strong><a href="http://www.artefact.tk/software/matlab/m2html/" target="_parent">m2html</a></strong> &copy; 2005</address>
+</body>
+</html>

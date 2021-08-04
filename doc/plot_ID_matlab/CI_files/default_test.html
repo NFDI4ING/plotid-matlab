@@ -1,0 +1,113 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+                "http://www.w3.org/TR/REC-html40/loose.dtd">
+<html>
+<head>
+  <title>Description of default_test</title>
+  <meta name="keywords" content="default_test">
+  <meta name="description" content="UNTITLED2 This is a simple test if Plot ID works for the default settings">
+  <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+  <meta name="generator" content="m2html &copy; 2005 Guillaume Flandin">
+  <meta name="robots" content="index, follow">
+  <link type="text/css" rel="stylesheet" href="../../m2html.css">
+  <script type="text/javascript">
+    if (top.frames.length == 0) { top.location = "../../index.html"; };
+  </script>
+</head>
+<body>
+<a name="_top"></a>
+<!-- ../menu.html plot_ID_matlab --><!-- menu.html CI_files -->
+<h1>default_test
+</h1>
+
+<h2><a name="_name"></a>PURPOSE <a href="#_top"><img alt="^" border="0" src="../../up.png"></a></h2>
+<div class="box"><strong>UNTITLED2 This is a simple test if Plot ID works for the default settings</strong></div>
+
+<h2><a name="_synopsis"></a>SYNOPSIS <a href="#_top"><img alt="^" border="0" src="../../up.png"></a></h2>
+<div class="box"><strong>function [result] = default_test() </strong></div>
+
+<h2><a name="_description"></a>DESCRIPTION <a href="#_top"><img alt="^" border="0" src="../../up.png"></a></h2>
+<div class="fragment"><pre class="comment">UNTITLED2 This is a simple test if Plot ID works for the default settings
+   Detailed explanation goes here</pre></div>
+
+<!-- crossreference -->
+<h2><a name="_cross"></a>CROSS-REFERENCE INFORMATION <a href="#_top"><img alt="^" border="0" src="../../up.png"></a></h2>
+This function calls:
+<ul style="list-style-image:url(../../matlabicon.gif)">
+<li><a href="../../plot_ID_matlab/example_fcn.html" class="code" title="function [outputArg1] = example_fcn(inputArg1)">example_fcn</a>	TEST_2 just a dummy function</li><li><a href="../../plot_ID_matlab/fcn_core/Publish.html" class="code" title="function Publish(DataPaths, ID, figures, options)">Publish</a>	Publishes Saves Plot, Data and Measuring script</li><li><a href="../../plot_ID_matlab/fcn_core/TagPlot.html" class="code" title="function [figs, ID] = TagPlot(figs, prefix)">TagPlot</a>	TagPlot adds IDs to figures</li></ul>
+This function is called by:
+<ul style="list-style-image:url(../../matlabicon.gif)">
+</ul>
+<!-- crossreference -->
+
+
+
+<h2><a name="_source"></a>SOURCE CODE <a href="#_top"><img alt="^" border="0" src="../../up.png"></a></h2>
+<div class="fragment"><pre>0001 <a name="_sub0" href="#_subfunctions" class="code">function [result] = default_test()</a>
+0002 <span class="comment">%UNTITLED2 This is a simple test if Plot ID works for the default settings</span>
+0003 <span class="comment">%   Detailed explanation goes here</span>
+0004 
+0005 clear; clc; close all;
+0006 addpath(<span class="string">'./fcn_core'</span>,<span class="string">'./fcn_help'</span>);
+0007 
+0008 ProjectID = <span class="string">'Test01'</span>;
+0009 <span class="comment">%% Data</span>
+0010 <span class="comment">% some random data</span>
+0011 x = linspace(0,7);
+0012 y = rand(1,100)+2;
+0013 dataset1 = <span class="string">'test_data.mat'</span>;
+0014 save(<span class="string">'CI_files/test_data.mat'</span>,<span class="string">'x'</span>,<span class="string">'y'</span>);
+0015 <span class="comment">% some data as .h5</span>
+0016 x1 = linspace(0,2*pi);
+0017 y1 = sin(x1)+2;
+0018 
+0019 <span class="comment">% define file path &amp; name</span>
+0020 fpath = &quot;CI_files/testdata_2.h5&quot;;
+0021 dataset2 = <span class="string">'testdata_2.h5'</span>;
+0022 
+0023 <span class="comment">% create hdf5 file and dataset &gt; write data to hdf5 file / dataset</span>
+0024 h5create(fpath, &quot;/x1&quot;, size(x1), &quot;Datatype&quot;, class(x1))
+0025 h5create(fpath, &quot;/y1&quot;, size(y1), &quot;Datatype&quot;, class(y1))
+0026 h5write(fpath, &quot;/x1&quot;, x1)
+0027 h5write(fpath, &quot;/y1&quot;, y1)
+0028 
+0029 <span class="comment">%% Plotting</span>
+0030 
+0031 fig(1) =figure(<span class="string">'visible'</span>,<span class="string">'off'</span>);
+0032 plot(x,y,<span class="string">'-k'</span>);
+0033 hold on
+0034 plot(x1,y1,<span class="string">'-r'</span>);
+0035 
+0036 <span class="comment">%% Tag the plot</span>
+0037 <span class="keyword">try</span>
+0038     [figs, ID] = <a href="../../plot_ID_matlab/fcn_core/TagPlot.html" class="code" title="function [figs, ID] = TagPlot(figs, prefix)">TagPlot</a>(fig, ProjectID);
+0039 
+0040     <span class="comment">%% call a dummy function</span>
+0041     a=1;
+0042     a = <a href="../../plot_ID_matlab/example_fcn.html" class="code" title="function [outputArg1] = example_fcn(inputArg1)">example_fcn</a>(a);
+0043 
+0044     <span class="comment">%% publishing</span>
+0045 
+0046     <span class="comment">% The functions needs the file location, the location of the data and the</span>
+0047     <span class="comment">% figure</span>
+0048     path.script = mfilename(<span class="string">'fullpath'</span>); <span class="comment">% filename of the m.script</span>
+0049 
+0050     <span class="comment">% file name of the data</span>
+0051     path.rdata =  {dataset1,dataset2} ; <span class="comment">% don't forget the extension</span>
+0052 
+0053     <a href="../../plot_ID_matlab/fcn_core/Publish.html" class="code" title="function Publish(DataPaths, ID, figures, options)">Publish</a>(path, ID, figs, <span class="string">'Location'</span>, <span class="string">'CI-Test'</span>)
+0054     
+0055     <span class="comment">% clean up</span>
+0056     delete CI_files/export/* CI_files/*.mat CI_files/*.h5 
+0057     rmdir(<span class="string">'CI_files/export'</span>,<span class="string">'s'</span>); 
+0058     result = true;
+0059     clc;
+0060 <span class="keyword">catch</span>
+0061     result = false;
+0062     warning(<span class="string">'simple_test failed'</span>);
+0063 <span class="keyword">end</span>
+0064 
+0065 <span class="keyword">end</span>
+0066</pre></div>
+<hr><address>Generated on Tue 03-Aug-2021 18:32:18 by <strong><a href="http://www.artefact.tk/software/matlab/m2html/" target="_parent">m2html</a></strong> &copy; 2005</address>
+</body>
+</html>

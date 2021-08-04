@@ -1,0 +1,23 @@
+/* Created by mdot for Matlab */
+digraph m2html {
+  default_test -> example_fcn;
+  default_test -> Publish;
+  default_test -> TagPlot;
+  example -> example_fcn;
+  example -> Publish;
+  example -> TagPlot;
+  Publish -> createLinkedHDF5;
+  Publish -> removePltIdFiles;
+  TagPlot -> CreateID;
+
+  default_test [URL="plot_ID_matlab/CI_files/default_test.html"];
+  example [URL="plot_ID_matlab/example.html"];
+  example_fcn [URL="plot_ID_matlab/example_fcn.html"];
+  CreateID [URL="plot_ID_matlab/fcn_core/CreateID.html"];
+  Publish [URL="plot_ID_matlab/fcn_core/Publish.html"];
+  TagPlot [URL="plot_ID_matlab/fcn_core/TagPlot.html"];
+  FileCompare [URL="plot_ID_matlab/fcn_help/FileCompare.html"];
+  FriendlyID [URL="plot_ID_matlab/fcn_help/FriendlyID.html"];
+  createLinkedHDF5 [URL="plot_ID_matlab/fcn_help/createLinkedHDF5.html"];
+  removePltIdFiles [URL="plot_ID_matlab/fcn_help/removePltIdFiles.html"];
+}

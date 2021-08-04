@@ -1,0 +1,67 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+                "http://www.w3.org/TR/REC-html40/loose.dtd">
+<html>
+<head>
+  <title>Description of removePltIdFiles</title>
+  <meta name="keywords" content="removePltIdFiles">
+  <meta name="description" content="removePltIdFiles removes functions that are part of PlotID out of flist">
+  <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+  <meta name="generator" content="m2html &copy; 2005 Guillaume Flandin">
+  <meta name="robots" content="index, follow">
+  <link type="text/css" rel="stylesheet" href="../../m2html.css">
+  <script type="text/javascript">
+    if (top.frames.length == 0) { top.location = "../../index.html"; };
+  </script>
+</head>
+<body>
+<a name="_top"></a>
+<!-- ../menu.html plot_ID_matlab --><!-- menu.html fcn_help -->
+<h1>removePltIdFiles
+</h1>
+
+<h2><a name="_name"></a>PURPOSE <a href="#_top"><img alt="^" border="0" src="../../up.png"></a></h2>
+<div class="box"><strong>removePltIdFiles removes functions that are part of PlotID out of flist</strong></div>
+
+<h2><a name="_synopsis"></a>SYNOPSIS <a href="#_top"><img alt="^" border="0" src="../../up.png"></a></h2>
+<div class="box"><strong>function [fListClean] = removePltIdFiles(fList) </strong></div>
+
+<h2><a name="_description"></a>DESCRIPTION <a href="#_top"><img alt="^" border="0" src="../../up.png"></a></h2>
+<div class="fragment"><pre class="comment">removePltIdFiles removes functions that are part of PlotID out of flist
+   Detailed explanation goes here
+addpath('..\fcn_core');</pre></div>
+
+<!-- crossreference -->
+<h2><a name="_cross"></a>CROSS-REFERENCE INFORMATION <a href="#_top"><img alt="^" border="0" src="../../up.png"></a></h2>
+This function calls:
+<ul style="list-style-image:url(../../matlabicon.gif)">
+</ul>
+This function is called by:
+<ul style="list-style-image:url(../../matlabicon.gif)">
+<li><a href="../../plot_ID_matlab/fcn_core/Publish.html" class="code" title="function Publish(DataPaths, ID, figures, options)">Publish</a>	Publishes Saves Plot, Data and Measuring script</li></ul>
+<!-- crossreference -->
+
+
+
+<h2><a name="_source"></a>SOURCE CODE <a href="#_top"><img alt="^" border="0" src="../../up.png"></a></h2>
+<div class="fragment"><pre>0001 <a name="_sub0" href="#_subfunctions" class="code">function [fListClean] = removePltIdFiles(fList)</a>
+0002 <span class="comment">%removePltIdFiles removes functions that are part of PlotID out of flist</span>
+0003 <span class="comment">%   Detailed explanation goes here</span>
+0004 <span class="comment">%addpath('..\fcn_core');</span>
+0005 
+0006 [~,names,ext] = fileparts(fList);
+0007 names = strcat(names, ext); <span class="comment">% add ext for comparison</span>
+0008 
+0009 <span class="comment">% Get a list of all .m files that are part of Plot id</span>
+0010 PltID_flist = struct2table([dir(<span class="string">'fcn_help'</span>); dir(<span class="string">'fcn_core'</span>)]); <span class="comment">%get list of files</span>
+0011 [~,~,PltID_flist.ext(:)] = fileparts(PltID_flist.name(:)); <span class="comment">% add ext column</span>
+0012 
+0013 PltID_flist = PltID_flist(strcmp(PltID_flist.ext,<span class="string">'.m'</span>),:);
+0014 
+0015 <span class="comment">% Comparison and filter</span>
+0016 fListClean = fList(~ismember(names,PltID_flist.name));
+0017 
+0018 <span class="keyword">end</span>
+0019</pre></div>
+<hr><address>Generated on Tue 03-Aug-2021 18:32:18 by <strong><a href="http://www.artefact.tk/software/matlab/m2html/" target="_parent">m2html</a></strong> &copy; 2005</address>
+</body>
+</html>

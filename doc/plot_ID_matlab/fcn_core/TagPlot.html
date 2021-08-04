@@ -1,0 +1,82 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+                "http://www.w3.org/TR/REC-html40/loose.dtd">
+<html>
+<head>
+  <title>Description of TagPlot</title>
+  <meta name="keywords" content="TagPlot">
+  <meta name="description" content="TagPlot adds IDs to figures">
+  <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+  <meta name="generator" content="m2html &copy; 2005 Guillaume Flandin">
+  <meta name="robots" content="index, follow">
+  <link type="text/css" rel="stylesheet" href="../../m2html.css">
+  <script type="text/javascript">
+    if (top.frames.length == 0) { top.location = "../../index.html"; };
+  </script>
+</head>
+<body>
+<a name="_top"></a>
+<!-- ../menu.html plot_ID_matlab --><!-- menu.html fcn_core -->
+<h1>TagPlot
+</h1>
+
+<h2><a name="_name"></a>PURPOSE <a href="#_top"><img alt="^" border="0" src="../../up.png"></a></h2>
+<div class="box"><strong>TagPlot adds IDs to figures</strong></div>
+
+<h2><a name="_synopsis"></a>SYNOPSIS <a href="#_top"><img alt="^" border="0" src="../../up.png"></a></h2>
+<div class="box"><strong>function [figs, ID] = TagPlot(figs, prefix) </strong></div>
+
+<h2><a name="_description"></a>DESCRIPTION <a href="#_top"><img alt="^" border="0" src="../../up.png"></a></h2>
+<div class="fragment"><pre class="comment">TagPlot adds IDs to figures
+   The ID is placed visual on the figure window and as Tag (Property of figure)
+   TagPlot can tag multiple figures at once</pre></div>
+
+<!-- crossreference -->
+<h2><a name="_cross"></a>CROSS-REFERENCE INFORMATION <a href="#_top"><img alt="^" border="0" src="../../up.png"></a></h2>
+This function calls:
+<ul style="list-style-image:url(../../matlabicon.gif)">
+<li><a href="CreateID.html" class="code" title="function [ID] = CreateID(method)">CreateID</a>	CreateID Creates an Identifier (char)</li></ul>
+This function is called by:
+<ul style="list-style-image:url(../../matlabicon.gif)">
+<li><a href="../../plot_ID_matlab/CI_files/default_test.html" class="code" title="function [result] = default_test()">default_test</a>	UNTITLED2 This is a simple test if Plot ID works for the default settings</li><li><a href="../../plot_ID_matlab/example.html" class="code" title="">example</a>	test skript</li></ul>
+<!-- crossreference -->
+
+<h2><a name="_subfunctions"></a>SUBFUNCTIONS <a href="#_top"><img alt="^" border="0" src="../../up.png"></a></h2>
+<ul style="list-style-image:url(../../matlabicon.gif)">
+<li><a href="#_sub1" class="code">function tf = mustBeFigure(h)</a></li></ul>
+
+<h2><a name="_source"></a>SOURCE CODE <a href="#_top"><img alt="^" border="0" src="../../up.png"></a></h2>
+<div class="fragment"><pre>0001 <a name="_sub0" href="#_subfunctions" class="code">function [figs, ID] = TagPlot(figs, prefix)</a>
+0002 <span class="comment">%TagPlot adds IDs to figures</span>
+0003 <span class="comment">%   The ID is placed visual on the figure window and as Tag (Property of figure)</span>
+0004 <span class="comment">%   TagPlot can tag multiple figures at once</span>
+0005 arguments
+0006     figs (1,:) {<a href="#_sub1" class="code" title="subfunction tf = mustBeFigure(h) ">mustBeFigure</a>}
+0007     prefix (1,:) {mustBeText}= <span class="string">''</span>
+0008 <span class="keyword">end</span>
+0009 
+0010 <span class="keyword">if</span> isempty(prefix)
+0011     warning(<span class="string">'no project prefix defined'</span>)
+0012 <span class="keyword">end</span>
+0013 
+0014 <span class="keyword">for</span> n = 1:numel(figs)
+0015     ID = <a href="CreateID.html" class="code" title="function [ID] = CreateID(method)">CreateID</a>; <span class="comment">% Create ID</span>
+0016     ID = [prefix,<span class="string">'-'</span>,ID]; <span class="comment">% add Prefix</span>
+0017     axes = get(figs(n),<span class="string">'CurrentAxes'</span>); <span class="comment">% Axes object for text annotation</span>
+0018     <span class="comment">% Limits for relative Positioning</span>
+0019     ylim =get(axes,<span class="string">'YLim'</span>);
+0020     xlim =get(axes,<span class="string">'XLim'</span>);
+0021     <span class="comment">%ID</span>
+0022     text(axes,xlim(2),0.4*ylim(2), ID,<span class="string">'Fontsize'</span>,8,<span class="string">'Rotation'</span>,90,<span class="string">'VerticalAlignment'</span>,<span class="string">'bottom'</span>,<span class="keyword">...</span>
+0023     <span class="string">'Color'</span>, 0.65*[1 1 1],<span class="string">'BackgroundColor'</span>,<span class="string">'w'</span>);
+0024     set(figs(n),<span class="string">'Tag'</span>, ID);
+0025     
+0026 <span class="keyword">end</span>
+0027 
+0028 <span class="keyword">end</span>
+0029 
+0030 <a name="_sub1" href="#_subfunctions" class="code">function tf = mustBeFigure(h) </a><span class="comment">%checks if input is a figure object</span>
+0031   tf = strcmp(get(h, <span class="string">'type'</span>), <span class="string">'figure'</span>) &amp; isa(h, <span class="string">'matlab.ui.Figure'</span>);
+0032 <span class="keyword">end</span></pre></div>
+<hr><address>Generated on Tue 03-Aug-2021 18:32:18 by <strong><a href="http://www.artefact.tk/software/matlab/m2html/" target="_parent">m2html</a></strong> &copy; 2005</address>
+</body>
+</html>

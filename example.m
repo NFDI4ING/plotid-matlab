@@ -58,7 +58,7 @@ path.script = mfilename('fullpath'); % filename of the m.script
 % file name of the data
 path.rdata =  {dataset1,dataset2} ; % don't forget the extension
 
-Publish(path, ID, figs, 'Location', 'local','Method','individual')
+Publish(path, ID, figs, 'Location', 'local','Method','centraliced')
 
 %% Second Plot with identical data to test centralized method
 % 

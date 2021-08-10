@@ -2,7 +2,12 @@ function [] = createFileCopy(filePaths,folderName,storPath,ID,type)
 % Creates a copy of the files (can used for multiple paths in a cell array)
 % folderName is the name of the exporting folder
     disp(['start to copy ', type]);  
-            
+    
+    if ~iscell(filePaths)
+        %fixes Issue if Filepath is a char and not a cell array
+        filePaths = {filePaths};
+    end
+        
 %     try        
         for i = 1:numel(filePaths)
             FileNameAndLocation = filePaths{i};
@@ -28,15 +33,15 @@ function [] = createFileCopy(filePaths,folderName,storPath,ID,type)
             % Write the file
             RemotePath = fullfile(storPath,folderName, newfile);
             
-           % Check if remote file already exists (not working)
-%             count = 0;
-%             while isfile(RemotePath) && ismember(type,{'data','dataCentral'})
-%                 % Add a Sufix number to file name
-%                 count = count + 1;
-%                 [~,name,ext] = fileparts(RemotePath);
-%                 RemotePath = fullfile(storPath,folderName,...
-%                     [name,'_',num2str(count),ext]);
-%             end
+%           Check if remote file already exists
+            count = 0;
+            while isfile(RemotePath) && ismember(type,{'data','dataCentral'})
+                % Add a Sufix number to new file name
+                count = count + 1;
+                [~,name,ext] = fileparts(RemotePath);
+                RemotePath = fullfile(storPath,folderName,...
+                    [name,'_',num2str(count),ext]);
+            end
             copyfile(FileNameAndLocation,RemotePath);
         end
         disp([type, ' sucessfully published']);

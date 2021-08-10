@@ -69,7 +69,7 @@ switch options.Method
                sourcePath = fList.name{idx};
                createLinkedHDF5(sourcePath,storPath,ID);
             else % no identical file exists
-               createFileCopy(DataPaths.rdata,'data',storPath,ID,'dataCentral');
+               createFileCopy(DataPaths.rdata{i},'data',storPath,ID,'dataCentral');
             end
         end
     case 'individual'

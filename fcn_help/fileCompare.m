@@ -15,7 +15,7 @@ end
 id = zeros(height(fileList),1);
 
 for i=1:height(fileList)
-    [~,~,ext2] = fileparts(fileList.name(i));
+    [~,~,ext2] = fileparts(fileList.name{i});
 
     if ~isequal(ext1,ext2)
         %warning('File extension are not identical');

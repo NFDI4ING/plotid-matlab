@@ -1,5 +1,5 @@
 function [] = createFileCopy(filePaths,folderName,storPath,ID,type)
-% Creates a copy of the files (can used for multiple paths in a cell array)
+% Creates a copy of the files (can be used for multiple paths in a cell array)
 % folderName is the name of the exporting folder
     disp(['start to copy ', type]);  
     
@@ -8,7 +8,7 @@ function [] = createFileCopy(filePaths,folderName,storPath,ID,type)
         filePaths = {filePaths};
     end
         
-%     try        
+    try        
         for i = 1:numel(filePaths)
             FileNameAndLocation = filePaths{i};
             [~,name,ext] = fileparts(filePaths{i}); % get the extension
@@ -45,8 +45,8 @@ function [] = createFileCopy(filePaths,folderName,storPath,ID,type)
             copyfile(FileNameAndLocation,RemotePath);
         end
         disp([type, ' sucessfully published']);
-%     catch
-%         warning([type,' export was not sucessful'])
-%    end %try
+    catch
+        warning([type,' export was not sucessful'])
+   end %try
 end
 

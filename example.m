@@ -3,7 +3,6 @@
 
 %% Clear Environment
 clear; clc; close all;
-addpath('fcn_core','fcn_help');
 addpath('CI_files'); % Test scripts
 
 try
@@ -66,7 +65,7 @@ set(gca, 'TickDir', 'out', 'YLim', [0,4]);
 % PlotID Implementation starts here.
 % TagPlot adds a visible ID to the figure(s) and to the figures property
 % 'Tag'
-[fig, ID] = TagPlot(fig, 'ProjectID', ProjectID);
+[fig, ID] = PlotID.TagPlot(fig, 'ProjectID', ProjectID);
 
 %% Publishing
 % Second part of plotID 
@@ -78,7 +77,7 @@ path.script = mfilename('fullpath'); % filename of the m.script
 % file names of the datasets
 path.rdata =  {dataset1,dataset2} ; % don't forget the extension
 
-Publish(path, ID, fig(1), 'Location', 'local','Method','centraliced')
+PlotID.Publish(path, ID, fig(1), 'Location', 'local','Method','centraliced')
 
 %% Example 2: multiple plots plot, all based on data-set2 (hdf5)
 % for individual data-sets, use an appropriate array
@@ -90,7 +89,7 @@ plot(x1,y1,'--k');
 set(gca, 'TickDir', 'out', 'YLim', [0,4]);
 
 % tag both plots 
-[fig, IDs] = TagPlot(fig,'ProjectID', ProjectID);
+[fig, IDs] = PlotID.TagPlot(fig,'ProjectID', ProjectID);
 
 % data locations
 path.script = mfilename('fullpath'); % filename of the m.script
@@ -99,8 +98,7 @@ path.rdata =  {dataset2} ; % don't forget the extension
 
 % publsihing via for-loop
 for i=1: numel(fig)
-    disp(string(i));
-    Publish(path, IDs{i}, fig(i), 'Location', 'local','Method','centraliced');
+    PlotID.Publish(path, IDs{i}, fig(i), 'Location', 'local','Method','centraliced');
 end
 
 %% Second Plot with identical data to test centralized method
@@ -111,6 +109,6 @@ plot(x,y,'-k');
 hold on
 plot(x1,y1,'-r');
 
-[fig2, ID] = TagPlot(fig2,'ProjectID', ProjectID);
+[fig2, ID] = PlotID.TagPlot(fig2,'ProjectID', ProjectID);
 
-Publish(path, ID, fig2, 'Location', 'local','Method','centraliced')
+PlotID.Publish(path, ID, fig2, 'Location', 'local','Method','centraliced')

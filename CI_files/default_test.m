@@ -3,7 +3,6 @@ function [result] = default_test()
 %   Detailed explanation goes here
 
 clear; clc; close all;
-addpath('./fcn_core','./fcn_help');
 
 % clean up, if previous run failed
 try
@@ -41,7 +40,7 @@ plot(x1,y1,'-r');
 
 %% Tag the plot
 try
-    [figs, ID] = TagPlot(fig,'ProjectID', ProjectID);
+    [figs, ID] = PlotID.TagPlot(fig,'ProjectID', ProjectID);
 
     %% call a dummy function
     a=1;
@@ -56,7 +55,7 @@ try
     % file name of the data
     path.rdata =  {dataset1,dataset2} ; % don't forget the extension
 
-    Publish(path, ID, figs, 'Location', 'CI-Test')
+    PlotID.Publish(path, ID, figs, 'Location', 'CI-Test')
     
     % clean up 
     delete CI_files/export/* CI_files/*.mat CI_files/*.h5 

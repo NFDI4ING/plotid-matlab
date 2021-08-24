@@ -1,6 +1,6 @@
 function [figs, ID] = TagPlot(figs, prefix, options)
 %TagPlot adds IDs to figures
-%   The ID is placed visual on the figure window and as Tag (Property of figure)
+%   The ID is placed visual on the figure window and as Tag (property of figure)
 %   TagPlot can tag multiple figures at once
 %   prefix is the project number (string or char)
 %   

@@ -44,6 +44,11 @@ h5create(fpath, "/y1", size(y1), "Datatype", class(y1))
 h5write(fpath, "/x1", x1)
 h5write(fpath, "/y1", y1)
 
+%% function calls
+% Place for post-processing of the data, or additional related code.
+a = 1;
+% example_fcn is a dummy function to show the functionality
+a = example_fcn(a); 
 
 %% Plotting
 % This is still part of a normal script to produce plots.
@@ -60,15 +65,9 @@ set(gca, 'TickDir', 'out', 'YLim', [0,4]);
 
 %% Tag the plot
 % PlotID Implementation starts here.
- 
+% TagPlot adds a visible ID to the figure and to the property fig.Tag
 [figs, ID] = TagPlot(fig, ProjectID);
 
-
-
-%% call a dummy function
-% Place for post-processing of the plot, or additional related code.
-a=1;
-a = example_fcn(a);
 
 %% Publishing
 % Second part of plotID 
@@ -83,7 +82,6 @@ path.rdata =  {dataset1,dataset2} ; % don't forget the extension
 Publish(path, ID, figs, 'Location', 'local','Method','centraliced')
 
 %% Second Plot with identical data to test centralized method
-% 
 
 fig2 =figure;
 plot(x,y,'-k');

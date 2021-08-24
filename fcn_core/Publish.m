@@ -1,11 +1,11 @@
 function Publish(DataPaths, ID, figures, options)
-%Publishes Saves Plot, Data and Measuring script 
-%   Detailed explanation goes here
-%   Location sets the storage location. local is in the current folder (an
-%   export folder will be created), server is a remote Path
-%   two Methods are implemented individual stores the data for each plot
-%   while centralized uses a data folder and uses reference links to the
-%   original data
+%Publishes saves plot, data and measuring script 
+%   Location sets the storage location. 'local' sets the storage location
+%   to the current folder (an export folder will be created), 'server' is a
+%   remote path.
+%   Two Methods are implemented 'individual' stores the data for
+%   each plot while 'centralized' uses a data folder and uses reference links
+%   to the original data (hdf5 only).
 
 arguments
    DataPaths

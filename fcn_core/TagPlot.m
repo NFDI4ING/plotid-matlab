@@ -1,10 +1,11 @@
-function [figs, IDs] = TagPlot(figs, prefix, options)
+function [figs, IDs] = TagPlot(figs, options)
 %TagPlot adds IDs to figures
 %   The ID is placed visual on the figure window and as Tag (property of figure)
 %   TagPlot can tag multiple figures at once.
 %   If a single Plot is taged IDs is a char, otherwise it is a cell array of
 %   chars 
-%   prefix is the project number (string or char)
+%   options.ProjectID is the project number (string or char), if empty the ID from the
+%   config file is used
 %   
 %   The ID is placed on the 'east' per default, if you want it somwhere
 %   else, use the 'Location' option. 'north','east','south','west' are
@@ -12,15 +13,21 @@ function [figs, IDs] = TagPlot(figs, prefix, options)
 %   'Position' (relative to your x- and y-axis limits)
 arguments
     figs (1,:) {mustBeFigure}
-    prefix (1,:) {mustBeText}= ''
+    options.ProjectID (1,:) {mustBeText}= ''
     options.Fontsize (1,1) {mustBeInteger} = 8 
     options.Location (1,:) {mustBeText} = 'east'
     options.Position (1,2) {mustBeVector} = [1,0.4] % default for east
     options.Rotation (1,1) {mustBeInteger} = 0  
 end
 
-if isempty(prefix)
-    warning('no project prefix defined')
+if isempty(options.ProjectID)
+   txt = fileread('config.json');
+   config = jsondecode(txt);
+   if ~isempty(config.ProjectID)
+       options.ProjectID = config.ProjectID;
+   else
+       warning('no project options.ProjectID defined')
+   end
 end
 
 switch options.Location
@@ -51,7 +58,7 @@ IDs = cell(numel(figs),1);
 
 for n = 1:numel(figs)
     IDs{n} = CreateID; % Create ID
-    IDs{n} = [prefix,'-',IDs{n}]; % add Prefix
+    IDs{n} = [options.ProjectID,'-',IDs{n}]; % add options.ProjectID
     axes = get(figs(n),'CurrentAxes'); % Axes object for text annotation
     % Limits for relative Positioning
     ylim =get(axes,'YLim');

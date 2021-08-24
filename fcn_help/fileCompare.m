@@ -15,7 +15,7 @@ end
 id = zeros(height(fileList),1);
 
 for i=1:height(fileList)
-    [~,~,ext2] = fileparts(fileList.name{i});
+    [~,~,ext2] = fileparts(fileList{i,'name'});
 
     if ~isequal(ext1,ext2)
         %warning('File extension are not identical');
@@ -23,9 +23,9 @@ for i=1:height(fileList)
         continue
     end
 
-    filepath = fullfile(fileList.folder{i},fileList.name{i});
+    filepath = fullfile(fileList{i,'folder'},fileList{i,'name'});
     if ispc
-        [status,~] = system(['fc ' filename ' ' filepath]);
+        [status,~] = system(['fc ' filename ' ' char(filepath)]);
         % 0 -> identical, 1 -> not identical
          status = ~status; % false (not identical), true(identical)
                    

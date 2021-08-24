@@ -12,13 +12,14 @@ end
 
 
 %% Set ProjectID
-% ProjectID 
+% ProjectID can also be set in the config file 
 
 % TODO:  decide how projectID and optionally ORCID will be implemented
 % ORCID placed on startup (alternative?) - projectID as persistent
 % otherwise dialogue?
-ProjectID = 'JL01';
 
+% Leave empty for using the ID from the config file
+ProjectID = '';
 
 
 %% Data
@@ -65,7 +66,7 @@ set(gca, 'TickDir', 'out', 'YLim', [0,4]);
 % PlotID Implementation starts here.
 % TagPlot adds a visible ID to the figure(s) and to the figures property
 % 'Tag'
-[fig, ID] = TagPlot(fig, ProjectID);
+[fig, ID] = TagPlot(fig, 'ProjectID', ProjectID);
 
 %% Publishing
 % Second part of plotID 
@@ -79,7 +80,7 @@ path.rdata =  {dataset1,dataset2} ; % don't forget the extension
 
 Publish(path, ID, fig(1), 'Location', 'local','Method','centraliced')
 
-%% Example 2 : multiple plots plot, all based on two data-set2
+%% Example 2: multiple plots plot, all based on data-set2 (hdf5)
 % for individual data-sets, use an appropriate array
 
 fig(2) = figure;
@@ -89,7 +90,7 @@ plot(x1,y1,'--k');
 set(gca, 'TickDir', 'out', 'YLim', [0,4]);
 
 % tag both plots 
-[fig, IDs] = TagPlot(fig, ProjectID);
+[fig, IDs] = TagPlot(fig,'ProjectID', ProjectID);
 
 % data locations
 path.script = mfilename('fullpath'); % filename of the m.script
@@ -110,6 +111,6 @@ plot(x,y,'-k');
 hold on
 plot(x1,y1,'-r');
 
-[fig2, ID] = TagPlot(fig2, ProjectID);
+[fig2, ID] = TagPlot(fig2,'ProjectID', ProjectID);
 
 Publish(path, ID, fig2, 'Location', 'local','Method','centraliced')

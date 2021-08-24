@@ -10,7 +10,7 @@ switch method
     case 1 % UNIX Time in seconds as HEX
         ID = posixtime(datetime('now')); %get current Unix time
         ID = dec2hex(int32(ID)); % get it as Hex
-        pause(0.5); %Pausing for unique IDs
+        pause(1); %Pausing for unique IDs
     case 2 % random UUID from Java 128 bit
         %Static factory to retrieve a type 4 (pseudo randomly generated) UUID.
         % The UUID is generated using a cryptographically strong pseudo

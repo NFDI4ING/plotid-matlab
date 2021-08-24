@@ -1,7 +1,9 @@
-function [figs, ID] = TagPlot(figs, prefix, options)
+function [figs, IDs] = TagPlot(figs, prefix, options)
 %TagPlot adds IDs to figures
 %   The ID is placed visual on the figure window and as Tag (property of figure)
-%   TagPlot can tag multiple figures at once
+%   TagPlot can tag multiple figures at once.
+%   If a single Plot is taged IDs is a char, otherwise it is a cell array of
+%   chars 
 %   prefix is the project number (string or char)
 %   
 %   The ID is placed on the 'east' per default, if you want it somwhere
@@ -44,21 +46,27 @@ switch options.Location
         warning([options.Location, ' is not a defined location, TagPlot uses location east instead']);
         options.Location = 'east'; options.Position = [1,0.4];
 end
-    
+
+IDs = cell(numel(figs),1);
+
 for n = 1:numel(figs)
-    ID = CreateID; % Create ID
-    ID = [prefix,'-',ID]; % add Prefix
+    IDs{n} = CreateID; % Create ID
+    IDs{n} = [prefix,'-',IDs{n}]; % add Prefix
     axes = get(figs(n),'CurrentAxes'); % Axes object for text annotation
     % Limits for relative Positioning
     ylim =get(axes,'YLim');
     xlim =get(axes,'XLim');
     %ID
     position = [options.Position(1)*xlim(2), options.Position(2)*ylim(2)];
-    text(axes,position(1),position(2), ID,'Fontsize',options.Fontsize,...
+    text(axes,position(1),position(2), IDs{n},'Fontsize',options.Fontsize,...
     'Rotation',options.Rotation, 'VerticalAlignment','bottom','Color',...
         0.65*[1 1 1],'BackgroundColor','w');
-    set(figs(n),'Tag', ID);
-    
+    set(figs(n),'Tag', IDs{n});    
+end
+
+if numel(figs) == 1
+   % use char instead of a cell arry for a single ID
+   IDs = IDs{1}; 
 end
 
 end

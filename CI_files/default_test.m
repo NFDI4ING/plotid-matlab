@@ -5,6 +5,12 @@ function [result] = default_test()
 clear; clc; close all;
 addpath('./fcn_core','./fcn_help');
 
+% clean up, if previous run failed
+try
+    delete CI_files/export/* CI_files/*.mat CI_files/*.h5
+    rmdir('CI_files/export','s');
+end
+
 ProjectID = 'Test01';
 %% Data
 % some random data

@@ -55,33 +55,55 @@ a = example_fcn(a);
 % Make sure to save each figure in a variable to pass to PlotID-functions.
 fig(1) = figure;
 plot(x,y,'-k');
-box off
-set(gca, 'TickDir', 'out', 'YLim', [0,4]);
-
-hold on
-%fig(2) = figure;
+box off; hold on;
 plot(x1,y1,'-r');
 set(gca, 'TickDir', 'out', 'YLim', [0,4]);
 
+%% Example 1: single plot based on two data-sets
+
 %% Tag the plot
 % PlotID Implementation starts here.
-% TagPlot adds a visible ID to the figure and to the property fig.Tag
-[figs, ID] = TagPlot(fig, ProjectID);
-
+% TagPlot adds a visible ID to the figure(s) and to the figures property
+% 'Tag'
+[fig, ID] = TagPlot(fig, ProjectID);
 
 %% Publishing
 % Second part of plotID 
 % The functions needs the file location, the location of the data and the
 % figure and can take several options.
 % TODO add explanations for Options
-path.script = mfilename('fullpath'); % filename of the m.script
 
-% file name of the dataset
+path.script = mfilename('fullpath'); % filename of the m.script
+% file names of the datasets
 path.rdata =  {dataset1,dataset2} ; % don't forget the extension
 
-Publish(path, ID, figs, 'Location', 'local','Method','centraliced')
+Publish(path, ID, fig(1), 'Location', 'local','Method','centraliced')
+
+%% Example 2 : multiple plots plot, all based on two data-set2
+% for individual data-sets, use an appropriate array
+
+fig(2) = figure;
+plot(x,y,'-b');
+box off; hold on;
+plot(x1,y1,'--k');
+set(gca, 'TickDir', 'out', 'YLim', [0,4]);
+
+% tag both plots 
+[fig, IDs] = TagPlot(fig, ProjectID);
+
+% data locations
+path.script = mfilename('fullpath'); % filename of the m.script
+% file names of the datasets
+path.rdata =  {dataset2} ; % don't forget the extension
+
+% publsihing via for-loop
+for i=1: numel(fig)
+    disp(string(i));
+    Publish(path, IDs{i}, fig(i), 'Location', 'local','Method','centraliced');
+end
 
 %% Second Plot with identical data to test centralized method
+% ToDO Add better description
 
 fig2 =figure;
 plot(x,y,'-k');

@@ -1,4 +1,4 @@
-function Publish(DataPaths, ID, figures, options)
+function Publish(DataPaths, ID, figure, options)
 %Publishes saves plot, data and measuring script 
 %   Location sets the storage location. 'local' sets the storage location
 %   to the current folder (an export folder will be created), 'server' is a
@@ -10,10 +10,19 @@ function Publish(DataPaths, ID, figures, options)
 arguments
    DataPaths
    ID (1,:) {mustBeNonzeroLengthText} % ID must be provided
-   figures (1,:) {mustBeFigure} % Checks if Figures are figures
+   figure (1,:) {mustBeFigure} % Checks if figure is a figure object
    options.Location {mustBeMember(options.Location ,['local','server','CI-Test'])} = 'local' % storage path
    options.Method {mustBeMember(options.Method ,['individual','centraliced'])} = 'individual'
    options.CopyUserFCN (1,1) {mustBeNumericOrLogical} = true 
+end
+
+%catch multiple figures in fig
+if numel(figure) > 1
+    figure = figure(1);
+    msg = ['Publish is designed for handeling one figure at once' newline,...
+        '- publishes uses only the first figure.' newline , ...
+        'Consider an external for loop for multi figure export as provided in example.m'];
+    warning(msg);
 end
 
 switch options.Location 
@@ -28,7 +37,9 @@ folderName = char(ID);
 
 %% Create Data-Directory
 addpath(storPath);
-if mkdir(fullfile(storPath,folderName))
+if isfolder(fullfile(storPath,folderName))
+   error(['Folder ',folderName, ' exists - Plot was already published ']);
+elseif mkdir(fullfile(storPath,folderName))
 else
     error('Directory could not be created - check remote path and permissions');
 end
@@ -79,20 +90,18 @@ switch options.Method
         % Create a copy of the research data    
         createFileCopy(DataPaths.rdata,folderName,storPath,ID, 'data');
 end
-%% Export the Plots
-try 
-   for i=1:numel(figures)
-       fig = figures(i);
-       PlotName = [ID,'_plot',num2str(i)]; % Der Plotnamen
+%% Export the Plot
+%try 
+       PlotName = [ID,'_plot']; % plotname
        RemotePath = fullfile(storPath ,folderName, PlotName);
        % Matlab figure
-       savefig(fig,RemotePath);
-       exportgraphics(fig,[RemotePath,'.png'],'Resolution',300);
-       disp([num2str(i),' of ',num2str(numel(figures)),' figures exported']);
-   end
-catch 
-    warning('Plot export was not successful')
-end
+       savefig(figure,RemotePath);
+       % the png should only be a preview
+       exportgraphics(figure,[RemotePath,'.png'],'Resolution',300);
+%   end
+% catch 
+%     warning('Plot export was not successful')
+% end
 
 disp(['publishing of ', ID , ' done']);
 
@@ -100,5 +109,5 @@ end %function
 
 function tf = mustBeFigure(h)
 %checks if input is a figure object
-  tf = strcmp(get(h, 'type'), 'figure') & isa(h, 'matlab.ui.Figure');
+  tf = strcmp(get(h, 'type'), 'figure') & isa(h, 'matlab.ui.Figure');  
 end

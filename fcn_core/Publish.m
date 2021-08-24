@@ -2,7 +2,7 @@ function Publish(DataPaths, ID, figure, options)
 %Publishes saves plot, data and measuring script 
 %   Location sets the storage location. 'local' sets the storage location
 %   to the current folder (an export folder will be created), 'server' is a
-%   remote path.
+%   remote path, that is defined in the config file.
 %   Two Methods are implemented 'individual' stores the data for
 %   each plot while 'centralized' uses a data folder and uses reference links
 %   to the original data (hdf5 only).
@@ -28,15 +28,17 @@ end
 switch options.Location 
     case 'local'
          storPath = fullfile(pwd,'export');
-    case 'server'
-        storPath = '\\FST-220\Jans-50GB-SMB\Lemmer';
+    case 'server' %from config File
+         txt = fileread('config.json');
+         config = jsondecode(txt);
+         storPath = config.ServerPath;
     case 'CI-Test'
         storPath = fullfile(pwd,'CI_files','export');
 end
 folderName = char(ID);
 
 %% Create Data-Directory
-addpath(storPath);
+addpath(storPath); % ToDo necessary? - 
 if isfolder(fullfile(storPath,folderName))
    error(['Folder ',folderName, ' exists - Plot was already published ']);
 elseif mkdir(fullfile(storPath,folderName))

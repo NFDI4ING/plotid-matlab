@@ -41,7 +41,7 @@ plot(x1,y1,'-r');
 
 %% Tag the plot
 try
-    [figs, ID] = TagPlot(fig, ProjectID);
+    [figs, ID] = TagPlot(fig,'ProjectID', ProjectID);
 
     %% call a dummy function
     a=1;

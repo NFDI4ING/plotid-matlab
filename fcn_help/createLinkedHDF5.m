@@ -1,6 +1,6 @@
 function [status] = createLinkedHDF5(SourceFile,TargetPath,ID)
 %createLinkedHDF5 creates a HDF file that references the Sourcefile
-%   TargetPath is the STorage Location, ID the Foldername
+%   TargetPath is the storage location, ID the foldername
 %   Status returns true if the function was sucessfull
 
 plist_id = 'H5P_DEFAULT';

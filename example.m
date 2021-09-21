@@ -77,7 +77,7 @@ path.script = mfilename('fullpath'); % filename of the m.script
 % file names of the datasets
 path.rdata =  {dataset1,dataset2} ; % don't forget the extension
 
-PlotID.Publish(path, ID, fig(1), 'Location', 'server' ,'Method','centraliced')
+PlotID.Publish(path, ID, fig(1), 'Location', 'server' ,'Method','centralized')
 
 %% Example 2: multiple plots plot, all based on data-set2 (hdf5)
 % for individual data-sets, use an appropriate array
@@ -98,7 +98,7 @@ path.rdata =  {dataset2} ; % don't forget the extension
 
 % publsihing via for-loop
 for i=1: numel(fig)
-    PlotID.Publish(path, IDs{i}, fig(i), 'Location', 'local','Method','centraliced');
+    PlotID.Publish(path, IDs{i}, fig(i), 'Location', 'local','Method','centralized');
 end
 
 %% Second Plot with identical data to test centralized method
@@ -111,4 +111,4 @@ plot(x1,y1,'-r');
 
 [fig2, ID] = PlotID.TagPlot(fig2,'ProjectID', ProjectID);
 
-PlotID.Publish(path, ID, fig2, 'Location', 'local','Method','centraliced')
+PlotID.Publish(path, ID, fig2, 'Location', 'local','Method','centralized')

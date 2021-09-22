@@ -13,8 +13,8 @@ arguments
    DataPaths
    ID (1,:) {mustBeNonzeroLengthText} % ID must be provided
    figure (1,:) {mustBeFigure} % Checks if figure is a figure object
-   options.Location {mustBeMember(options.Location ,['local','server','CI-Test'])} = 'local' % storage path
-   options.Method {mustBeMember(options.Method ,['individual','centraliced'])} = 'individual'
+   options.Location {mustBeMember(options.Location ,{'local','server','CI-Test'})} = 'local' % storage path
+   options.Method {mustBeMember(options.Method ,{'individual','centralized'})} = 'individual'
    options.ParentFolder (1,:) {mustBeText} = 'export'
    options.CopyUserFCN (1,1) {mustBeNumericOrLogical} = true 
    options.CSV (1,1) {mustBeNumericOrLogical} = false 
@@ -73,7 +73,7 @@ end
 
 %% Research data handeling
 switch options.Method
-    case 'centraliced' 
+    case 'centralized' 
         % check if data folder exists
         if ~isfolder(fullfile(storPath,'data'))
             mkdir(fullfile(storPath,'data'));

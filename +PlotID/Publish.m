@@ -13,7 +13,7 @@ arguments
    DataPaths
    ID (1,:) {mustBeNonzeroLengthText} % ID must be provided
    figure (1,:) {mustBeFigure} % Checks if figure is a figure object
-   options.Location {mustBeMember(options.Location ,{'local','server','CI-Test'})} = 'local' % storage path
+   options.Location {mustBeMember(options.Location ,{'local','server','manual','CI-Test'})} = 'local' % storage path
    options.Method {mustBeMember(options.Method ,{'individual','centralized'})} = 'individual'
    options.ParentFolder (1,:) {mustBeText} = 'export'
    options.CopyUserFCN (1,1) {mustBeNumericOrLogical} = true 
@@ -42,6 +42,8 @@ switch options.Location
          txt = fileread('config.json');
          config = jsondecode(txt);
          storPath = config.ServerPath;
+    case 'manual' %UI
+        storPath = uigetdir();
     case 'CI-Test'
         storPath = fullfile(pwd,'CI_files',options.ParentFolder);
 end

@@ -1,7 +1,7 @@
 function [status, id] = fileCompare(filename,fileList)
 %fileCompare checks if file1 is (binary) identical to a file in filelist
 % it returns a sttus and the id of the identical file
-% the functions uses the windows system function fc or the unix function
+% the function uses the windows system function fc or the unix function
 % diff
 
 if isempty(fileList)

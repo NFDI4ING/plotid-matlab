@@ -37,10 +37,12 @@ function [] = createFileCopy(filePaths,folderName,storPath,ID,type)
             count = 0;
             while isfile(RemotePath) && ismember(type,{'data','dataCentral'})
                 % Add a Sufix number to new file name
+                % TODO add more inteligent way then a simple sufix
                 count = count + 1;
                 [~,name,ext] = fileparts(RemotePath);
                 RemotePath = fullfile(storPath,folderName,...
                     [name,'_',num2str(count),ext]);
+                warning('Filename already exists in data folder');
             end
             copyfile(FileNameAndLocation,RemotePath);
         end

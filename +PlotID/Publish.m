@@ -6,13 +6,16 @@ function Publish(DataPaths, ID, figure, options)
 %   Two Methods are implemented 'individual' stores the data for
 %   each plot while 'centralized' uses a data folder and uses reference links
 %   to the original data (hdf5 only).
+%   ParentFolder is the folder Name where the exported data is stored if an
+%   path is used, PlotId will use this path a storagePath
 
 arguments
    DataPaths
    ID (1,:) {mustBeNonzeroLengthText} % ID must be provided
    figure (1,:) {mustBeFigure} % Checks if figure is a figure object
    options.Location {mustBeMember(options.Location ,['local','server','CI-Test'])} = 'local' % storage path
-   options.Method {mustBeMember(options.Method ,['individual','centralized'])} = 'individual'
+   options.Method {mustBeMember(options.Method ,['individual','centraliced'])} = 'individual'
+   options.ParentFolder (1,:) {mustBeText} = 'export'
    options.CopyUserFCN (1,1) {mustBeNumericOrLogical} = true 
    options.CSV (1,1) {mustBeNumericOrLogical} = false 
 end
@@ -28,15 +31,19 @@ end
 
 switch options.Location 
     case 'local'
-         % use the script path as export path
-         scriptPath = fileparts(DataPaths.script);
-         storPath = fullfile(scriptPath,'export');
+        if contains(options.ParentFolder, {'/','\'})
+            storPath = options.ParentFolder;
+        else
+            % use the script path as export path
+            scriptPath = fileparts(DataPaths.script);
+            storPath = fullfile(scriptPath,options.ParentFolder);
+        end
     case 'server' %from config File
          txt = fileread('config.json');
          config = jsondecode(txt);
          storPath = config.ServerPath;
     case 'CI-Test'
-        storPath = fullfile(pwd,'CI_files','export');
+        storPath = fullfile(pwd,'CI_files',options.ParentFolder);
 end
 folderName = char(ID);
 
@@ -66,7 +73,7 @@ end
 
 %% Research data handeling
 switch options.Method
-    case 'centralized' 
+    case 'centraliced' 
         % check if data folder exists
         if ~isfolder(fullfile(storPath,'data'))
             mkdir(fullfile(storPath,'data'));

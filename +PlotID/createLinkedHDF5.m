@@ -5,6 +5,11 @@ function [status] = createLinkedHDF5(SourceFile,TargetPath,ID)
 
 plist_id = 'H5P_DEFAULT';
 
+%catches error of wrong file type
+if iscell(SourceFile)
+    SourceFile = SourceFile{1};
+end
+
 % try
     fid = H5F.create(fullfile(TargetPath,ID,[ID,'_data.h5']));
     %create External Link to Sourcefile in the Group linkToExternal

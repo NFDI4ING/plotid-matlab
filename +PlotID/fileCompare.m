@@ -24,7 +24,14 @@ for i=1:height(fileList)
     end
 
     filepath = fullfile(fileList{i,'folder'},fileList{i,'name'});
+    
+
+    %% old
+    %crucial performance due to matlab bug 
+    %(see
+    %https://de.mathworks.com/matlabcentral/answers/338553-performance-of-system-dos-function)
     if ispc
+        filename = ['"',filename,'"'];% Bugfix for spaces in path
         [status,~] = system(['fc ' filename ' ' char(filepath)]);
         % 0 -> identical, 1 -> not identical
          status = ~status; % false (not identical), true(identical)
@@ -34,9 +41,12 @@ for i=1:height(fileList)
     else
         warning('Platform not supported')
     end
+    %%
     
     if status == 1        
         id(i) = 1;
+        id =logical(id); %bugfix
+        return;
     else 
         % Status can also be any other number e.g. 2 
         id(i) = 0;

@@ -14,9 +14,11 @@ function [] = createFileCopy(filePaths,folderName,storPath,ID,type)
             [~,name,ext] = fileparts(filePaths{i}); % get the extension
                           
             switch type
-                case 'data'
-                    sufix = '_data';
-                    newfile = sprintf([ID, sufix, '_' , num2str(i) ,ext]);
+                case 'data'                    
+                      newfile = sprintf([name,ext]); %keep original name
+                      %old behaviour
+                      %sufix = '_data';
+                      %newfile = sprintf([ID, sufix, '_' , num2str(i) ,ext]);
                 case 'dataCentral'
                     %keep original name
                     newfile = sprintf([name,ext]);

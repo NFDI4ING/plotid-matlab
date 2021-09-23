@@ -92,14 +92,20 @@ switch options.Method
             [~, idx] = PlotID.fileCompare(DataPaths.rdata{i},fList);
             % create Linked HDF5 files for identical files
             if any(idx)
-            sourcePath = fList{idx,'name'}; % If there are multiple copies already, this only picks the last entry
-            if contains(sourcePath,{'.h5','.hdf5'}) % Linking only for HDF5
-                PlotID.createLinkedHDF5(sourcePath,storPath,ID);
-            end
+                sourcePath = fList{idx,'name'}; % If there are multiple copies already, this only picks the last entry
+                if contains(sourcePath,{'.h5','.hdf5'}) % Linking only for HDF5
+                    PlotID.createLinkedHDF5(sourcePath,storPath,ID);
+                end
             else % no identical file exists
-               PlotID.createFileCopy(DataPaths.rdata{i},'data',storPath,ID,'dataCentral');
-            end
-        end
+                %Copy the file in data 
+                PlotID.createFileCopy(DataPaths.rdata{i},'data',storPath,ID,'dataCentral');
+                %WIP
+%                 if contains(DataPaths.rdata{i},{'.h5','.hdf5'}) % Linking only for HDF5
+%                    % and create linked files in the plot folder 
+%                    PlotID.createLinkedHDF5(DataPaths.rdata{i},storPath,ID);
+%                 end  %if
+            end %if
+        end %for
     case 'individual'
         % Create a copy of the research data    
         PlotID.createFileCopy(DataPaths.rdata,folderName,storPath,ID, 'data');

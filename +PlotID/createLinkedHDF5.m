@@ -10,11 +10,17 @@ if iscell(SourceFile)
     SourceFile = SourceFile{1};
 end
 
+[~,filename,ext] = fileparts(SourceFile);
+
 % try
-    fid = H5F.create(fullfile(TargetPath,ID,[ID,'_data.h5']));
+    %old
+    %fid = H5F.create(fullfile(TargetPath,ID,[ID,'_data.h5']));
+    
+    fid = H5F.create(fullfile(TargetPath,ID,[filename,ext]));
     %create External Link to Sourcefile in the Group linkToExternal
     H5L.create_external(['..\data\',SourceFile],'/',fid, SourceFile ,plist_id,plist_id);
     H5F.close(fid);
+    disp([fullfile(TargetPath,ID,[filename,ext]),' created']);
     status = 1;
 % catch
 %     warning('No linked HDF file was created');

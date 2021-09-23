@@ -94,7 +94,7 @@ switch options.Method
             if any(idx)
                 sourcePath = fList{idx,'name'}; % If there are multiple copies already, this only picks the last entry
                 if contains(sourcePath,{'.h5','.hdf5'}) % Linking only for HDF5
-                    PlotID.createLinkedHDF5(sourcePath,storPath,ID);
+                    PlotID.createLinkedHDF5(sourcePath{1,1},storPath,ID);
                 end
             else % no identical file exists
                 %Copy the file in data 

@@ -21,8 +21,16 @@ arguments
 end
 
 if isempty(options.ProjectID)
-   txt = fileread('config.json');
-   config = jsondecode(txt);
+    try
+        txt = fileread('config.json');
+        config = jsondecode(txt);
+    catch
+        config =struct;
+        config.ProjectID = '';
+        warning("No ProjectID was definded and no config.json could be found");
+        
+    end
+   
    if ~isempty(config.ProjectID)
        options.ProjectID = config.ProjectID;
    else
@@ -47,7 +55,7 @@ switch options.Location
         % Check if Position is valid
         if ~all(0 <= options.Position & options.Position <= 1)
            options.Position = [1,0.4];
-           warning('options.Position is not valid, TagPlot default values instead');
+           warning('options.Position is not valid, TagPlot uses default values instead');
         end
     otherwise % set default position
         warning([options.Location, ' is not a defined location, TagPlot uses location east instead']);

@@ -27,7 +27,9 @@ ProjectID = '';
 x = linspace(0,7);
 y = rand(1,100)+2;
 dataset1 = 'test_data.mat';
-save('test_data.mat','x','y');
+% Use absolute paths for good practise
+dataset1 = fullfile(pwd,dataset1);
+save(dataset1,'x','y');
 
 
 % some data as .h5
@@ -35,8 +37,9 @@ x1 = linspace(0,2*pi);
 y1 = sin(x1)+2;
 
 % define file path & name
-fpath = "./testdata_2.h5";
 dataset2 = 'testdata_2.h5';
+dataset2 = fullfile(pwd,dataset2);
+fpath = dataset2;
 
 % create hdf5 file and dataset > write data to hdf5 file / dataset
 h5create(fpath, "/x1", size(x1), "Datatype", class(x1))
@@ -77,7 +80,7 @@ path.script = mfilename('fullpath'); % filename of the m.script
 % file names of the datasets
 path.rdata =  {dataset1,dataset2} ; % don't forget the extension
 
-PlotID.Publish(path, ID, fig(1), 'Location', 'server' ,'Method','centralized')
+PlotID.Publish(path, ID, fig(1), 'Location', 'local' ,'Method','centralized')
 
 %% Example 2: multiple plots plot, all based on data-set2 (hdf5)
 % for individual data-sets, use an appropriate array

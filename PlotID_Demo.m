@@ -18,15 +18,18 @@ ProjectID = 'FST01';
 x = linspace(0,7);
 y = rand(1,100)+2;
 dataset1 = 'test_data.mat';
-save('test_data.mat','x','y');
+% use absolute paths for good practise
+dataset1 = fullfile(pwd, dataset1);
+save(dataset1,'x','y');
 
 % some data as .h5
 x1 = linspace(0,2*pi);
 y1 = sin(x1)+.5*sin(2*x1)+2;
 
 % define file path & name
-fpath = "./testdata_2.h5";
-dataset2 = 'testdata_2.h5';
+
+fpath = fullefile(pwd,"./testdata_2.h5");
+dataset2 = fullfile(pwd,'testdata_2.h5');
 
 % create hdf5 file and dataset > write data to hdf5 file / dataset
 h5create(fpath, "/x1", size(x1), "Datatype", class(x1))

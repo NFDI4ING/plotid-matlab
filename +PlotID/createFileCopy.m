@@ -42,8 +42,13 @@ function [] = createFileCopy(filePaths,folderName,storPath,ID,type)
                 % TODO add more inteligent way then a simple sufix
                 count = count + 1;
                 [~,name,ext] = fileparts(RemotePath);
-                RemotePath = fullfile(storPath,folderName,...
-                    [name,'_',num2str(count),ext]);
+                if count < 2
+                    RemotePath = fullfile(storPath,folderName,...
+                        [name,'_',num2str(count),ext]);
+                else 
+                    RemotePath = fullfile(storPath,folderName,...
+                    [name(1:end-length(num2str(count))),num2str(count),ext]);
+                end    
                 warning('Filename already exists in data folder');
             end
             copyfile(FileNameAndLocation,RemotePath);

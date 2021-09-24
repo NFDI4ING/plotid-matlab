@@ -6,7 +6,7 @@ clear; clc; close all;
 addpath('CI_files'); % Test scripts
 
 try
-    delete testdata_2.h5;
+    delete testdata2.h5;
 end
 
 
@@ -37,7 +37,7 @@ x1 = linspace(0,2*pi);
 y1 = sin(x1)+2;
 
 % define file path & name
-dataset2 = 'testdata_2.h5';
+dataset2 = 'testdata2.h5';
 dataset2 = fullfile(pwd,dataset2);
 fpath = dataset2;
 

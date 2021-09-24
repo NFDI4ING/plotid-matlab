@@ -5,7 +5,7 @@
 clear; clc; close all;
 addpath('CI_files'); % Test scripts
 try
-    delete testdata_2.h5;
+    delete testdata2.h5;
 end
 
 %% Set ProjectID
@@ -28,8 +28,8 @@ y1 = sin(x1)+.5*sin(2*x1)+2;
 
 % define file path & name
 
-fpath = fullefile(pwd,"./testdata_2.h5");
-dataset2 = fullfile(pwd,'testdata_2.h5');
+fpath = fullefile(pwd,"./testdata2.h5");
+dataset2 = fullfile(pwd,'testdata2.h5');
 
 % create hdf5 file and dataset > write data to hdf5 file / dataset
 h5create(fpath, "/x1", size(x1), "Datatype", class(x1))

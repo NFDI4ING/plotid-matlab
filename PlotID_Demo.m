@@ -28,7 +28,7 @@ y1 = sin(x1)+.5*sin(2*x1)+2;
 
 % define file path & name
 
-fpath = fullefile(pwd,"./testdata2.h5");
+fpath = fullfile(pwd,"./testdata2.h5");
 dataset2 = fullfile(pwd,'testdata2.h5');
 
 % create hdf5 file and dataset > write data to hdf5 file / dataset
@@ -48,7 +48,7 @@ box off; hold on;
 plot(x1,y1,'-k');
 set(gca, 'TickDir', 'out', 'YLim', [0,4],'YTick',[0:1:4],'XLim',[0,6]);
 %fstplt.setfiguresize('1/2ppt16:9');
-fstplt.pimpplot;
+%fstplt.pimpplot;
 
 %% Example 1: single plot based on two data-sets
 
@@ -67,3 +67,8 @@ path.script = mfilename('fullpath'); % filename of the m.script
 path.rdata =  {dataset1,dataset2} ; % don't forget the extension
 
 PlotID.Publish(path, ID, fig(1), 'Location', 'local' ,'Method','individual')
+
+
+
+%% End 
+

@@ -18,7 +18,7 @@ end
 % otherwise dialogue?
 
 % Leave empty for using the ID from the config file
-ProjectID = '';
+ProjectID = 'FST03';
 
 
 %% Data
@@ -81,7 +81,7 @@ path.script = mfilename('fullpath'); % filename of the m.script
 % file names of the datasets
 path.rdata =  {dataset1,dataset2} ; % don't forget the extension
 
-PlotID.Publish(path, ID, fig(1), 'Location', 'local' ,'Method','centralized')
+PlotID.Publish(path, ID, fig(1), 'Location', 'local' ,'Method','individual')
 
 %% Example 2: multiple plots plot, all based on data-set2 (hdf5)
 % for individual data-sets, use an appropriate array
@@ -102,7 +102,7 @@ path.rdata =  {dataset2} ; % don't forget the extension
 
 % publsihing via for-loop
 for i=1: numel(fig)
-    PlotID.Publish(path, IDs{i}, fig(i), 'Location', 'local','Method','centralized');
+    PlotID.Publish(path, IDs{i}, fig(i), 'Location', 'server','Method','individual');
 end
 
 %% Second Plot with identical data to test centralized method

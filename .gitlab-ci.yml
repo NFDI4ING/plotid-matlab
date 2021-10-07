@@ -6,5 +6,5 @@ Test Code:
     tags:
         - matlab
     script:
-        - ./CI_files/runtest.sh
+        - ./CI_files/runtest.ps1
         - cat log.txt

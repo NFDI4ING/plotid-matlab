@@ -1,10 +1,10 @@
 #!/bin/bash
 
-LOGFILE=log.txt
+#LOGFILE=log.txt
 
-"C:\Program Files\MATLAB\R2021b\bin\matlab.exe" -nodesktop -nosplash -nodesktop -logfile "$LOGFILE" -r "runner_test;exit(ans);"
+#"C:\Program Files\MATLAB\R2021b\bin\matlab.exe" -nodesktop -nosplash -nodesktop -logfile "$LOGFILE" -r "runner_test;exit(ans);"
+"C:\Program Files\MATLAB\R2021b\bin\matlab.exe" -nodesktop -nosplash -nodesktop -r "runner_test;exit(ans);"
 
-cat "$LOGFILE"
 exitstatus=$?
 
 if [[ $exitstatus -eq '0' ]]

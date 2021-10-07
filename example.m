@@ -52,6 +52,7 @@ h5write(fpath, "/y1", y1)
 a = 1;
 % example_fcn is a dummy function to show the functionality
 a = example_fcn(a); 
+%p = betacdf(0.5,1,1); % to test Toolboxes
 
 %% Plotting
 % This is still part of a normal script to produce plots.

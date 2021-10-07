@@ -29,6 +29,18 @@ if numel(figure) > 1
     warning(msg);
 end
 
+%read config file
+try 
+   txt = fileread('config.json');
+   config = jsondecode(txt);
+   configError = false;
+catch
+   msg = ['Error while reading the config file' newline,...
+       ' publishing on server not possible'];
+   warning(msg);
+   configError = true;
+end
+
 switch options.Location 
     case 'local'
         if contains(options.ParentFolder, {'/','\'})
@@ -39,8 +51,6 @@ switch options.Location
             storPath = fullfile(scriptPath,options.ParentFolder);
         end
     case 'server' %from config File
-         txt = fileread('config.json');
-         config = jsondecode(txt);
          storPath = config.ServerPath;
     case 'manual' %UI
         storPath = uigetdir();
@@ -60,13 +70,31 @@ end
 
 disp('Publishing started');
 
-%% Create a Copy of the script and User functions(optional)
+%% Create a Copy of the script, config and user functions(optional)
+% script
 PlotID.createFileCopy({[DataPaths.script,'.m']},folderName,storPath,ID, 'script');
 
-if options.CopyUserFCN
-   [fList,pList] = matlab.codetools.requiredFilesAndProducts(DataPaths.script);
-   % plist contains the required MATLAB Toolboxes, maybe usefull in future
+% config
+[fList,pList] = matlab.codetools.requiredFilesAndProducts(DataPaths.script);
+if ~configError %config File must exist
+   % copy config file 
+   configPath = PlotID.createFileCopy('config.json',folderName,...
+       storPath,ID, 'data');
+   % add Metadata 
+   config.MatlabVersion = version;
+   % TODO Add Toolboxes
+   %write config 
+   fid = fopen(char(configPath),'w');
+   txt = jsonencode(config,'PrettyPrint',true);
+   fprintf(fid,txt); 
+   fclose(fid);
+end
+
+
+% user functions
+if options.CopyUserFCN 
    fList = fList(~ismember(fList,[DataPaths.script,'.m'])); % rmv script from list
+   fList = fList(~contains(fList,'config.json')); % rmv config.json from list
    fList = PlotID.removePltIdFiles(fList); % Do not copy files that are part of plot ID
    if ~isempty(fList)
        PlotID.createFileCopy(fList,folderName,storPath,ID,'userFcn');

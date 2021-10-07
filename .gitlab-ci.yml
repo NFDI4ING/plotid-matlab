@@ -7,3 +7,4 @@ Test Code:
         - matlab
     script:
             -./CI_files/test.sh
+            - cat log.txt

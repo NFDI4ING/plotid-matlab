@@ -6,4 +6,4 @@ Test Code:
     tags:
         - matlab
     script:
-            -./test.sh
+            -./CI_files/test.sh

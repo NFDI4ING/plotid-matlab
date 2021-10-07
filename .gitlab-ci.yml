@@ -4,6 +4,6 @@ stages:
 Test Code:
     stage: Run
     tags:
-        - VM-Win-PlotID 
+        - matlab
     script:
             -./test.sh

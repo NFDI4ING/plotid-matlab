@@ -7,6 +7,8 @@
 
 exitstatus=$?
 
+# cat $LOGFILE
+
 if [[ $exitstatus -eq '0' ]]
 then 
     echo "matlab succed. Exit status: $exitstatus"

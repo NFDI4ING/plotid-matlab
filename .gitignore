@@ -41,3 +41,6 @@ export/*
 # Octave session info
 octave-workspace
 test_data.mat 
+
+#logs
+log.txt

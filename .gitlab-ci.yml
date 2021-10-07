@@ -1,0 +1,9 @@
+#Based on STFS Workshop
+stages:
+    - Run
+Test Code:
+    stage: Run
+    tags:
+        - VM-Win-PlotID 
+    script:
+            -./test.sh

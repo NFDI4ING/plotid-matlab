@@ -34,7 +34,6 @@ function [storagePaths] = createFileCopy(filePaths,folderName,storPath,ID,type)
                     error([type,' is not a valid type for createFileCopy'])
             end %switch 
             
-            % Write the file
             RemotePath = fullfile(storPath,folderName, newfile);
                         
 %           Check if remote file already exists
@@ -50,8 +49,22 @@ function [storagePaths] = createFileCopy(filePaths,folderName,storPath,ID,type)
                 else 
                     RemotePath = fullfile(storPath,folderName,...
                     [name(1:end-length(num2str(count))),num2str(count),ext]);
-                end    
-                warning('Filename already exists in data folder');
+                end
+                [~, name, ~] = fileparts(RemotePath);
+                
+                
+                msg = ['Filename ',name,...
+                    ' already exists in the data folder' newline,...
+                    ' PlotID will add an suffix if you continue.' newline,...
+                    ' This can cause serious confusions.'];
+                warning(msg);                
+                m = input('Do you want to continue, Y/N [Y]:','s');
+                
+                if ismember(m,{'N','n'})
+                   errorMSG = ['Filename already exists in data folder.' newline,...
+                       ' Rename the File and restart PlotID.'];
+                   error();
+                end
             end
             copyfile(FileNameAndLocation,RemotePath);
             storagePaths{i} = RemotePath; 
@@ -59,6 +72,8 @@ function [storagePaths] = createFileCopy(filePaths,folderName,storPath,ID,type)
         disp([type, ' sucessfully published']);
     catch
         warning([type,' export was not sucessful'])
+    if exist('errorMSG')
+        error(errorMSG);
    end %try
 end
 

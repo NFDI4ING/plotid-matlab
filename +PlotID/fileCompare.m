@@ -26,23 +26,6 @@ for i=1:height(fileList)
 
     filepath = fullfile(fileList{i,'folder'},fileList{i,'name'});
     
-
-    %% old
-    %crucial performance due to matlab bug 
-    %(see https://de.mathworks.com/matlabcentral/answers/338553-performance-of-system-dos-function)
-%     if ispc
-%         filename = ['"',filename,'"'];% Bugfix for spaces in path
-%           status = comparejava
-%         % system call that causes performance issues
-%         [status,~] = system(['fc ' filename ' ' char(filepath)]);
-%         % 0 -> identical, 1 -> not identical
-%          status = ~status; % false (not identical), true(identical)
-%                    
-%     elseif isunix %untested!
-%         [status,~] = system(['diff ' filename ' ' filepath]);
-%     else
-%         warning('Platform not supported')
-%     end
     %% comparison with java function
     % TODO test paths with spaces
     status = comparejava(filename, char(filepath));

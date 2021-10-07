@@ -56,12 +56,14 @@ try
     path.rdata =  {dataset1,dataset2} ; % don't forget the extension
 
     PlotID.Publish(path, ID, figs, 'Location', 'CI-Test')
+    result = true;
     
     % clean up 
     delete CI_files/export/* CI_files/*.mat CI_files/*.h5 
     rmdir('CI_files/export','s'); 
-    result = true;
-    clc; clear;
+    
+    clear; clc;
+     
 catch
     result = false;
     warning('simple_test failed');

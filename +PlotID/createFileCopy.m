@@ -1,6 +1,7 @@
-function [] = createFileCopy(filePaths,folderName,storPath,ID,type)
+function [storagePaths] = createFileCopy(filePaths,folderName,storPath,ID,type)
 % Creates a copy of the files (can be used for multiple paths in a cell array)
 % folderName is the name of the exporting folder
+% returns the storage paths were files were stored
     disp(['start to copy ', type]);  
     
     if ~iscell(filePaths)
@@ -8,7 +9,8 @@ function [] = createFileCopy(filePaths,folderName,storPath,ID,type)
         filePaths = {filePaths};
     end
         
-    try        
+    try 
+        storagePaths = cell(numel(filePaths,1));
         for i = 1:numel(filePaths)
             FileNameAndLocation = filePaths{i};
             [~,name,ext] = fileparts(filePaths{i}); % get the extension
@@ -34,7 +36,7 @@ function [] = createFileCopy(filePaths,folderName,storPath,ID,type)
             
             % Write the file
             RemotePath = fullfile(storPath,folderName, newfile);
-            
+                        
 %           Check if remote file already exists
             count = 0;
             while isfile(RemotePath) && ismember(type,{'data','dataCentral'})
@@ -52,6 +54,7 @@ function [] = createFileCopy(filePaths,folderName,storPath,ID,type)
                 warning('Filename already exists in data folder');
             end
             copyfile(FileNameAndLocation,RemotePath);
+            storagePaths{i} = RemotePath; 
         end
         disp([type, ' sucessfully published']);
     catch

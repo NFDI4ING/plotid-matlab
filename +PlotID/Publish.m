@@ -60,14 +60,12 @@ end
 folderName = char(ID);
 
 %% Create Data-Directory
-addpath(storPath); % ToDo necessary? - 
 if isfolder(fullfile(storPath,folderName))
    error(['Folder ',folderName, ' exists - Plot was already published ']);
 elseif mkdir(fullfile(storPath,folderName))
 else
     error('Directory could not be created - check remote path and permissions');
 end
-
 disp('Publishing started');
 
 %% Create a Copy of the script, config and user functions(optional)
@@ -89,7 +87,6 @@ if ~configError %config File must exist
    fprintf(fid,txt); 
    fclose(fid);
 end
-
 
 % user functions
 if options.CopyUserFCN 

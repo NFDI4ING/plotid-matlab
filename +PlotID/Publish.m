@@ -17,7 +17,7 @@ arguments
    options.Method {mustBeMember(options.Method ,{'individual','centralized'})} = 'individual'
    options.ParentFolder (1,:) {mustBeText} = 'export'
    options.CopyUserFCN (1,1) {mustBeNumericOrLogical} = true 
-   options.CSV (1,1) {mustBeNumericOrLogical} = false 
+   options.CSV (1,1) {mustBeNumericOrLogical} = false
 end
 
 %catch multiple figures in fig
@@ -29,7 +29,7 @@ if numel(figure) > 1
     warning(msg);
 end
 
-%read config file
+%% read config file
 try 
    txt = fileread('config.json');
    config = jsondecode(txt);
@@ -41,6 +41,7 @@ catch
    configError = true;
 end
 
+%% storage location
 switch options.Location 
     case 'local'
         if contains(options.ParentFolder, {'/','\'})
@@ -66,7 +67,7 @@ elseif mkdir(fullfile(storPath,folderName))
 else
     error('Directory could not be created - check remote path and permissions');
 end
-disp('Publishing started');
+disp(['publishing of ', ID, ' started']);
 
 %% Create a Copy of the script, config and user functions(optional)
 % script

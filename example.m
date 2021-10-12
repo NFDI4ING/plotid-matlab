@@ -1,6 +1,6 @@
 %% Example Script
 % This Script is meant to demonstrate the capabilities of the PlotID tool.
-%
+
 %% Clear Environment
 clear; clc; close all;
 

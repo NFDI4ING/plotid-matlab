@@ -1,3 +1,6 @@
+# config file changes
+config.json
+
 # Windows default autosave extension
 *.asv
 
@@ -28,11 +31,16 @@ codegen/
 test*.m
 test123_data.h5
 
+
 # files that are created in example.m
 testdata_2.h5
+testdata2.h5
 test_data.mat
 export/*
 
 # Octave session info
 octave-workspace
 test_data.mat 
+
+#logs
+log.txt

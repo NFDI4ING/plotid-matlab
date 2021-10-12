@@ -1,0 +1,10 @@
+#Based on STFS Workshop
+stages:
+    - Run
+Test Code:
+    stage: Run
+    tags:
+        - matlab
+    script:
+        - ./CI_files/runtest.ps1
+        - cat log2.txt

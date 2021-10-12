@@ -1,4 +1,4 @@
-function [IDf,PrjID, Str] = FriendlyID(ID)
+function [IDf,PrjID, Str] = friendlyID(ID)
 %FriendlyID Changes the Hex Number to a human friendly datetime and dateStr
 % IDf ID as DateTime Object, PrjID returns the ProjectID, Str returns the
 % timestamp as String

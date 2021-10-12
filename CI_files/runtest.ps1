@@ -1,7 +1,7 @@
 # runtests.ps1
 $LOGFILE="log2.txt"
 
-$arguments = "-nodesktop", "-nosplash","-minimize","-wait", "-logfile $LOGFILE","-r","runner_test"
+$arguments = "-nosplash","-minimize","-wait", "-logfile $LOGFILE","-r","runner_test"
 $Returnvalue = & 'C:\Program Files\MATLAB\R2021b\bin\matlab.exe' $arguments
 
 CODE=$?

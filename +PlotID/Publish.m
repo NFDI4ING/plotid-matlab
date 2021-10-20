@@ -96,7 +96,7 @@ switch options.Method
         currentPath = fullfile(storPath);
         
         %list all files
-        fList = dir(fullfile(storPath,DataFolderName, '**\*.*'));
+        fList = dir(fullfile(storPath,DataFolderName, ['**',filesep,'*.*']));
         %get list of files and folders in any subfolder
         fList = fList(~[fList.isdir]);  %remove folders from list
         fList = struct2table(fList);

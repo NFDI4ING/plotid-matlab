@@ -62,7 +62,7 @@ try
     delete CI_files/export/* CI_files/*.mat CI_files/*.h5 
     rmdir('CI_files/export','s'); 
     
-    clear; clc;
+    clc;
      
 catch
     result = false;

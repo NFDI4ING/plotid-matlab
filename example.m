@@ -68,14 +68,14 @@ set(gca, 'TickDir', 'out', 'YLim', [0,4]);
 % The functions needs the file location of the script, the location of the
 % data and the figure and can take several options (see readme). 
 
-path.script = mfilename('fullpath'); % filename of the m.script
+locations.script = mfilename('fullpath'); % filename of the m.script
 % file names of the datasets
 
 %(defined above:) dataset1 = 'test_data.mat'; dataset2 = 'testdata2.h5'
-path.rdata =  {dataset1,dataset2} ; % don't forget the extension
+locations.rdata =  {dataset1,dataset2} ; % don't forget the extension
 
 %call publishing
-PlotID.Publish(path, ID, fig(1), 'Location', 'local' ,'Method','individual')
+PlotID.Publish(locations, ID, fig(1), 'Location', 'local' ,'Method','individual')
 
 %% Example 2: multiple plots plot, all based on dataset2 (hdf5)
 % for individual data-sets, use an appropriate array

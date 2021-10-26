@@ -16,6 +16,7 @@ ProjectID = 'Test01';
 x = linspace(0,7);
 y = rand(1,100)+2;
 dataset1 = 'test_data.mat';
+pwd
 save('CI_files/test_data.mat','x','y');
 % some data as .h5
 x1 = linspace(0,2*pi);

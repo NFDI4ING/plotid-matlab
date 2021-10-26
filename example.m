@@ -78,7 +78,7 @@ locations =  {dataset1,dataset2} ; % don't forget the extension
 
 %locations =  {'test_data.mat', 'falsch'};
 %call publishing
-PlotID.Publish(locations,scriptPath, ID, fig(1), 'Location', 'local' ,'Method','individual')
+PlotID.Publish(locations,scriptPath, fig(1), 'Location', 'local' ,'Method','individual')
 
 %% Example 2: multiple plots plot, all based on dataset2 (hdf5)
 % for individual data-sets, use an appropriate array
@@ -99,7 +99,7 @@ rdata =  dataset2 ; % don't forget the extension
 
 % publsihing via a for-loop
 for i=1: numel(fig)
-    PlotID.Publish(rdata, script, IDs{i}, fig(i), 'Location', 'local',...
+    PlotID.Publish(rdata, script, fig(i), 'Location', 'local',...
         'Method','individual');
 end
 
@@ -117,4 +117,4 @@ plot(x1,y1,'-r');
 
 [fig2, ID] = PlotID.TagPlot(fig2,'ProjectID', ProjectID);
 
-PlotID.Publish(locations,scriptPath, ID, fig2, 'Location', 'local','Method','centralized')
+PlotID.Publish(locations,scriptPath, fig2, 'Location', 'local','Method','centralized')

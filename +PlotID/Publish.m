@@ -1,4 +1,4 @@
-function Publish(DataPaths,scriptPath, ID, figure, options)
+function Publish(DataPaths,scriptPath, figure, options)
 %%Publish(DataPaths,scriptPath, ID, figure, options) saves plot, data and measuring script 
 %
 %   DataPaths contains the path(s) to the research data, for multiple files
@@ -20,7 +20,6 @@ function Publish(DataPaths,scriptPath, ID, figure, options)
 arguments
    DataPaths {mustBeDataPath} % location of the data-file(s)
    scriptPath (1,:) {mustBeFile} % location of the matlab script
-   ID (1,:) {mustBeNonzeroLengthText} % ID must be provided
    figure (1,:) {mustBeFigure} % Checks if figure is a figure object
    options.Location {mustBeMember(options.Location ,{'local','server','manual','CI-Test'})} = 'local' % storage path
    options.Method {mustBeMember(options.Method ,{'individual','centralized'})} = 'individual'
@@ -29,6 +28,7 @@ arguments
    options.CSV (1,1) {mustBeNumericOrLogical} = false
 end
 
+%% argument validation 
 %catch multiple figures in fig
 if numel(figure) > 1
     figure = figure(1);
@@ -37,6 +37,20 @@ if numel(figure) > 1
         'Consider an external for loop for multi figure export as provided in example.m'];
     warning(msg);
 end
+
+%get ID from Figure
+
+ID = figure.Tag;
+if isempty(ID)  
+   % no ID found, User dialog for Folder name 
+   ID = inputdlg(['No ID defined- ' newline,...
+       'Please enter a folder name to continue:'],'Please enter a folder name');
+   ID = ID{1};
+   msg = ['No ID found - consider to use the TagPlot function before ',...
+       'you publish ', newline, 'your files will be stored in ' , ID]; 
+   warning(msg);
+end
+    
 
 %% read config file
 try 

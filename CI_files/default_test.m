@@ -56,7 +56,7 @@ try
     % file name of the data
     rdata =  {dataset1,dataset2} ; % don't forget the extension
 
-    PlotID.Publish(rdata,script, ID, figs, 'Location', 'CI-Test')
+    PlotID.Publish(rdata,script, figs, 'Location', 'CI-Test')
     result = true;
     
     % clean up 

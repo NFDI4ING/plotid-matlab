@@ -11,7 +11,7 @@ Feel free to give feedback and feature requests or to take part in the developme
  [TOC]
 
 # Quick User Guide
-**Requirements: ** MATLAB R2021a or newer
+**Requirements:** MATLAB R2021a or newer
 
 `PlotID` works in two Steps:
 

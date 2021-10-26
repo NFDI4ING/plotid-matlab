@@ -1,5 +1,5 @@
 function [result] = default_test()
-%UNTITLED2 This is a simple test if Plot ID works for the default settings
+%default_test() This is a simple test if Plot ID works for the default settings
 %   Detailed explanation goes here
 
 clear; clc; close all;
@@ -23,8 +23,8 @@ x1 = linspace(0,2*pi);
 y1 = sin(x1)+2;
 
 % define file path & name
-fpath = "CI_files/testdata_2.h5";
-dataset2 = 'testdata_2.h5';
+fpath = "CI_files/testdata2.h5";
+dataset2 = 'CI_files/testdata2.h5';
 
 % create hdf5 file and dataset > write data to hdf5 file / dataset
 h5create(fpath, "/x1", size(x1), "Datatype", class(x1))
@@ -51,12 +51,12 @@ try
 
     % The functions needs the file location, the location of the data and the
     % figure
-    path.script = mfilename('fullpath'); % filename of the m.script
+    script = [mfilename('fullpath'),'.m']; % filename of the m.script
 
     % file name of the data
-    path.rdata =  {dataset1,dataset2} ; % don't forget the extension
+    rdata =  {dataset1,dataset2} ; % don't forget the extension
 
-    PlotID.Publish(path, ID, figs, 'Location', 'CI-Test')
+    PlotID.Publish(rdata,script, ID, figs, 'Location', 'CI-Test')
     result = true;
     
     % clean up 

@@ -39,41 +39,43 @@ try
     plot(x,y,'-k');
     hold on
     plot(x1,y1,'-r');
-
-    %% Tag the plot
-    try
-        [figs, ID] = PlotID.TagPlot(fig,'ProjectID', ProjectID);
-
-        %% call a dummy function
-        a=1;
-        a = example_fcn(a);
-
-        %% publishing
-
-        % The functions needs the file location, the location of the data and the
-        % figure
-        script = [mfilename('fullpath'),'.m']; % filename of the m.script
-
-        % file name of the data
-        rdata =  {dataset1,dataset2} ; % don't forget the extension
-
-        PlotID.Publish(rdata,script, figs, 'Location', 'CI-Test')
-        result = true;
-
-        % clean up 
-        delete CI_files/export/* CI_files/*.mat CI_files/*.h5 
-        rmdir('CI_files/export','s'); 
-
-        clc;
-
-    catch
-        result = false;
-        warning('simple_test failed in Stage 2');
-    end
-catch    
-     result = false;
-     warning('simple_test failed in Stage 1'); 
+catch
+    result = false;
+    warning('simple_test failed in Stage 1');
+    exit;
 end
+
+%% Tag the plot
+try
+    [figs, ID] = PlotID.TagPlot(fig,'ProjectID', ProjectID);
+
+    %% call a dummy function
+    a=1;
+    a = example_fcn(a);
+
+    %% publishing
+
+    % The functions needs the file location, the location of the data and the
+    % figure
+    script = [mfilename('fullpath'),'.m']; % filename of the m.script
+
+    % file name of the data
+    rdata =  {dataset1,dataset2} ; % don't forget the extension
+
+    PlotID.Publish(rdata,script, figs, 'Location', 'CI-Test')
+    result = true;
+
+    % clean up 
+    delete CI_files/export/* CI_files/*.mat CI_files/*.h5 
+    rmdir('CI_files/export','s'); 
+
+    clc;
+
+catch
+    result = false;
+    warning('simple_test failed in Stage 2');
+end
+
 
 end
 

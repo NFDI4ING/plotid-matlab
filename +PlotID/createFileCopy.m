@@ -68,7 +68,7 @@ try
         copyfile(FileNameAndLocation,RemotePath);
         storagePaths{i} = RemotePath; 
     end
-    disp([type, ' sucessfully published']);
+    disp([type, ' successfully published']);
 catch
     warning([type,' export was not sucessful'])
     if exist('errorMSG')

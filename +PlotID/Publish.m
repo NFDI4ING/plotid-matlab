@@ -24,8 +24,11 @@ arguments
    options.Location {mustBeMember(options.Location ,{'local','server','manual','CI-Test'})} = 'local' % storage path
    options.Method {mustBeMember(options.Method ,{'individual','centralized'})} = 'individual'
    options.ParentFolder (1,:) {mustBeText} = 'export'
-   options.CopyUserFCN (1,1) {mustBeNumericOrLogical} = true 
+   options.CopyUserFCN (1,1) {mustBeNumericOrLogical} = true
    options.CSV (1,1) {mustBeNumericOrLogical} = false
+   options.ShowMessages(1,1) {mustBeNumericOrLogical} = true
+   options.ForcePublish (1,1) {mustBeNumericOrLogical} = false %publish anyway
+   
 end
 
 %% argument validation 
@@ -50,18 +53,19 @@ if isempty(ID)
        'you publish ', newline, 'your files will be stored in ' , ID]; 
    warning(msg);
 end
-    
+
+dlgObj = PlotID.userDLG(ID,options); % Error and MSG handeling    
+
 
 %% read config file
 try 
    txt = fileread('config.json');
    config = jsondecode(txt);
-   configError = false;
 catch
+   dlgObj.configError = true; 
    msg = ['Error while reading the config file' newline,...
        ' publishing on server not possible'];
-   warning(msg);
-   configError = true;
+   dlgObj.softError(msg);
 end
 
 %% storage location
@@ -81,20 +85,23 @@ switch options.Location
     case 'CI-Test'
         storPath = fullfile(pwd,'CI_files',options.ParentFolder);
 end
-folderName = char(ID);
+
+folderName = ['.',char(ID)]; %hidden folder
 
 %% Create Data-Directory
 if isfolder(fullfile(storPath,folderName))
-   error(['Folder ',folderName, ' exists - Plot was already published ']);
+   dlgObj.error(['Folder ',folderName, ' exists - Plot was already published ']);
 elseif mkdir(fullfile(storPath,folderName))
 else
-    error('Directory could not be created - check remote path and permissions');
+    dlgObj.error('Directory could not be created - check remote path and permissions');
 end
 disp(['publishing of ', ID, ' started']);
 
 %% Create a Copy of the script and user functions(optional)
 % script
-PlotID.createFileCopy({scriptPath},folderName,storPath,ID, 'script');
+[~, status, msg] = PlotID.createFileCopy({scriptPath},folderName,storPath,ID, 'script');
+dlgObj.scriptPublished =status;
+dlgObj.userMSG(msg);
 
 % user functions
 [fList,pList] = matlab.codetools.requiredFilesAndProducts(scriptPath);
@@ -136,27 +143,32 @@ switch options.Method
                 relativeSourcePath = strrep(sourcePath,currentPath,'');
                                 
                 if contains(sourcePath,{'.h5','.hdf5'}) % Linking only for HDF5
-                    PlotID.createLinkedHDF5(relativeSourcePath{1,1},storPath,ID);
+                    linkedHDFPath = fullfile(storPath,folderName);
+                    PlotID.createLinkedHDF5(relativeSourcePath{1,1},linkedHDFPath);
                 end
             else % no identical file exists
                 %Copy the file in data and create the links (if hdf5)
-                [dataPath] = PlotID.createFileCopy(DataPaths{i},'data',storPath,ID,'dataCentral');
-                relativeDataPath = strrep(dataPath,currentPath,'');
+                [dataPath, status, msg] = PlotID.createFileCopy(DataPaths{i},'data',storPath,ID,'dataCentral');
+                pathToData = strrep(dataPath,currentPath,'');
                 %WIP
                 if contains(DataPaths{i},{'.h5','.hdf5'}) % Linking only for HDF5
                    % and create also linked files in the plot folder 
-                   PlotID.createLinkedHDF5(relativeDataPath,storPath,ID);
+                   linkedHDFPath = fullfile(storPath,folderName);
+                   [status] = PlotID.createLinkedHDF5(pathToData,linkedHDFPath);
                 end  %if
             end %if
         end %for
         clear DataFolderName 
     case 'individual'
         % Create a copy of the research data    
-        PlotID.createFileCopy(DataPaths,folderName,storPath,ID, 'data');
+        [~, status, msg] = PlotID.createFileCopy(DataPaths,folderName,storPath,ID, 'data');
 end
-%% Write Config File
+%temporary:
+dlgObj.rdFilesPublished = status;
+dlgObj.userMSG(msg);
 
-if ~configError %config File must exist
+%% Write Config File
+if ~dlgObj.configError %config File must exist
    % copy config file 
    configPath = PlotID.createFileCopy('config.json',folderName,...
        storPath,ID, 'data');
@@ -182,17 +194,16 @@ fclose(fid);
 
 %% Export the Plot
 try 
-       PlotName = [ID,'_plot']; % plotname
-       RemotePath = fullfile(storPath ,folderName, PlotName);
-       % Matlab figure
-       savefig(figure,RemotePath);
-       % the png should only be a preview
-       exportgraphics(figure,[RemotePath,'.png'],'Resolution',300);
+   PlotName = [ID,'_plot']; % plotname
+   RemotePath = fullfile(storPath ,folderName, PlotName);
+   % Matlab figure
+   savefig(figure,RemotePath);
+   % the png should only be a preview
+   exportgraphics(figure,[RemotePath,'.png'],'Resolution',300);
+   dlgObj.figurePublished = true; 
 catch 
-    warning('Plot export was not successful')
+   dlgObj.softError('Plot export was not successful');
 end
-
-disp(['publishing of ', ID , ' done']);
 
 % CSV EXport
 if options.CSV
@@ -205,6 +216,25 @@ if options.CSV
   writetable(T, fullfile(storPath, 'overview_table.csv'),'WriteMode','append');
 end
 
+%% final renaming and error/warning handeling
+% if no error orcurred or if force publish is activated, rename the hidden
+% folder to a non hidden one, otherwise delete it.
+if dlgObj.success || options.ForcePublish
+    oldPath = fullfile(storPath,folderName);
+    newPath = strrep(oldPath,'.',''); %remov dot
+    status = movefile(oldPath,newPath); %rename directory
+else
+    % error from userDlg class!
+end
+
+if status 
+    disp(['publishing of ', ID , ' done']); %always displayed onsucess   
+else % publish was not sucessfull! 
+    %replace with error from userDLG Class
+    dlgObj.error(['publishing of ', ID , ' failed'])
+end
+
+
 end %function
 
 %% Argument Validation Functions
@@ -216,7 +246,7 @@ end
 function mustBeDataPath(DataPaths)
 %checks if input is a valid DataPath object
 
-  if iscellstr(DataPaths)
+  if isstring(DataPaths)
      tf = zeros(1,numel(DataPaths)); 
      for i=1:numel(DataPaths)
          tf(i) = ~isfile(DataPaths{i});

@@ -7,7 +7,8 @@ names = strcat(names, ext); % add ext for comparison
 
 % Get a list of all .m files that are part of Plot id
 packageContent = what('PlotID');
-PltID_flist = packageContent.m; %get list of files 
+% packageContent.classes has no extensions
+PltID_flist = [packageContent.m; strcat(packageContent.classes,'.m')]; 
 
 % Comparison and filter
 fListClean = fList(~ismember(names,PltID_flist));

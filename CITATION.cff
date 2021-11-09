@@ -1,0 +1,21 @@
+# This CITATION.cff file was generated with cffinit.
+# Visit https://bit.ly/cffinit to generate yours today!
+
+cff-version: 1.2.0
+title: >-
+  plotID a toolkit for connecting research data and
+  figures
+message: >-
+  developed at the Chair of Fluid System, Techische
+  Universität Darmstadt
+type: software
+authors:
+  - given-names: Jan
+    family-names: Lemmer
+    email: jan.lemmer@fst.tu-darmstadt.de
+    affiliation: 'Chair of Fluid Systems, TU Darmstadt'
+    orcid: 'https://orcid.org/0000-0002-0638-1567'
+  - given-names: Martin
+    family-names: Hock
+    email: martin.hock@fst.tu-darmstadt.de
+    affiliation: 'Chair of Fluid Systems, TU Darmstadt'

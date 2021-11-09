@@ -51,7 +51,7 @@ classdef userDLG
             end
        end
        
-       function [] = error(message)
+       function [] = error(obj,message)
             %error handles critical errors
             %   critical errors will always result in a matlab error 
             

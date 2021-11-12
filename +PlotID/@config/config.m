@@ -1,7 +1,8 @@
-classdef config
+classdef config < handle
     %CONFIG class handles methoths and attributes related to the config
     %file
     %   Detailed explanation goes here
+    % handle class used for dynamicy property updates
     
     properties (SetAccess = protected)
         configData
@@ -37,13 +38,20 @@ classdef config
             outputArg = true;
         end
         
-        function outputArg = writeConfig(obj,path)
+        function writeConfig(obj,path)
             %writeConfig writes the config file to path
             %   TODo;
             fid = fopen(fullfile(path,obj.configFileName),'w');
             txt = jsonencode(obj.configData,'PrettyPrint',true);
-            fprintf(fid,txt); 
+            %fprintf does not write paths correcctly !!!
+            fwrite(fid,txt);
             fclose(fid);
+        end
+        
+        function  configData = addPublishOptions(obj,mode)
+            %writeConfig writes the config file to path
+            %   TODo;
+           obj.configData.options = obj.plotID_options(mode);
         end
             
         function outputArg = method1(obj,inputArg)

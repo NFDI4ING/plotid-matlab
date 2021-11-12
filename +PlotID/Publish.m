@@ -68,6 +68,7 @@ if isempty(ID)
 end
 
 %% read config file
+% there is only one config Object (handleClass)
 configObj = PlotID.config(options.ConfigFileName);
 % try 
 %    txt = fileread('config.json');

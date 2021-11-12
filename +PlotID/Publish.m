@@ -183,26 +183,35 @@ dlgObj.rdFilesPublished = status;
 dlgObj.userMSG(msg);
 
 %% Write Config File
-if ~dlgObj.configError %config File must exist
+if ~dlgObj.configError 
    % copy config file 
    configPath = PlotID.createFileCopy('config.json',folderName,...
        storPath,ID, 'data');
 else
+   %create config file 
    configPath = fullfile(storPath,folderName,'config.json');
-   config = struct(); 
-   if ispc
-    config.author = getenv('USERNAME');
-   end
+   config = options; 
 end
-% add further Metadata
-config.ProjectID = ID;
-config.CreationDate = datestr(now);
-config.MatlabVersion = version;
-config.ToolboxVersions = pList;
-
 %write config 
 fid = fopen(char(configPath),'w');
 txt = jsonencode(config,'PrettyPrint',true);
+fprintf(fid,txt); 
+fclose(fid);
+
+% add further Metadata
+meta =struct();
+if ispc
+    meta.author = getenv('USERNAME');
+end
+meta.ProjectID = ID;
+meta.CreationDate = datestr(now);
+meta.MatlabVersion = version;
+meta.ToolboxVersions = pList;
+
+% write meta
+metaPath = fullfile(storPath,folderName,'plotID_data.json');
+fid = fopen(char(metaPath),'w');
+txt = jsonencode(meta,'PrettyPrint',true);
 fprintf(fid,txt); 
 fclose(fid);
 

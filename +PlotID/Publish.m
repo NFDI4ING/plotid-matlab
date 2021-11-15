@@ -70,6 +70,10 @@ end
 %% read config file
 % there is only one config Object (handleClass)
 configObj = PlotID.config(options.ConfigFileName);
+if isfield(configObj.configData, 'options')
+   % is working but prune to user errors 
+   options = configObj.configData.options;
+end
 % try 
 %    txt = fileread('config.json');
 %    config = jsondecode(txt);

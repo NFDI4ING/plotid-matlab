@@ -17,6 +17,7 @@ arguments
     options.Fontsize (1,1) {mustBeInteger} = 8
     options.Color (1,3)  {mustBeNonnegative} = 0.65*[1 1 1] % grey
     options.Location (1,:) {mustBeText} = 'east'
+    options.DistanceToAxis {mustBeReal} = .01 % relative distance
     options.Position (1,2) {mustBeVector} = [1,0.4] % default for east
     options.Rotation (1,1) {mustBeReal} = NaN 
 end
@@ -41,19 +42,24 @@ end
 
 switch options.Location
     case 'north'
-        options.Position = [0.4,0.95];
+        y = 1 - options.DistanceToAxis
+        options.Position = [0.4,y];
         Rotation = 0;
     case 'east'
-        options.Position = [1,0.4];
+        x =  1 - options.DistanceToAxis;
+        options.Position = [x,0.4];
         Rotation = 90;
     case 'south'
-        options.Position = [0.4,.02];
+        y = 0 + options.DistanceToAxis;
+        options.Position = [0.4,y];
         Rotation = 0;
     case 'west'
-        options.Position = [.05,0.4];
+        x =  0 + options.DistanceToAxis;
+        options.Position = [x,0.4];
         Rotation = 90;
     case 'southeast'
-        options.Position = [0.8,.02];
+        y = 0 + options.DistanceToAxis;
+        options.Position = [0.8, y];
         Rotation = 0;
     case 'custom'
         % Check if Position is valid

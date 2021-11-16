@@ -1,0 +1,15 @@
+{
+  "Author": "Jan Lemmer",
+  "ProjectID": "kkk",
+  "ServerPath": "\\\\FST-220\\Jans-50GB-SMB\\Lemmer",
+  "options": {
+    "Location": "local",
+    "Method": "individual",
+    "ParentFolder": "export",
+    "ConfigFileName": "config.json",
+    "CopyUserFCN": true,
+    "CSV": true,
+    "ShowMessages": true,
+    "ForcePublish": true
+  }
+}

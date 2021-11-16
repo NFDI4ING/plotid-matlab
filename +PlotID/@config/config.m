@@ -43,7 +43,7 @@ classdef config < handle
             %   TODo;
             fid = fopen(fullfile(path,obj.configFileName),'w');
             txt = jsonencode(obj.configData,'PrettyPrint',true);
-            %fprintf does not write paths correcctly !!!
+            %fprintf does not write paths correctly !!!
             fwrite(fid,txt);
             fclose(fid);
         end

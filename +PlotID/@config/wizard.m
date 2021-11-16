@@ -10,7 +10,7 @@ switch mode
 
         msg = ['Do you want to add a remote path?' newline,...
             'Otherwise your files will be stored locally.' newline,...
-            '>ou can add this later by rerunning the initilisation.'];
+            'You can add this later by rerunning the initilisation.'];
         disp(msg);                
         m = input('Do you want add a remothe path, Y/N [Y]:','s');
 

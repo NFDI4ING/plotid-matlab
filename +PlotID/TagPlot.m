@@ -24,7 +24,8 @@ end
 
 if isempty(options.ProjectID)
    configObj = PlotID.config(options.ConfigFileName);
-   configData = configObj.configData; 
+   configData = configObj.configData;
+   options.ProjectID = configData.ProjectID;
 end
 
 switch options.Location

@@ -67,16 +67,24 @@ if isempty(ID)
    warning(msg);
 end
 
+%% read config file
+% there is only one config Object (handleClass)
+configObj = PlotID.config(options.ConfigFileName);
+if isfield(configObj.configData, 'options')
+   % is working but prune to user errors 
+   options = configObj.configData.options;
+end
+% try 
+%    txt = fileread('config.json');
+%    config = jsondecode(txt);
+% catch
+%    dlgObj.configError = true; 
+% end
+
+
 % Error and MSG handeling
 dlgObj = PlotID.userDLG(ID,options); 
 
-%% read config file
-try 
-   txt = fileread('config.json');
-   config = jsondecode(txt);
-catch
-   dlgObj.configError = true; 
-end
 
 %% storage location
 switch options.Location 
@@ -183,26 +191,38 @@ dlgObj.rdFilesPublished = status;
 dlgObj.userMSG(msg);
 
 %% Write Config File
-if ~dlgObj.configError %config File must exist
-   % copy config file 
-   configPath = PlotID.createFileCopy('config.json',folderName,...
-       storPath,ID, 'data');
-else
-   configPath = fullfile(storPath,folderName,'config.json');
-   config = struct(); 
-   if ispc
-    config.author = getenv('USERNAME');
-   end
-end
-% add further Metadata
-config.ProjectID = ID;
-config.CreationDate = datestr(now);
-config.MatlabVersion = version;
-config.ToolboxVersions = pList;
+exportPath = fullfile(storPath,folderName);
+configObj.writeConfig(exportPath);
 
-%write config 
-fid = fopen(char(configPath),'w');
-txt = jsonencode(config,'PrettyPrint',true);
+% if ~dlgObj.configError 
+%    % copy config file 
+%    configPath = PlotID.createFileCopy('config.json',folderName,...
+%        storPath,ID, 'data');
+% else
+%    %create config file 
+%    configPath = fullfile(storPath,folderName,'config.json');
+%    config = options; 
+% end
+% %write config 
+% fid = fopen(char(configPath),'w');
+% txt = jsonencode(config,'PrettyPrint',true);
+% fprintf(fid,txt); 
+% fclose(fid);
+
+% add further Metadata
+meta =struct();
+if ispc
+    meta.author = getenv('USERNAME');
+end
+meta.ProjectID = ID;
+meta.CreationDate = datestr(now);
+meta.MatlabVersion = version;
+meta.ToolboxVersions = pList;
+
+% write meta
+metaPath = fullfile(storPath,folderName,'plotID_data.json');
+fid = fopen(char(metaPath),'w');
+txt = jsonencode(meta,'PrettyPrint',true);
 fprintf(fid,txt); 
 fclose(fid);
 

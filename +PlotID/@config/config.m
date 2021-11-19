@@ -3,6 +3,11 @@ classdef config < handle
     %file
     %   Detailed explanation goes here
     % handle class used for dynamicy property updates
+      
+    properties (SetAccess = private)
+        mandatoryFields = {'Author', 'ProjectID'} 
+        optionFields 
+    end
     
     properties (SetAccess = protected)
         configData
@@ -17,12 +22,13 @@ classdef config < handle
             try 
               txt = fileread(obj.configFileName);
               obj.configData = jsondecode(txt);
-              checkConfig(obj);
+              assert(checkConfig(obj));        
+           
             catch 
                 msg = ['no valid config File with the filename ',...
                     obj.configFileName, ' found.' newline,...
                     'Please enter the required information manually'];
-                disp(msg); 
+                warning(msg); 
                 obj.configData = obj.wizard('initilise');
                 m = input('Do you want to save the config, Y/N [Y]:','s');
                 if ismember(m,{'Y','y'})
@@ -34,8 +40,10 @@ classdef config < handle
         
         function outputArg = checkConfig(obj)
             %checkConfig validates the config file
-            %   TODo;
-            outputArg = true;
+            % 1. Check if mandatory Fields are set
+            check = isfield(obj.configData,obj.mandatoryFields);
+            outputArg = all(check);
+            
         end
         
         function writeConfig(obj,path)
@@ -50,7 +58,7 @@ classdef config < handle
         
         function  configData = addPublishOptions(obj,mode)
             %writeConfig writes the config file to path
-            %   TODo;
+            %   TODo;            
            obj.configData.options = obj.plotID_options(mode);
         end
             

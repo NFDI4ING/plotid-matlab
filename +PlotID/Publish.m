@@ -39,7 +39,7 @@ if ~iscell(DataPaths)
 end
 
 for i=1:numel(DataPaths)
-    if isstring(DataPaths{i});
+    if isstring(DataPaths{i})
        % strings will cause problems 
        DataPaths{i} = char(DataPaths{i});
     end
@@ -74,13 +74,6 @@ if isfield(configObj.configData, 'options')
    % is working but prune to user errors 
    options = configObj.configData.options;
 end
-% try 
-%    txt = fileread('config.json');
-%    config = jsondecode(txt);
-% catch
-%    dlgObj.configError = true; 
-% end
-
 
 % Error and MSG handeling
 dlgObj = PlotID.userDLG(ID,options); 

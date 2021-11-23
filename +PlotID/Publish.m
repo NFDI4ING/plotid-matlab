@@ -187,21 +187,6 @@ dlgObj.userMSG(msg);
 exportPath = fullfile(storPath,folderName);
 configObj.writeConfig(exportPath);
 
-% if ~dlgObj.configError 
-%    % copy config file 
-%    configPath = PlotID.createFileCopy('config.json',folderName,...
-%        storPath,ID, 'data');
-% else
-%    %create config file 
-%    configPath = fullfile(storPath,folderName,'config.json');
-%    config = options; 
-% end
-% %write config 
-% fid = fopen(char(configPath),'w');
-% txt = jsonencode(config,'PrettyPrint',true);
-% fprintf(fid,txt); 
-% fclose(fid);
-
 % add further Metadata
 meta =struct();
 if ispc

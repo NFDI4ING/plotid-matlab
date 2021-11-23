@@ -1,13 +1,5 @@
-function Publish(DataPaths,scriptPath, figure, options)
-%%Publish(DataPaths,scriptPath, ID, figure, options) saves plot, data and measuring script 
-%
-%   DataPaths contains the path(s) to the research data, for multiple files
-%   use a cell array
-%   scriptPath contains the path to the script, this can be provided with
-%   the simple call of scriptPath = [mfilename('fullpath'),'.m'], note that
-%   the extension is mandatory
-%
-%   Options:
+function Publish(DataPaths, ID, figure, options)
+%Publishes saves plot, data and measuring script 
 %   Location sets the storage location. 'local' sets the storage location
 %   to the current folder (an export folder will be created), 'server' is a
 %   remote path, that is defined in the config file.
@@ -18,31 +10,14 @@ function Publish(DataPaths,scriptPath, figure, options)
 %   path is used, PlotId will use this path a storagePath
 
 arguments
-   DataPaths {mustBeDataPath} % location of the data-file(s)
-   scriptPath (1,:) {mustBeFile} % location of the matlab script
+   DataPaths
+   ID (1,:) {mustBeNonzeroLengthText} % ID must be provided
    figure (1,:) {mustBeFigure} % Checks if figure is a figure object
    options.Location {mustBeMember(options.Location ,{'local','server','manual','CI-Test'})} = 'local' % storage path
    options.Method {mustBeMember(options.Method ,{'individual','centralized'})} = 'individual'
    options.ParentFolder (1,:) {mustBeText} = 'export'
-   options.ConfigFileName (1,:) {mustBeText} = 'config.json' %individual config names possible
-   options.CopyUserFCN (1,1) {mustBeNumericOrLogical} = true
+   options.CopyUserFCN (1,1) {mustBeNumericOrLogical} = true 
    options.CSV (1,1) {mustBeNumericOrLogical} = false
-   options.ShowMessages(1,1) {mustBeNumericOrLogical} = true
-   options.ForcePublish (1,1) {mustBeNumericOrLogical} = false %publish anyway
-   
-end
-
-%% argument validation 
-%catch string and non cell inputs in DataPaths 
-if ~iscell(DataPaths)
-      DataPaths = {DataPaths}; %Cell array
-end
-
-for i=1:numel(DataPaths)
-    if isstring(DataPaths{i})
-       % strings will cause problems 
-       DataPaths{i} = char(DataPaths{i});
-    end
 end
 
 %catch multiple figures in fig
@@ -54,30 +29,17 @@ if numel(figure) > 1
     warning(msg);
 end
 
-%get ID from Figure
-ID = figure.Tag;
-
-if isempty(ID)  
-   % no ID found, User dialog for Folder name 
-   ID = inputdlg(['No ID defined- ' newline,...
-       'Please enter a folder name to continue:'],'Please enter a folder name');
-   ID = ID{1};
-   msg = ['No ID found - consider to use the TagPlot function before ',...
-       'you publish ', newline, 'your files will be stored in ' , ID]; 
-   warning(msg);
-end
-
 %% read config file
-% there is only one config Object (handleClass)
-configObj = PlotID.config(options.ConfigFileName);
-if isfield(configObj.configData, 'options')
-   % is working but prune to user errors 
-   options = configObj.configData.options;
+try 
+   txt = fileread('config.json');
+   config = jsondecode(txt);
+   configError = false;
+catch
+   msg = ['Error while reading the config file' newline,...
+       ' publishing on server not possible'];
+   warning(msg);
+   configError = true;
 end
-
-% Error and MSG handeling
-dlgObj = PlotID.userDLG(ID,options); 
-
 
 %% storage location
 switch options.Location 
@@ -86,43 +48,35 @@ switch options.Location
             storPath = options.ParentFolder;
         else
             % use the script path as export path
-            scriptLocation = fileparts(scriptPath);
-            storPath = fullfile(scriptLocation,options.ParentFolder);
+            scriptPath = fileparts(DataPaths.script);
+            storPath = fullfile(scriptPath,options.ParentFolder);
         end
     case 'server' %from config File
-        if dlgObj.configError
-            msg = ['Error while reading the config file' newline,...
-                ' publishing on server not possible'];         
-            dlgObj.error(msg);
-        end
-        storPath = config.ServerPath;
+         storPath = config.ServerPath;
     case 'manual' %UI
         storPath = uigetdir();
     case 'CI-Test'
         storPath = fullfile(pwd,'CI_files',options.ParentFolder);
 end
+folderName = char(ID);
 
-folderName = ['.',char(ID)]; %hidden folder
-
-%% Create data directory
+%% Create Data-Directory
 if isfolder(fullfile(storPath,folderName))
-   dlgObj.error(['Folder ',folderName, ' exists - Plot was already published ']);
+   error(['Folder ',folderName, ' exists - Plot was already published ']);
 elseif mkdir(fullfile(storPath,folderName))
 else
-    dlgObj.error('Directory could not be created - check remote path and permissions');
+    error('Directory could not be created - check remote path and permissions');
 end
 disp(['publishing of ', ID, ' started']);
 
-%% Create a copy of the script and user functions(optional)
+%% Create a Copy of the script and user functions(optional)
 % script
-[~, status, msg] = PlotID.createFileCopy({scriptPath},folderName,storPath,ID, 'script');
-dlgObj.scriptPublished =status;
-dlgObj.userMSG(msg);
+PlotID.createFileCopy({[DataPaths.script,'.m']},folderName,storPath,ID, 'script');
 
 % user functions
-[fList,pList] = matlab.codetools.requiredFilesAndProducts(scriptPath);
+[fList,pList] = matlab.codetools.requiredFilesAndProducts(DataPaths.script);
 if options.CopyUserFCN 
-   fList = fList(~ismember(fList,scriptPath)); % rmv script from list
+   fList = fList(~ismember(fList,[DataPaths.script,'.m'])); % rmv script from list
    fList = fList(~contains(fList,'config.json')); % rmv config.json from list
    fList = PlotID.removePltIdFiles(fList); % Do not copy files that are part of plot ID
    if ~isempty(fList)
@@ -142,16 +96,16 @@ switch options.Method
         currentPath = fullfile(storPath);
         
         %list all files
-        fList = dir(fullfile(storPath,DataFolderName, ['**',filesep,'*.*']));
+        fList = dir(fullfile(storPath,DataFolderName, '**\*.*'));
         %get list of files and folders in any subfolder
         fList = fList(~[fList.isdir]);  %remove folders from list
         fList = struct2table(fList);
                 
         % Check if the new plot is based on the original data-set    
             % copy the data(once)
-        for i=1:numel(DataPaths)            
+        for i=1:numel(DataPaths.rdata)            
             % check if identical file exists (status = 1)
-            [~, idx] = PlotID.fileCompare(DataPaths{i},fList);
+            [~, idx] = PlotID.fileCompare(DataPaths.rdata{i},fList);
             % create Linked HDF5 files for identical files
             if any(idx)
                 fList.path = fullfile(fList.folder,fList.name);
@@ -159,118 +113,78 @@ switch options.Method
                 relativeSourcePath = strrep(sourcePath,currentPath,'');
                                 
                 if contains(sourcePath,{'.h5','.hdf5'}) % Linking only for HDF5
-                    linkedHDFPath = fullfile(storPath,folderName);
-                    PlotID.createLinkedHDF5(relativeSourcePath{1,1},linkedHDFPath);
+                    PlotID.createLinkedHDF5(relativeSourcePath{1,1},storPath,ID);
                 end
             else % no identical file exists
                 %Copy the file in data and create the links (if hdf5)
-                [dataPath, status, msg] = PlotID.createFileCopy(DataPaths{i},'data',storPath,ID,'dataCentral');
-                pathToData = strrep(dataPath,currentPath,'');
+                [dataPath] = PlotID.createFileCopy(DataPaths.rdata{i},'data',storPath,ID,'dataCentral');
+                relativeDataPath = strrep(dataPath,currentPath,'');
                 %WIP
-                if contains(DataPaths{i},{'.h5','.hdf5'}) % Linking only for HDF5
+                if contains(DataPaths.rdata{i},{'.h5','.hdf5'}) % Linking only for HDF5
                    % and create also linked files in the plot folder 
-                   linkedHDFPath = fullfile(storPath,folderName);
-                   [status] = PlotID.createLinkedHDF5(pathToData,linkedHDFPath);
+                   PlotID.createLinkedHDF5(relativeDataPath,storPath,ID);
                 end  %if
             end %if
         end %for
         clear DataFolderName 
     case 'individual'
         % Create a copy of the research data    
-        [~, status, msg] = PlotID.createFileCopy(DataPaths,folderName,storPath,ID, 'data');
+        PlotID.createFileCopy(DataPaths.rdata,folderName,storPath,ID, 'data');
 end
-%temporary:
-dlgObj.rdFilesPublished = status;
-dlgObj.userMSG(msg);
-
 %% Write Config File
-exportPath = fullfile(storPath,folderName);
-configObj.writeConfig(exportPath);
 
-% add further Metadata
-meta =struct();
-if ispc
-    meta.author = getenv('USERNAME');
+if ~configError %config File must exist
+   % copy config file 
+   configPath = PlotID.createFileCopy('config.json',folderName,...
+       storPath,ID, 'data');
+else
+   configPath = fullfile(storPath,folderName,'config.json');
+   config = struct(); 
+   if ispc
+    config.author = getenv('USERNAME');
+   end
 end
-meta.ProjectID = ID;
-meta.CreationDate = datestr(now);
-meta.MatlabVersion = version;
-meta.ToolboxVersions = pList;
+% add further Metadata
+config.ProjectID = ID;
+config.CreationDate = datestr(now);
+config.MatlabVersion = version;
+config.ToolboxVersions = pList;
 
-% write meta
-metaPath = fullfile(storPath,folderName,'plotID_data.json');
-fid = fopen(char(metaPath),'w');
-txt = jsonencode(meta,'PrettyPrint',true);
+%write config 
+fid = fopen(char(configPath),'w');
+txt = jsonencode(config,'PrettyPrint',true);
 fprintf(fid,txt); 
 fclose(fid);
 
 
 %% Export the Plot
 try 
-   PlotName = [ID,'_plot']; % plotname
-   RemotePath = fullfile(storPath ,folderName, PlotName);
-   % Matlab figure
-   savefig(figure,RemotePath);
-   % the png should only be a preview
-   exportgraphics(figure,[RemotePath,'.png'],'Resolution',300);
-   dlgObj.figurePublished = true; 
+       PlotName = [ID,'_plot']; % plotname
+       RemotePath = fullfile(storPath ,folderName, PlotName);
+       % Matlab figure
+       savefig(figure,RemotePath);
+       % the png should only be a preview
+       exportgraphics(figure,[RemotePath,'.png'],'Resolution',300);
 catch 
-   dlgObj.softError('Plot export was not successful');
+    warning('Plot export was not successful')
 end
+
+disp(['publishing of ', ID , ' done']);
 
 % CSV EXport
 if options.CSV
   T = table();
-  T.research_Data = DataPaths'; T.PlotID(:) = {ID};
-  T.Script_Name(:) = {scriptPath};
+  T.research_Data = DataPaths.rdata'; T.PlotID(:) = {ID};
+  T.Script_Name(:) = {[DataPaths.script,'.m']};
   T.Storage_Location(:) = {storPath};
   T.Date(:) = {datestr(now)};
   T = movevars(T,'PlotID','before',1);
   writetable(T, fullfile(storPath, 'overview_table.csv'),'WriteMode','append');
 end
 
-%% final renaming and error/warning handeling
-% if no error orcurred or if force publish is activated, rename the hidden
-% folder to a non hidden one, otherwise delete it.
-if dlgObj.success || options.ForcePublish
-    oldPath = fullfile(storPath,folderName);
-    newPath = strrep(oldPath,'.',''); %remov dot
-    status = movefile(oldPath,newPath); %rename directory
-else
-    % error from userDlg class!
-end
-
-if status 
-    disp(['publishing of ', ID , ' done']); %always displayed onsucess   
-else % publish was not sucessfull! 
-    %replace with error from userDLG Class
-    dlgObj.error(['publishing of ', ID , ' failed'])
-end
-
-
 end %function
 
-%% Argument Validation Functions
 function tf = mustBeFigure(h)
 %checks if input is a figure object
   tf = strcmp(get(h, 'type'), 'figure') & isa(h, 'matlab.ui.Figure');  
 end
-
-function mustBeDataPath(DataPaths)
-%checks if input is a valid DataPath object
-  if ~iscell(DataPaths)
-      DataPaths = {DataPaths};
-  end
-  tf = zeros(1,numel(DataPaths)); 
-  
-  for i=1:numel(DataPaths) 
-    tf(i) = ~isfile(DataPaths{i});
-  end
-  
-  if any(tf)
-     eidType = 'mustBeDataPath:notaValidFilePath';
-     msgType = 'DataPaths must contain file-path(s)';
-     throwAsCaller(MException(eidType,msgType))
-  end
-end
-

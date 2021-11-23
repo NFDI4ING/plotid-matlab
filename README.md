@@ -11,23 +11,20 @@ Feel free to give feedback and feature requests or to take part in the developme
  [TOC]
 
 # Quick User Guide
-**Requirements:** MATLAB R2021a or newer
-
 `PlotID` works in two Steps:
 
 1. tagging the plot
 `[figs, IDs] = plotId.TagPlot(figs, options)`
+
+
+2. publishing the plot and the associated data
+`plotID.Publish(DataPaths, ID, figure, options)`
+
+`DataPaths.script = mfilename('fullpath');` contains the filename of the m.script
+
+`DataPaths.rdata =  {dataset1, dataset2};`  file names of the datasets (they most be at the path)
+
 You should either set a ProjectID in the config.json (copy & rename the 'example-config.json' to 'config.json'), or pass it as option 'ProjectID' to the TagPlot function.
-
-2. publish the plot and the associated data
-`plotID.Publish(DataPaths,scriptPath,  figure, options)`
-
-`scriptPath` contains the path to the script, this can be provided with  the simple call of `scriptPath = [mfilename('fullpath'),'.m']`, note that
- **the extension is mandatory.**
-
-`DataPaths` contains the path(s) to the research data, for multiple files you can use a cell arrays (they must be at the path).
-`figure` is the figure that should be published.
- 
 
 # PlotID.TagPlot()
 `[figs, IDs] = TagPlot(figs, options)`
@@ -66,7 +63,7 @@ FriendlyID Changes the Hex Number to a human friendly *datetime* and *dateStr*. 
 
 
 # PlotID.Publish() 
-`Publish(DataPaths,scriptPath, figure, options)` \
+`Publish(DataPaths, ID, figure, options)` \
 Publishes saves plot, data and measuring script 
 Location sets the storage location. 'local' sets the storage location  to the current folder (an export folder will be created), 'server' is a remote path, that is defined in the config file. Two Methods are implemented 'individual' stores the data for each plot while 'centralized' uses a data folder and uses reference links to the original data (hdf5 only). ParentFolder is the folder Name where the exported data is stored if a path is used, PlotId will use this path a storagePath
 

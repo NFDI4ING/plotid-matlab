@@ -74,7 +74,7 @@ fprintf(fid,[msg newline]);
 
 %% Tag the plot
 try
-    [figs, ID] = PlotID.TagPlot(fig,'ProjectID', ProjectID);
+    [figs, ID] = PlotID.TagPlot(fig,'ConfigFileName', 'CI_config.json');
 
     %% call a dummy function
     %a=1;

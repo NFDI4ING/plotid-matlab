@@ -1,12 +1,7 @@
 %% This is the PlotID Initialisation file
 % Please run this script before using PlotID
 
-%% Step 1: Add plotID location to you MATLAB path
-% This is necessary to use PlotID in your personal MATLAB Scripts
-addpath(pwd);
-savepath;
-
-%% Section 2 Config File
+%% Section 1 Config File
 % To make things easy, you should use the config file. The following wizard
 % will help you create one:
 writeConfig = true;
@@ -18,7 +13,7 @@ if isfile('config.json')
 end    
 
 if writeConfig
-   config = PlotID.config.wizard('initilise');
+   config = PlotID.config.wizard('initialise');
    fid = fopen('config.json','w');
    txt = jsonencode(config,'PrettyPrint',true);
    fwrite(fid,txt);
@@ -26,4 +21,5 @@ if writeConfig
 end
 
 %%
+clc
 disp('Initialisition done.')

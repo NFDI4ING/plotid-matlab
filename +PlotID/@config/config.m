@@ -29,7 +29,7 @@ classdef config < handle
                     obj.configFileName, ' found.' newline,...
                     'Please enter the required information manually'];
                 disp(msg); 
-                obj.configData = obj.wizard('initilise');
+                obj.configData = obj.wizard('initialise');
                 m = input('Do you want to save the config, Y/N [Y]:','s');
                 if ismember(m,{'Y','y'})
                    obj.writeConfig(fullfile(pwd));

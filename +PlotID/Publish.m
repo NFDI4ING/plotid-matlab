@@ -38,11 +38,15 @@ if ~iscell(DataPaths)
       DataPaths = {DataPaths}; %Cell array
 end
 
+% strings will cause problems, we therfore use chars
 for i=1:numel(DataPaths)
     if isstring(DataPaths{i})
-       % strings will cause problems 
        DataPaths{i} = char(DataPaths{i});
     end
+end
+
+if isstring(scriptPath)
+   scriptPath = char(scriptPath);
 end
 
 %catch multiple figures in fig

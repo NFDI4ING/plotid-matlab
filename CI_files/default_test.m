@@ -10,6 +10,8 @@ if contains(pwd,'CI_files')
     cd .. % move one directory up
 end
 
+addpath('CI_files');
+
 % clean up, if previous run failed
 try
     delete(['CI_files' filesep 'export' filesep '*']);

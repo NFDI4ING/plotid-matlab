@@ -27,7 +27,7 @@ function usrTxt = inputRequired(msg)
 %Input Dialog that repeats if left empty
 inputRequired = true;
 while inputRequired
-    prompt = ['Please enter ', msg , ':'];
+    prompt = ['Please enter ', msg , ': '];
     inpt = input(prompt,'s');
     if isempty(inpt)
         disp('Input must not be empty!');

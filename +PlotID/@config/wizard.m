@@ -4,15 +4,15 @@ function config = wizard(mode)
 
 config = struct();
 switch mode
-    case 'initilise'
+    case 'initiliase'
         config.Author = inputRequired('your Name');
         config.ProjectID = inputRequired('your Project Number');
 
-        msg = ['Do you want to add a remote path?' newline,...
+        msg = ['Do you want to add an export path?' newline,...
             'Otherwise your files will be stored locally.' newline,...
-            'You can add this later by rerunning the initilisation.'];
+            'You can add this later by rerunning the initiliasation.'];
         disp(msg);                
-        m = input('Do you want add a remothe path, Y/N [Y]:','s');
+        m = input('Do you want to add an export path? Y/N [Y]:','s');
 
         if ismember(m,{'Y','y'})
            config.ServerPath = uigetdir();

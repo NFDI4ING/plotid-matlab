@@ -3,13 +3,13 @@
 
 %% Step 1: Add plotID location to you MATLAB path via startup.m
 % Change the current folder to the folder of this m-file.
-cd(fileparts(which(mfilename)));
-plotIDpath = pwd ;
-% Add PlotID path to your startup.m file
-fid = fopen(fullfile(userpath,'startup.m'),'a');
-cmdStr = ['addpath(''', plotIDpath,''');'];
-fprintf(fid,'%s\n', cmdStr);
-fclose(fid);
+%% ToDO: Delete and add to readme 
+% plotIDpath = fileparts(which(mfilename));
+% % Add PlotID path to your startup.m file
+% fid = fopen(fullfile(userpath,'startup.m'),'a+');
+% cmdStr = ['addpath(''', plotIDpath,''');'];
+% fprintf(fid,'%s\n', cmdStr);
+% fclose(fid);
 
 %% Section 2 Config File
 % To make things easy, you should use the config file. The following wizard
@@ -23,7 +23,7 @@ if isfile('config.json')
 end    
 
 if writeConfig
-   config = PlotID.config.wizard('initilise');
+   config = PlotID.config.wizard('initialise');
    fid = fopen('config.json','w');
    txt = jsonencode(config,'PrettyPrint',true);
    fwrite(fid,txt);

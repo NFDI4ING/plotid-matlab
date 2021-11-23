@@ -14,43 +14,42 @@ function [figs, IDs] = TagPlot(figs, options)
 arguments
     figs (1,:) {mustBeFigure}
     options.ProjectID (1,:) {mustBeText}= ''
-    options.Fontsize (1,1) {mustBeInteger} = 8 
+    options.Fontsize (1,1) {mustBeInteger} = 8
+    options.Color (1,3)  {mustBeNonnegative} = 0.65*[1 1 1] % grey
     options.Location (1,:) {mustBeText} = 'east'
+    options.DistanceToAxis {mustBeReal} = .01 % relative distance
     options.Position (1,2) {mustBeVector} = [1,0.4] % default for east
-    options.Rotation (1,1) {mustBeInteger} = 0  
+    options.Rotation (1,1) {mustBeReal} = NaN
+    options.ConfigFileName (1,:) {mustBeText} = 'config.json'
 end
 
 if isempty(options.ProjectID)
-    try
-        txt = fileread('config.json');
-        config = jsondecode(txt);
-    catch
-        config =struct;
-        config.ProjectID = '';
-        warning("No ProjectID was definded and no config.json could be found");
-        
-    end
-   
-   if ~isempty(config.ProjectID)
-       options.ProjectID = config.ProjectID;
-   else
-       warning('no project options.ProjectID defined')
-   end
+   configObj = PlotID.config(options.ConfigFileName);
+   configData = configObj.configData;
+   options.ProjectID = configData.ProjectID;
 end
 
 switch options.Location
     case 'north'
-        options.Position = [0.4,0.95];
-        options.Rotation = 0;
+        y = 1 - options.DistanceToAxis
+        options.Position = [0.4,y];
+        Rotation = 0;
     case 'east'
-        options.Position = [1,0.4];
-        options.Rotation = 90;
+        x =  1 - options.DistanceToAxis;
+        options.Position = [x,0.4];
+        Rotation = 90;
     case 'south'
-        options.Position = [0.4,.02];
-        options.Rotation = 0;
+        y = 0 + options.DistanceToAxis;
+        options.Position = [0.4,y];
+        Rotation = 0;
     case 'west'
-        options.Position = [.05,0.4];
-        options.Rotation = 90;
+        x =  0 + options.DistanceToAxis;
+        options.Position = [x,0.4];
+        Rotation = 90;
+    case 'southeast'
+        y = 0 + options.DistanceToAxis;
+        options.Position = [0.8, y];
+        Rotation = 0;
     case 'custom'
         % Check if Position is valid
         if ~all(0 <= options.Position & options.Position <= 1)
@@ -60,6 +59,10 @@ switch options.Location
     otherwise % set default position
         warning([options.Location, ' is not a defined location, TagPlot uses location east instead']);
         options.Location = 'east'; options.Position = [1,0.4];
+end
+
+if ~isnan(options.Rotation)
+   Rotation = options.Rotation; 
 end
 
 IDs = cell(numel(figs),1);
@@ -72,10 +75,11 @@ for n = 1:numel(figs)
     ylim =get(axes,'YLim');
     xlim =get(axes,'XLim');
     %ID
-    position = [options.Position(1)*xlim(2), options.Position(2)*ylim(2)];
+    
+    position = [options.Position(1), options.Position(2)];
     text(axes,position(1),position(2), IDs{n},'Fontsize',options.Fontsize,...
-    'Rotation',options.Rotation, 'VerticalAlignment','bottom','Color',...
-        0.65*[1 1 1],'BackgroundColor','w');
+    'Rotation',Rotation, 'VerticalAlignment','bottom','Color',...
+        options.Color,'BackgroundColor','w', 'Units', 'normalized');
     set(figs(n),'Tag', IDs{n});    
 end
 

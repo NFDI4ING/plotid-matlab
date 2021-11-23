@@ -28,7 +28,7 @@ classdef config < handle
                 msg = ['no valid config File with the filename ',...
                     obj.configFileName, ' found.' newline,...
                     'Please enter the required information manually'];
-                warning(msg); 
+                disp(msg); 
                 obj.configData = obj.wizard('initilise');
                 m = input('Do you want to save the config, Y/N [Y]:','s');
                 if ismember(m,{'Y','y'})

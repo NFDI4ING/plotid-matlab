@@ -4,7 +4,7 @@ function config = wizard(mode)
 
 config = struct();
 switch mode
-    case 'initiliase'
+    case 'initialise'
         config.Author = inputRequired('your Name');
         config.ProjectID = inputRequired('your Project Number');
 

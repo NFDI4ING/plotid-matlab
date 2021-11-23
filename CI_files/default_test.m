@@ -10,6 +10,8 @@ if contains(pwd,'CI_files')
     cd .. % move one directory up
 end
 
+addpath('CI_files');
+
 % clean up, if previous run failed
 try
     delete(['CI_files' filesep 'export' filesep '*']);
@@ -27,6 +29,13 @@ fid = fopen(fullfile('CI_files','log.txt'),'w');
 txt = ['default test started ' newline];
 fprintf(fid,txt); 
 
+% create Config for CI-Tests
+fid1 = fopen(fullfile('CI_files','CI_config.json'),'w');
+configData.Author = 'CI-Test'; configData.ProjectID = 'CI-001';
+txt = jsonencode(configData,'PrettyPrint',true);
+%fprintf does not write paths correctly !!!
+fwrite(fid1,txt);
+fclose(fid1);
 
 try
     ProjectID = 'Test01';
@@ -67,7 +76,7 @@ fprintf(fid,[msg newline]);
 
 %% Tag the plot
 try
-    [figs, ID] = PlotID.TagPlot(fig,'ProjectID', ProjectID);
+    [figs, ID] = PlotID.TagPlot(fig,'ConfigFileName', 'CI_config.json');
 
     %% call a dummy function
     %a=1;
@@ -82,7 +91,9 @@ try
     % file name of the data
     rdata =  {dataset1,dataset2} ; % don't forget the extension
 
-    PlotID.Publish(rdata,script, figs, 'Location', 'CI-Test')
+    PlotID.Publish(rdata,script, figs, 'Location', 'CI-Test',...
+        'ConfigFileName', 'CI_config.json');
+    
     msg = 'simple_test succeed Stage 2';   
 
 catch
@@ -109,6 +120,7 @@ try
     delete(['CI_files' filesep '*.mat']);
     delete(['CI_files' filesep '*.h5']);
     rmdir(['CI_files' filesep 'export'],'s');
+    delete(fullfile('CI_files','CI_config.json'));
 end
 
 end

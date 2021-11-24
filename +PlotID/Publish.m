@@ -58,6 +58,12 @@ if numel(figure) > 1
     warning(msg);
 end
 
+% catch missing .m extension
+[~,~, scriptExt] = fileparts(scriptPath);
+if isempty(scriptExt)
+    scriptPath = [scriptPath,'.m'];
+end
+
 %get ID from Figure
 ID = figure.Tag;
 
@@ -183,6 +189,9 @@ switch options.Method
             if any(idx)
                 fList.path = fullfile(fList.folder,fList.name);
                 sourcePath = fList{idx,'path'};
+                if ~iscell(sourcePath)
+                    sourcePath = {sourcePath};
+                end
                 relativeSourcePath = strrep(sourcePath,currentPath,'');
                                 
                 if contains(sourcePath,{'.h5','.hdf5'}) % Linking only for HDF5

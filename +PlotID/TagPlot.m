@@ -18,7 +18,7 @@ arguments
     options.Color (1,3)  {mustBeNonnegative} = 0.65*[1 1 1] % grey
     options.Location (1,:) {mustBeMember(options.Location,{'north','east',...
         'southeast','south','west','custom'})} = 'east'
-    options.DistanceToAxis {mustBeReal} = .01 % relative distance
+    options.DistanceToAxis {mustBeReal} = .02 % relative distance
     options.Position (1,2) {mustBeVector} = [1,0.4] % default for east
     options.Rotation (1,1) {mustBeReal} = NaN
     options.ConfigFileName (1,:) {mustBeText} = 'config.json'

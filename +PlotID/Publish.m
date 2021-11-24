@@ -107,12 +107,23 @@ switch options.Location
 end
 
 folderName = ['.',char(ID)]; %hidden folder
+folderNameV = char(ID); %visible Folder
 
 %% Create data directory
+overwriteDir = false;
+% if invisible Folder exists, delete it (publish was not succesfull before)
 if isfolder(fullfile(storPath,folderName))
-   dlgObj.error(['Folder ',folderName, ' exists - Plot was already published ']);
-elseif mkdir(fullfile(storPath,folderName))
-else
+   rmdir(fullfile(storPath,folderName),'s')
+end
+% if folder already published: ask User
+if isfolder(fullfile(storPath,folderNameV))
+   msg = ['Folder ',folderNameV, ' exists - Plot was already published '];
+   disp(msg);
+   dialogMsg = 'Do you want to overwrite the existing files';
+   overwriteDir = dlgObj.userDialog(dialogMsg, msg); 
+end
+% create folder
+if ~mkdir(fullfile(storPath,folderName))
     dlgObj.error('Directory could not be created - check remote path and permissions');
 end
 disp(['publishing of ', ID, ' started']);
@@ -239,9 +250,11 @@ end
 if dlgObj.success || options.ForcePublish
     oldPath = fullfile(storPath,folderName);
     newPath = strrep(oldPath,'.',''); %remov dot
+    if overwriteDir
+       rmdir(newPath,'s');
+       dlgObj.userMSG(['old export ', folderNameV, ' deleted']); 
+    end
     status = movefile(oldPath,newPath); %rename directory
-else
-    % error from userDlg class!
 end
 
 if status 

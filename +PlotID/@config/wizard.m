@@ -15,7 +15,7 @@ switch mode
         m = input('Do you want to add an export path? Y/N [Y]:','s');
 
         if ismember(m,{'Y','y'})
-           config.ServerPath = uigetdir();
+           config.ExportPath = uigetdir();
         end
     otherwise
         error('wizard mode undefined in CLASS config');

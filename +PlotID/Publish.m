@@ -74,9 +74,13 @@ end
 %% read config file
 % there is only one config Object (handleClass)
 configObj = PlotID.config(options.ConfigFileName);
+% add user options 
 if isfield(configObj.configData, 'options')
-   % is working but prune to user errors 
-   options = configObj.configData.options;
+   fldnames = fieldnames(configObj.configData.options);
+   for ii=1:numel(fldnames) 
+      field = fldnames{ii};
+      options.(field) = configObj.configData.options.(field);
+   end
 end
 
 % Error and MSG handeling
@@ -92,14 +96,22 @@ switch options.Location
             % use the script path as export path
             scriptLocation = fileparts(scriptPath);
             storPath = fullfile(scriptLocation,options.ParentFolder);
+        end    
+    case 'exportPath' %legacy
+        if isfolder(configObj.exportPath)
+           storPath = configObj.exportPath;
+        else
+           msg = ['Your Export folder ', storPath, newline,...
+                'does not exist - publishing  not possible'];         
+           dlgObj.error(msg);
         end
-    case 'server' %from config File
+    case 'server' %legacy
         if dlgObj.configError
             msg = ['Error while reading the config file' newline,...
                 ' publishing on server not possible'];         
             dlgObj.error(msg);
         end
-        storPath = config.ServerPath;
+        storPath = configObj.configData.ServerPath;
     case 'manual' %UI
         storPath = uigetdir();
     case 'CI-Test'
@@ -258,7 +270,7 @@ if dlgObj.success || options.ForcePublish
 end
 
 if status 
-    disp(['publishing of ', ID , ' done']); %always displayed onsucess   
+    disp(['publishing of ', ID , ' to ', newPath, ' done']); %always displayed onsucess   
 else % publish was not sucessfull! 
     %replace with error from userDLG Class
     dlgObj.error(['publishing of ', ID , ' failed'])

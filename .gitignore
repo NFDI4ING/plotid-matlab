@@ -29,7 +29,8 @@ codegen/
 
 # Personal test files
 test*.m
-test123_data.h5
+test*.h5
+cleanUP.m
 
 
 # files that are created in example.m
@@ -41,7 +42,6 @@ unused*/*
 
 # Octave session info
 octave-workspace
-test_data.mat 
 
 #logs
 log.txt

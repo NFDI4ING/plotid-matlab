@@ -43,6 +43,20 @@ classdef userDLG
             obj.msg = message;
         end
         
+       function [status] = userDialog(obj,dialogMessage, errorMessage)
+            %userDialog displays Y/N user input
+            %   if the user selects no an Error will be thrown 
+            m = '';
+            while ~ismember(m,{'Y','y','n','N'})
+              m = input([dialogMessage,', Y/N [Y]? '],'s');
+            end
+              if ismember(m,{'Y','y'})
+                  status = true;
+              else
+                 obj.error(errorMessage) 
+              end           
+       end
+       
        function [] = userMSG(obj,message)
             %userMSG user message without priority
             %   MSG will only be displaye if ShowMessages is true

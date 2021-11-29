@@ -38,8 +38,7 @@ classdef userDLG
         end
         
         function obj = set.msg(obj,message)
-            %setmsg Summary of this method goes here
-            %   Detailed explanation goes here
+            %setmsg sets a message text
             obj.msg = message;
         end
         
@@ -82,12 +81,6 @@ classdef userDLG
             else
                 error(message);
             end
-        end
-        
-        function outputArg = method1(obj,inputArg)
-            %METHOD1 Summary of this method goes here
-            %   Detailed explanation goes here
-            outputArg = obj.Property1 + inputArg;
         end
     end
 end

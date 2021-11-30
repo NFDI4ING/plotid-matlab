@@ -1,9 +1,7 @@
 **PlotID**
 
-`PlotID` is a toolkit that labels your plots and figures and copies all associated data (research data, plotting script, user-functions and a copy of the figure) to the desired location.
-
-This version of  `PlotID` is build for `MATLAB`.
-
+`PlotID` is a toolkit that labels your plots and figures and copies all associated data (research data, plotting script, user-functions and a copy of the figure) to the desired location.\
+This version of  `PlotID` is build for `MATLAB`. \
 `PlotID` provides two core functions **TagPlot** and **Publish** which are described in detail below.
 
 Feel free to give feedback and feature requests or to take part in the development process.
@@ -13,19 +11,25 @@ Feel free to give feedback and feature requests or to take part in the developme
 # Quick User Guide
 **Requirements:** MATLAB R2021a or newer
 
+**First use:**
+1. Put your PlotID folder in you [userpath](https://uk.mathworks.com/help/matlab/ref/userpath.html) on Windows this is 
+`C:\Users\USERNAME\Documents\MATLAB`. \
+When using a diffrent folder, make sure the folder is on your [search path](https://uk.mathworks.com/help/matlab/matlab_env/add-remove-or-reorder-folders-on-the-search-path.html).
+
+2. Run `Initialisation.m` and follow the command line instructions.\
+The **ProjectID** is your custom project number, it well be the prefix of the ID created by `PlotID` (e.g. JL-001).  Save your config file.
+
+**Intended use:**\
 `PlotID` works in two Steps:
 
-1. tagging the plot
-`[figs, IDs] = plotId.TagPlot(figs, options)`
-You should either set a ProjectID in the config.json (copy & rename the 'example-config.json' to 'config.json'), or pass it as option 'ProjectID' to the TagPlot function.
+1. Tag the plot
+`[figs, IDs] = PlotId.TagPlot(figs, options)`
 
-2. publish the plot and the associated data
-`plotID.Publish(DataPaths,scriptPath,  figure, options)`
+2. Publish the plot and the associated data
+`PlotID.Publish(DataPaths,scriptPath,  figure, options)`
 
-`scriptPath` contains the path to the script, this can be provided with  the simple call of `scriptPath = [mfilename('fullpath'),'.m']`, note that
- **the extension is mandatory.**
-
-`DataPaths` contains the path(s) to the research data, for multiple files you can use a cell arrays (they must be at the path).
+`scriptPath` contains the path to the script, this can be provided with the simple call of `scriptPath = [mfilename('fullpath'),'.m']` \
+`DataPaths` contains the path(s) to the research data, for multiple files you can use a cell arrays (they must be at the path). \
 `figure` is the figure that should be published.
  
 
@@ -102,14 +106,54 @@ fileCompare checks if file1 is (binary) identical to a file in filelist, it retu
 removePltIdFiles removes functions that are part of PlotID out of flist.
 
 # How to use the .config file
-The config file is a JSON-File. At the moment two options can be set in the config file, the project ID and the remote Path.
+The config file is a JSON-File. The config file stores user data and options of `PlotID`. It will be created when you use PlotID for the first time. Follow the Instructions to create the file. _Note:_ for basic usage no manual changes on the config file are required. \
+
+**Note:** If you mess up your config-file simply delete it, PlotID will create a new one the next time you use it.
+
+## Define an export path
+If you define an export path in the config.json this path is used as location for the exported data.
+
+## Store custom options for Publish
+**add custom publish options to the config file** \
+you can define your custom options for publish in the config file. **Important:** They will always have priority against Name-Value pairs!
+
 
 ```
-{
-    "ProjectID": "your ProjectID", 
-    "ServerPath": "\\\\Server\\Folder1\\Subfolder"
-}
+configFileName = 'config.json';
+configObj = PlotID.config(configFileName);
 ```
+This method adds the default config to your config file
+```
+configObj.addPublishOptions('default');
+```
+
+You can change the options in the json file, but be carefull no argumentValidation will be done on options from the config file!
+
+## Working with multiple (project dependend) config files
+
+<details><summary> Expand </summary>
+It is possible to use individual config files for each project (configP1.json, configP2.json, ...) \
+
+1. Create a new config file programatically 
+```
+customConfigFileName = 'configP1.json';
+configObj = PlotID.config(customConfigFileName);
+configObj.addPublishOptions('default');
+```
+
+2. Use the custom Config
+you need to provide the name of your custom config file to tagplot as well as to publish by using the Name-Value Pair:
+` 'ConfigFileName','YOURNAME.json'` :
+
+```
+ [figs, IDs] = PlotID.TagPlot(figs, 'ConfigFileName','configP1.json');
+ Publish(DataPaths,scriptPath, 'ConfigFileName','configP1.json')
+```
+
+</details>
+
+# Aknowledgements
+The authors would like to thank the Federal Government and the Heads of Government of the Länder, as well as the Joint Science Conference (GWK), for their funding and support within the framework of the NFDI4Ing consortium. Funded by the German Research Foundation (DFG) - project number 442146713.
 
 # Known Issues
 # FAQs

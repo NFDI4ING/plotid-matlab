@@ -1,7 +1,7 @@
 %% Example Script
-% This Script is meant to demonstrate the capabilities of the PlotID tool.
-% please run Initilisation.m before first time usage 
-%% Clear an set Environment
+% This Script is ment to demonstrate the capabilities of the PlotID tool.
+% please run Initilisation.m before first time use
+%% Clear and set Environment
 clear; clc; close all;
 addpath('Examples');
 
@@ -55,7 +55,7 @@ fig2 = figure; plot(x,y,'-k'); box off; set(gca, 'TickDir', 'out', 'YLim', [0,4]
 scriptPath = [mfilename('fullpath'),'.m']; 
 
 % file paths of the datasets used for the plot (don't forget the extension)
-% datapath = test_data.mat 
+% datapath = 'test_data.mat'; 
 locations =  datapath; 
 
 %call publish
@@ -66,7 +66,7 @@ PlotID.Publish(locations,scriptPath, fig2)
 
 %% Further examples and help
 % You find more examples in the Examples folder:
-% Advanced Usage 
+% Advanced usage 
 % Working with HDF5-files
 % Using a central data folder
 % How to use advanced config-files

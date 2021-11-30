@@ -1,6 +1,6 @@
 function [options] = plotID_options(input)
-%PLOTID_OPTIONS Summary of this function goes here
-%   Detailed explanation goes here
+%PLOTID_OPTIONS gives you a struct with all the options defined in publish
+%   Two modes are implemented default and debug
 
 options = struct();
 switch input

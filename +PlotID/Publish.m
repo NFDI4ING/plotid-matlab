@@ -282,7 +282,7 @@ end
 
 if status 
     disp(['publishing of ', ID , ' to ', newPath, ' done']); %always displayed onsucess   
-else % publish was not sucessfull! 
+else % publish was not successfull! 
     %replace with error from userDLG Class
     dlgObj.error(['publishing of ', ID , ' failed'])
 end

@@ -93,7 +93,7 @@ An overview of all published plots and the associated data will be stored in a c
 Creates a copy of the files (can be used for multiple paths in a cell array). folderName is the name of the exporting folder
 ## createLinkedHDF ()
 `[status] = createLinkedHDF5(SourceFile,TargetPath,ID)` \
-createLinkedHDF5 creates a HDF file that references the Sourcefile. TargetPath is the storage location, ID the foldername, Status returns true if the function was sucessfull.
+createLinkedHDF5 creates a HDF file that references the Sourcefile. TargetPath is the storage location, ID the foldername, Status returns true if the function was successfull.
 ## fileCompare()
 `[status, id] = fileCompare(filename,fileList)`  \
 fileCompare checks if file1 is (binary) identical to a file in filelist, it returns a sttus and the id of the identical file. The function uses the windows system function fc or the unix function diff (not tested).

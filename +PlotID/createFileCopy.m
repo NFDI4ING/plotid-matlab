@@ -72,7 +72,7 @@ try
     msg =([type, ' successfully published']);
 catch
     status = false;
-    warning([type,' export was not sucessful'])
+    warning([type,' export was not successful'])
     if exist('errorMSG')
         error(errorMSG);
     end 

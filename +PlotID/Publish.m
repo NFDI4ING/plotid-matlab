@@ -138,7 +138,12 @@ if isfolder(fullfile(storPath,folderNameV))
    msg = ['Folder ',folderNameV, ' exists - Plot was already published '];
    disp(msg);
    dialogMsg = 'Do you want to overwrite the existing files';
-   overwriteDir = dlgObj.userDialog(dialogMsg, msg); 
+   overwriteDir = dlgObj.userQuestion(dialogMsg);
+   if ~overwriteDir % USR does not want to overwrite
+       warning('PlotID has finished without an export');
+       disp('rerun TagPlot if you need a new ID or consider overwriting.');
+       return; %terminate
+   end
 end
 % create folder
 if ~mkdir(fullfile(storPath,folderName))

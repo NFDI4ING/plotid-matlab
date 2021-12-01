@@ -14,10 +14,10 @@ addpath('CI_files');
 
 % clean up, if previous run failed
 try
-    delete(['CI_files' filesep 'export' filesep '*']);
+    delete(['CI_files' filesep 'PlotID_export' filesep '*']);
     delete(['CI_files' filesep '*.mat']);
     delete(['CI_files' filesep '*.h5']);
-    rmdir(['CI_files' filesep 'export'],'s');
+    rmdir(['CI_files' filesep 'PlotID_export'],'s');
 end
 
 % initialise
@@ -116,10 +116,10 @@ fclose(fid);
 
 % final clean up
 try
-    delete(['CI_files' filesep 'export' filesep '*']);
+    delete(['CI_files' filesep 'PlotID_export' filesep '*']);
     delete(['CI_files' filesep '*.mat']);
     delete(['CI_files' filesep '*.h5']);
-    rmdir(['CI_files' filesep 'export'],'s');
+    rmdir(['CI_files' filesep 'PlotID_export'],'s');
     delete(fullfile('CI_files','CI_config.json'));
 end
 

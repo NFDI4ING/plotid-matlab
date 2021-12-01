@@ -20,14 +20,14 @@ try
     rmdir(['CI_files' filesep 'export'],'s');
 end
 
-% initialise 
+% initialise
 numberOfTests = 2;
 testResults = zeros(numberOfTests,1);
 
 %start log
 fid = fopen(fullfile('CI_files','log.txt'),'w');
 txt = ['default test started ' newline];
-fprintf(fid,txt); 
+fprintf(fid,txt);
 
 % create Config for CI-Tests
 fid1 = fopen(fullfile('CI_files','CI_config.json'),'w');
@@ -69,7 +69,7 @@ try
 catch
     testResults(1) = 1; %test fails
     msg = 'simple_test failed in Stage 1';
-    warning(msg);   
+    warning(msg);
 end
 
 fprintf(fid,[msg newline]);
@@ -93,13 +93,13 @@ try
 
     PlotID.Publish(rdata,script, figs, 'Location', 'CI-Test',...
         'ConfigFileName', 'CI_config.json');
-    
-    msg = 'simple_test succeed Stage 2';   
+
+    msg = 'simple_test succeed Stage 2';
 
 catch
     testResults(2) = 1; %fail
     msg = 'simple_test failed in Stage 2';
-    warning(msg); 
+    warning(msg);
 end
 fprintf(fid,[msg newline]); %log
 
@@ -107,15 +107,15 @@ fprintf(fid,[msg newline]); %log
 if any(testResults)
     result = 1; %fail
     warning('test failed');
-else 
+else
     result = 0; % pass
     disp('test succeed');
 end
 
 fclose(fid);
 
-% final clean up 
-try 
+% final clean up
+try
     delete(['CI_files' filesep 'export' filesep '*']);
     delete(['CI_files' filesep '*.mat']);
     delete(['CI_files' filesep '*.h5']);

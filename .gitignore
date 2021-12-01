@@ -1,5 +1,5 @@
 # config file changes
-config.json
+config*.json
 
 # Windows default autosave extension
 *.asv
@@ -29,7 +29,8 @@ codegen/
 
 # Personal test files
 test*.m
-test123_data.h5
+test*.h5
+cleanUP.m
 
 
 # files that are created in example.m
@@ -37,10 +38,11 @@ testdata_2.h5
 testdata2.h5
 test_data.mat
 export/*
+Examples/export/*
+unused*/*
 
 # Octave session info
 octave-workspace
-test_data.mat 
 
 #logs
 log.txt

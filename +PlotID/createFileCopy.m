@@ -1,10 +1,10 @@
-function [storagePaths] = createFileCopy(filePaths,folderName,storPath,ID,type)
+function [storagePaths, status, msg] = createFileCopy(filePaths,folderName,storPath,ID,type)
 % Creates a copy of the files (can be used for multiple paths in a cell array)
 % folderName is the name of the exporting folder
 % returns the storage paths were files were stored
     
 if ~iscell(filePaths)
-    %fixes Issue if Filepath is a char and not a cell array
+    %fixes Issue if filepath is a char and not a cell array
     filePaths = {filePaths};
 end
         
@@ -68,9 +68,11 @@ try
         copyfile(FileNameAndLocation,RemotePath);
         storagePaths{i} = RemotePath; 
     end
-    disp([type, ' sucessfully published']);
+    status = true;
+    msg =([type, ' successfully published']);
 catch
-    warning([type,' export was not sucessful'])
+    status = false;
+    warning([type,' export was not successful'])
     if exist('errorMSG')
         error(errorMSG);
     end 

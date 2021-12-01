@@ -38,8 +38,7 @@ classdef userDLG
         end
         
         function obj = set.msg(obj,message)
-            %setmsg Summary of this method goes here
-            %   Detailed explanation goes here
+            %setmsg sets a message text
             obj.msg = message;
         end
         
@@ -56,7 +55,7 @@ classdef userDLG
                  obj.error(errorMessage) 
               end           
        end
-       
+           
        function [] = userMSG(obj,message)
             %userMSG user message without priority
             %   MSG will only be displaye if ShowMessages is true
@@ -83,12 +82,22 @@ classdef userDLG
                 error(message);
             end
         end
-        
-        function outputArg = method1(obj,inputArg)
-            %METHOD1 Summary of this method goes here
-            %   Detailed explanation goes here
-            outputArg = obj.Property1 + inputArg;
-        end
     end
-end
+    
+    methods(Static)
+       function [status] = userQuestion(dialogMessage)
+        %userQuestion displays Y/N user input
+          m = '';
+          while ~ismember(m,{'Y','y','n','N'})
+              m = input([dialogMessage,', Y/N [Y]? '],'s');
+          end
+          if ismember(m,{'Y','y'})
+              status = true;
+          else
+             status = false;
+          end           
+       end 
+    end %static 
+    
+end % class
 

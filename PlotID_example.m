@@ -1,7 +1,8 @@
 %% Example Script
-% This Script is meant to demonstrate the capabilities of the PlotID tool.
-% please run Initilisation.m before first time usage 
-%% Clear an set Environment
+% This Script is mend to demonstrate the capabilities of the PlotID tool.
+% please run Initilisation.m before first time use
+
+%% Clear and set environment
 clear; clc; close all;
 addpath('Examples');
 
@@ -14,9 +15,9 @@ addpath('Examples');
 fig1 = figure;
 plot(x,y,'-k'); box off; set(gca, 'TickDir', 'out', 'YLim', [0,4]);
 
-%% Basic Usage
-% PlotID Implementation starts here.
-%% 1. Tag the plot
+% -------------- PlotID Implementation starts here. -------------------------
+
+%% ----- 1. Tag the plot -----
 % TagPlot adds visible ID(s) to the figure(s) and to the figures property 'Tag'
 % every time you run tagPlot you will get an new ID
 
@@ -39,9 +40,9 @@ fig2 = figure; plot(x,y,'-k'); box off; set(gca, 'TickDir', 'out', 'YLim', [0,4]
 
 % You can find the description to all options in the readme
 
-%% 2. Publishing
-% Second part of plotID 
-% Exports your Plot, the research Data and the associated scripts to a
+%%  ----  2. Publishing -----
+% Second part of PlotID 
+% Exports your plot, the research data and the associated scripts to a
 % folder named with your ID
 
 % The functions needs the file location of the script, the location of the
@@ -54,19 +55,20 @@ fig2 = figure; plot(x,y,'-k'); box off; set(gca, 'TickDir', 'out', 'YLim', [0,4]
 % Path of the m.script that you use for creating your plot.
 scriptPath = [mfilename('fullpath'),'.m']; 
 
-% file paths of the datasets used for the plot (don't forget the extension)
-% datapath = test_data.mat 
+% file paths of the datasets used for the plot (don't forget the extension) 
+% note: use absolute paths for best practice
+% datapath = 'test_data.mat'; 
 locations =  datapath; 
 
 %call publish
 PlotID.Publish(locations,scriptPath, fig2)
 
-% your plot, script and all the data that your provide are now published
+% Your plot, script and all the data that your provide are now published.
 
-
+% ---------------------------------
 %% Further examples and help
 % You find more examples in the Examples folder:
-% Advanced Usage 
-% Working with HDF5-files
-% Using a central data folder
-% How to use advanced config-files
+%   - Advanced usage 
+%   - Working with HDF5-files
+%   - Using a central data folder
+%   - How to use advanced config-files

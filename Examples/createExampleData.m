@@ -1,6 +1,8 @@
 function [x,y, fpath] = createExampleData(option)
-%CREATEEXAMPLEDATA creates x,y Data needed for all PlotID Examples
-%  fpath contains the file path of the example data
+%CREATEEXAMPLEDATA creates x,y data needed for the PlotID examples
+% fpath contains the file path of the example data
+% there are two options, the option 'matlab' creates a matlab file and the
+% hdf option a hdf5 file
 
 switch option
     case 'hdf'
@@ -22,7 +24,7 @@ switch option
         h5write(fpath, "/x", x)
         h5write(fpath, "/y", y)
     case 'matlab'
-        % Creating Random Data to use as data-file
+        % Creating random data to use as data-file
         x = linspace(0,7); y = rand(1,100)+2;
         dataset = 'test_data.mat';
         % Use absolute paths for good practise

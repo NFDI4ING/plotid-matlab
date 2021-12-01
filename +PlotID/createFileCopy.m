@@ -4,7 +4,7 @@ function [storagePaths, status, msg] = createFileCopy(filePaths,folderName,storP
 % returns the storage paths were files were stored
     
 if ~iscell(filePaths)
-    %fixes Issue if Filepath is a char and not a cell array
+    %fixes Issue if filepath is a char and not a cell array
     filePaths = {filePaths};
 end
         

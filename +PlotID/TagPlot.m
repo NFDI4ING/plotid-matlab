@@ -2,15 +2,17 @@ function [figs, IDs] = TagPlot(figs, options)
 %TagPlot adds IDs to figures
 %   The ID is placed visual on the figure window and as Tag (property of figure)
 %   TagPlot can tag multiple figures at once.
-%   If a single Plot is taged IDs is a char, otherwise it is a cell array of
+%   If a single Plot is tagged IDs is a char, otherwise it is a cell array of
 %   chars 
 %   options.ProjectID is the project number (string or char), if empty the ID from the
 %   config file is used
 %   
-%   The ID is placed on the 'east' per default, if you want it somwhere
+%   The ID is placed on the 'east' per default, if you want it somewhere
 %   else, use the 'Location' option. 'north','east','south','west' are
 %   predefined, otherwise use the 'custom' option and provide the desired
 %   'Position' (relative to your x- and y-axis limits)
+%   'ConfigFileName' is the config-file which is used for the ProjectID
+%   If you use multiple config files you need to use this option.
 arguments
     figs (1,:) {mustBeFigure}
     options.ProjectID (1,:) {mustBeText}= ''
@@ -76,7 +78,6 @@ for n = 1:numel(figs)
     ylim =get(axes,'YLim');
     xlim =get(axes,'XLim');
     %ID
-    
     position = [options.Position(1), options.Position(2)];
     text(axes,position(1),position(2), IDs{n},'Fontsize',options.Fontsize,...
     'Rotation',Rotation, 'VerticalAlignment','bottom','Color',...

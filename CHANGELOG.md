@@ -1,2 +1,3 @@
 # V0.3
-- Add Changelog 
+- Add changelog 
+- Add support for file or function name as scriptPath 

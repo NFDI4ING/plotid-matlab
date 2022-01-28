@@ -27,16 +27,18 @@ codegen/
 # Simulink autosave extension
 *.autosave
 
+# Data files (all .mat and .h5 files)
+*.mat
+*.h5
+
 # Personal test files
 test*.m
-test*.h5
 cleanUP.m
 
+#test folder
+test_*/*
 
 # files that are created in example.m
-testdata_2.h5
-testdata2.h5
-test_data.mat
 export/*
 PlotID_export/*
 Examples/export/*

@@ -170,8 +170,8 @@ dlgObj.scriptPublished =status;
 dlgObj.userMSG(msg);
 
 % user functions
-[fList,pList] = matlab.codetools.requiredFilesAndProducts(scriptPath);
-if options.CopyUserFCN 
+if options.CopyUserFCN
+   [fList,pList] = matlab.codetools.requiredFilesAndProducts(scriptPath);
    fList = fList(~ismember(fList,scriptPath)); % rmv script from list
    fList = fList(~contains(fList,'config.json')); % rmv config.json from list
    fList = PlotID.removePltIdFiles(fList); % Do not copy files that are part of PlotID
@@ -248,8 +248,9 @@ end
 meta.ProjectID = ID;
 meta.CreationDate = datestr(now);
 meta.MatlabVersion = version;
-meta.ToolboxVersions = pList;
-
+if options.CopyUserFCN  
+    meta.ToolboxVersions = pList;
+end
 % write meta
 metaPath = fullfile(storPath,folderName,'plotID_data.json');
 fid = fopen(char(metaPath),'w');

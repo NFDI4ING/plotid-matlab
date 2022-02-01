@@ -12,10 +12,7 @@ end
 
 [~,filename,ext] = fileparts(SourceFile);
 
-try
-    %old
-    %fid = H5F.create(fullfile(TargetPath,ID,[ID,'_data.h5']));
-    
+try    
     fid = H5F.create(fullfile(TargetPath,[filename,ext]));
     %create External Link to Sourcefile in the Group linkToExternal
     H5L.create_external(['..',SourceFile],'/',fid, SourceFile ,plist_id,plist_id);

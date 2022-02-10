@@ -8,7 +8,7 @@ if ~iscell(filePaths)
     filePaths = {filePaths};
 end
         
-try 
+%try 
     storagePaths = cell(numel(filePaths,1));
     for i = 1:numel(filePaths)
         FileNameAndLocation = filePaths{i};
@@ -70,12 +70,12 @@ try
     end
     status = true;
     msg =([type, ' successfully published']);
-catch
-    status = false;
-    warning([type,' export was not successful'])
-    if exist('errorMSG')
-        error(errorMSG);
-    end 
-end %try
+% catch
+%     status = false;
+%     warning([type,' export was not successful'])
+%     if exist('errorMSG')
+%         error(errorMSG);
+%     end 
+% end %try
 end %function
 

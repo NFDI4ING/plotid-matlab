@@ -26,7 +26,7 @@ function Publish(DataPaths,scriptPath, figure, options)
 %   'ForcePublish' will publish even if one step was not successful (not recommended) 
 
 arguments
-   DataPaths {mustBeDataPath} % location of the data-file(s)
+   DataPaths % location of the data-file(s)
    scriptPath (1,:) {mustBeText} % location of the matlab script
    figure (1,:) {mustBeFigure} % Checks if figure is a figure object
    options.Location {mustBeMember(options.Location ,{'local','exportPath','manual','CI-Test'})} = 'local' % storage path
@@ -37,22 +37,10 @@ arguments
    options.CSV (1,1) {mustBeNumericOrLogical} = true
    options.ShowMessages(1,1) {mustBeNumericOrLogical} = false 
    options.ForcePublish (1,1) {mustBeNumericOrLogical} = false %publish anyway
-   
 end
 
 %% argument validation 
-%catch string and non cell inputs in DataPaths 
-if ~iscell(DataPaths)
-      DataPaths = {DataPaths}; %Cell array
-end
-
 % strings will cause problems, therefore chars are used 
-for i=1:numel(DataPaths)
-    if isstring(DataPaths{i})
-       DataPaths{i} = char(DataPaths{i});
-    end
-end
-
 if isstring(scriptPath)
    scriptPath = char(scriptPath);
 end
@@ -95,6 +83,9 @@ if isempty(ID)
    warning(msg);
 end
 
+%% Create a Datapath object from Input
+dataObj = PlotID.dataPath(DataPaths,ID);
+
 %% read config file
 % there is only one config Object (handleClass)
 configObj = PlotID.config(options.ConfigFileName);
@@ -124,7 +115,7 @@ switch options.Location
         if isfolder(configObj.exportPath)
            storPath = configObj.exportPath;
         else
-           msg = ['Your Export folder ', storPath, newline,...
+           msg = ['Your Export folder ', configObj.exportPath, newline,...
                 'does not exist, check the config file - publishing  not possible!'];         
            dlgObj.error(msg);
         end
@@ -197,9 +188,9 @@ switch options.Method
                 
         % Check if the new plot is based on the original data-set    
             % copy the data(once)
-        for i=1:numel(DataPaths)            
+        for i=1:numel(dataObj.DataPaths)            
             % check if identical file exists (status = 1)
-            [~, idx] = PlotID.fileCompare(DataPaths{i},fList);
+            [~, idx] = PlotID.fileCompare(dataObj.DataPaths{i},fList);
             % create Linked HDF5 files for identical files
             if any(idx)
                 fList.path = fullfile(fList.folder,fList.name);
@@ -215,10 +206,10 @@ switch options.Method
                 end
             else % no identical file exists
                 %Copy the file in data and create the links (if hdf5)
-                [dataPath, status, msg] = PlotID.createFileCopy(DataPaths{i},'data',storPath,ID,'dataCentral');
+                [dataPath, status, msg] = PlotID.createFileCopy(dataObj.DataPaths{i},'data',storPath,ID,'dataCentral');
                 pathToData = strrep(dataPath,currentPath,'');
                 %WIP
-                if contains(DataPaths{i},{'.h5','.hdf5'}) % Linking only for HDF5
+                if contains(dataObj.DataPaths{i},{'.h5','.hdf5'}) % Linking only for HDF5
                    % and create also linked files in the plot folder 
                    linkedHDFPath = fullfile(storPath,folderName);
                    [status] = PlotID.createLinkedHDF5(pathToData,linkedHDFPath);
@@ -228,7 +219,7 @@ switch options.Method
         clear DataFolderName 
     case 'individual'
         % Create a copy of the research data    
-        [~, status, msg] = PlotID.createFileCopy(DataPaths,folderName,storPath,ID, 'data');
+        [~, status, msg] = PlotID.createFileCopy(dataObj.DataPaths,folderName,storPath,ID, 'data');
 end
 %temporary:
 dlgObj.rdFilesPublished = status;
@@ -282,11 +273,13 @@ if dlgObj.success || options.ForcePublish
     end
     status = movefile(oldPath,newPath); %rename directory
 end
+% delete tmp data
+dataObj.cleanTmpFile();
 
 %% CSV export
 if options.CSV
   T = table();
-  T.research_Data = DataPaths'; T.PlotID(:) = {ID};
+  T.research_Data = dataObj.DataPaths'; T.PlotID(:) = {ID};
   T.Author(:) = {configObj.configData.Author};
   T.Script_Name(:) = {scriptPath};
   T.Storage_Location(:) = {newPath};
@@ -310,17 +303,5 @@ function tf = mustBeFigure(h)
   tf = strcmp(get(h, 'type'), 'figure') & isa(h, 'matlab.ui.Figure');  
 end
 
-function mustBeDataPath(DataPaths)
-%checks if input is a valid DataPath object
-  if ~iscell(DataPaths)
-      DataPaths = {DataPaths};
-  end
-  
-  tf = ~isfile(DataPaths);
-  if any(tf)
-     eidType = 'mustBeDataPath:notaValidFilePath';
-     msgType = 'DataPaths must contain file-path(s)';
-     throwAsCaller(MException(eidType,msgType))
-  end
-end
+
 

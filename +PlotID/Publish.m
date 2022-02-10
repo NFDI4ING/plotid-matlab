@@ -315,12 +315,8 @@ function mustBeDataPath(DataPaths)
   if ~iscell(DataPaths)
       DataPaths = {DataPaths};
   end
-  tf = zeros(1,numel(DataPaths)); 
   
-  for i=1:numel(DataPaths) 
-    tf(i) = ~isfile(DataPaths{i});
-  end
-  
+  tf = ~isfile(DataPaths);
   if any(tf)
      eidType = 'mustBeDataPath:notaValidFilePath';
      msgType = 'DataPaths must contain file-path(s)';

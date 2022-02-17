@@ -68,6 +68,7 @@ PlotID.Publish(locations,scriptPath, fig2)
 % ---------------------------------
 %% Further examples and help
 % You find more examples in the Examples folder:
+%   - Passing Variables 
 %   - Advanced usage 
 %   - Working with HDF5-files
 %   - Using a central data folder

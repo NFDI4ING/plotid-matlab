@@ -24,8 +24,8 @@ plot(x,y,'-k'); box off; set(gca, 'TickDir', 'out', 'YLim', [0,4]);
 
 s.x =x; s.y=y; % Save both variables in struct s
 
-% Build the locations cell with the struct and one path
-locations =  {s,'test_data.mat'}; 
+% Build the locations cell with the struct and one path or an array of paths
+locations =  {s,datapath}; 
 
 %call publish
 PlotID.Publish(locations,scriptPath, fig1)

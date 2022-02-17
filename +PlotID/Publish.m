@@ -2,20 +2,21 @@ function Publish(DataPaths,scriptPath, figure, options)
 %%Publish(DataPaths,scriptPath, ID, figure, options) saves plot, data and measuring script 
 %
 %   DataPaths contains the path(s) to the research data, for multiple files
-%   use a cell array
+%   use a cell array or ONE struct of variables (only the first struct will
+%   be exported)
 %   scriptPath contains the path to the script, this can be provided with
 %   the simple call of scriptPath = [mfilename('fullpath'),'.m']
 %
 %   Options:
 %   Location sets the storage location. 'local' sets the storage location
 %   to the current folder (an export folder will be created), 'manual' opens
-%   a explorer window, where you can choose the folder. If you define a export
-%   path in the config file, this will used per defaul (exportPath).
+%   an explorer window, where you can choose the folder. If you define a export
+%   path in the config file, this will used per default (exportPath).
 %   remote path, that is defined in the config file.
 %   Two Methods are implemented 'individual' stores the data for
 %   each plot while 'centralized' uses a data folder and uses reference links
 %   to the original data (hdf5 only).
-%   'ParentFolder' is the folder Name where the exported data is stored if an
+%   'ParentFolder' is the folder name where the exported data is stored if an
 %   path is used, PlotId will use this path as storagePath
 %   'ConfigFileName' is needed for handling multiple config files (see example)
 %   'CSV' turns a summary table of all exports on or off 
@@ -26,7 +27,7 @@ function Publish(DataPaths,scriptPath, figure, options)
 %   'ForcePublish' will publish even if one step was not successful (not recommended) 
 
 arguments
-   DataPaths % location of the data-file(s)
+   DataPaths % location of the data-file(s) and/or ONE struct of variables
    scriptPath (1,:) {mustBeText} % location of the matlab script
    figure (1,:) {mustBeFigure} % Checks if figure is a figure object
    options.Location {mustBeMember(options.Location ,{'local','exportPath','manual','CI-Test'})} = 'local' % storage path

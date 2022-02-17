@@ -9,6 +9,7 @@ if ~isfolder(tmpDir)
 end
 obj.tmpPath = fullfile(tmpDir,[obj.ID,'_vars.mat']); 
 
+% save only the first struct (intended) 
 struct = obj.DataPaths{isStruct};
 save(obj.tmpPath,'-struct','struct');
 

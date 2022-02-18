@@ -66,7 +66,7 @@ classdef dataPath < handle
         
         function cleanTmpFile(obj)
             if ~isempty(obj.tmpPath)
-                delete(obj.tmpPath); 
+                delete(obj.tmpPath{:}); 
             end
         end
 

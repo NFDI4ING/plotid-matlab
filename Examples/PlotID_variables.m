@@ -15,10 +15,9 @@ plot(x,y,'-k'); box off; set(gca, 'TickDir', 'out', 'YLim', [0,4]);
 
 %%  ----  2. Publishing -----
 % You can pass an abitrary number of variables to Publish.
-% IMPORTANT: they must be collected and passed in ONE struct
-% if multiple structs are passed, only the first one will be stored!
+% Passing multiple structs will create multiple data files.
 % You can additionally add datapaths and combine the methods.
-% Passing multiple structs
+
 
 %Example: Passing the variables x,y to publish
 

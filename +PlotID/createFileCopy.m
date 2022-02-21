@@ -29,6 +29,8 @@ end
             case 'userFcn'
                 %keep original name
                 newfile = sprintf([name,ext]);
+            case {'class','toolbox'}
+                newfile = name; % copy whole folder
             otherwise 
                 error([type,' is not a valid type for createFileCopy'])
         end %switch 

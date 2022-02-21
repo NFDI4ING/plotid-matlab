@@ -9,15 +9,24 @@ if ~isfolder(tmpDir)
 end
 obj.tmpPath = fullfile(tmpDir,[obj.ID,'_vars.mat']); 
 
-% save only the first struct (intended) 
-struct = obj.DataPaths{isStruct};
-save(obj.tmpPath,'-struct','struct');
+% save each of the structs 
+for i=1:numel({obj.DataPaths{isStruct}})
+    struct = obj.DataPaths{isStruct};
+    if i==1
+        save(obj.tmpPath,'-struct','struct');
+        obj.tmpPath = {obj.tmpPath};
+    else
+        tmpPath = fullfile(tmpDir,[obj.ID,'_vars',num2str(i),'.mat']);
+        save(tmpPath,'-struct','struct');
+        obj.tmpPath{end+1}=tmpPath;
+    end
+end
 
 % remove variable from Datapath
 obj.DataPaths(isStruct) = [];
 % add tmppath as Datapath
 
-obj.DataPaths{end+1} = obj.tmpPath;
+obj.DataPaths = horzcat(obj.DataPaths, obj.tmpPath);
 
 end
 

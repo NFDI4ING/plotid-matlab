@@ -24,6 +24,8 @@ arguments
     options.Position (1,2) {mustBeVector} = [1,0.4] % default for east
     options.Rotation (1,1) {mustBeReal} = NaN
     options.ConfigFileName (1,:) {mustBeText} = 'config.json'
+    options.QRcode (1,1) {mustBeNumericOrLogical} = false %experimental
+    options.QRsize (1,1) {mustBeNonnegative} = 0.15 % size of the QRCode
 end
 
 if isempty(options.ProjectID)
@@ -73,16 +75,25 @@ IDs = cell(numel(figs),1);
 for n = 1:numel(figs)
     IDs{n} = PlotID.CreateID; % Create ID
     IDs{n} = [options.ProjectID,'-',IDs{n}]; % add options.ProjectID
-    axes = get(figs(n),'CurrentAxes'); % Axes object for text annotation
+    pltAxes = get(figs(n),'CurrentAxes'); % Axes object for text annotation
     % Limits for relative Positioning
-    ylim =get(axes,'YLim');
-    xlim =get(axes,'XLim');
+    ylim =get(pltAxes,'YLim');
+    xlim =get(pltAxes,'XLim');
     %ID
     position = [options.Position(1), options.Position(2)];
-    text(axes,position(1),position(2), IDs{n},'Fontsize',options.Fontsize,...
+    t=text(pltAxes,position(1),position(2), IDs{n},'Fontsize',options.Fontsize,...
     'Rotation',Rotation, 'VerticalAlignment','bottom','Color',...
         options.Color,'BackgroundColor','w', 'Units', 'normalized');
-    set(figs(n),'Tag', IDs{n});    
+    set(figs(n),'Tag', IDs{n}); 
+
+    if options.QRcode
+        % this should be seen and use as a proof of concept
+        qrCode = PlotID.plotQR(IDs{n});
+        size = options.QRsize;
+        axes('Position',[position(1)-.05 position(2)+0.1 size size]);
+        imshow(qrCode);
+        t.Visible = 'off';
+    end
 end
 
 if numel(figs) == 1

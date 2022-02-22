@@ -1,5 +1,5 @@
 function img = plotQR(data, size)
-%QR reads a QR code from qrserver
+%QR reads a QR code from qrserver (depends on API)
 % created by J.Stifter
     arguments
         data {mustBeTextScalar} = 'example';

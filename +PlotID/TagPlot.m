@@ -24,8 +24,8 @@ arguments
     options.Position (1,2) {mustBeVector} = [1,0.4] % default for east
     options.Rotation (1,1) {mustBeReal} = NaN
     options.ConfigFileName (1,:) {mustBeText} = 'config.json'
-    options.QRcode (1,1) {mustBeNumericOrLogical} = false %experimentally
-    options.QRsize (1,1) {mustBeNonnegative} = 0.15
+    options.QRcode (1,1) {mustBeNumericOrLogical} = false %experimental
+    options.QRsize (1,1) {mustBeNonnegative} = 0.15 % size of the QRCode
 end
 
 if isempty(options.ProjectID)
@@ -87,6 +87,7 @@ for n = 1:numel(figs)
     set(figs(n),'Tag', IDs{n}); 
 
     if options.QRcode
+        % this should be seen and use as a proof of concept
         qrCode = PlotID.plotQR(IDs{n});
         size = options.QRsize;
         axes('Position',[position(1)-.05 position(2)+0.1 size size]);

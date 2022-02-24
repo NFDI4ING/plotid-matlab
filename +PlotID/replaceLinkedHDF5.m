@@ -6,8 +6,6 @@ function replaceLinkedHDF5(linkedFilepath)
 %   Filepath is the location of the File that contains the link. The
 %   filepath to the linked data has to be present in the file itself.
 
-
-
 %% Check whether the only Objects present are links
 h5inf = h5info(linkedFilepath);
 

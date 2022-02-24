@@ -1,6 +1,10 @@
 function [status, msg] = centralized(storPath, dataObj, folderName)
-%centralized stores the research files in a centrelized folder. Linked
-%files are created for subsequent folders (HDF5 only).
+% CENTRALIZED stores the research files in a centrelized folder.
+%   Linked files are created for subsequent folders (HDF5 only).
+%
+%   storPath for the Data
+%   dataObj contains tha data related information
+%   folderName is the Name of the storage Folder
 msg = '';
 warning(['Linked HDF5 can only be moved with their ',...
     'respective master files in the ', dataObj.dataFolderName, ' folder.']);

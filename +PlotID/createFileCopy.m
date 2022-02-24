@@ -1,7 +1,10 @@
 function [storagePaths, status, msg] = createFileCopy(filePaths,folderName,storPath,ID,type)
-% Creates a copy of the files (can be used for multiple paths in a cell array)
-% folderName is the name of the exporting folder
-% returns the storage paths were files were stored
+% createFileCopy Creates a copy of the files (can be used for multiple
+% paths in a cell array) 
+%   
+%   folderName is the name of the exporting folder
+%   returns the storage paths were files were stored
+%   type switches the mode depending on the data type
     
 if ~iscell(filePaths)
     %fixes Issue if filepath is a char and not a cell array

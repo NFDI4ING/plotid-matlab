@@ -1,7 +1,11 @@
 function pList = copyUserFCN(scriptPath, folderName, storPath, ID)
-%COPYUSERFCN copies all user functions, classes and toolboxes that are used
-%by the base script (scriptpath).
-% folderName, storPath and ID are required for createfilecopy
+% COPYUSERFCN copies all user functions, classes and toolboxes that are used
+% by a script (scriptpath).
+%
+%   All toolboxes and classes are copied as a whole.
+%   folderName, storPath and ID are required for createfilecopy
+%   see also createFileCopy
+
    [fList,pList] = matlab.codetools.requiredFilesAndProducts(scriptPath);
    fList = fList(~ismember(fList,scriptPath)); % rmv plot script itself from list
    fList = fList(~contains(fList,'config.json')); % rmv config.json from list

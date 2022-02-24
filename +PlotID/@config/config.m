@@ -22,7 +22,7 @@ classdef config < handle
             %   wizard is started by the catch block
             obj.configFileName = configFileName;
             try %Validity Check
-              tmp = what("PlotID");
+              tmp = what("+PlotID");
               tmp = strrep(tmp.path,'+PlotID','');
               defaultConfigPath = fullfile(tmp,obj.configFileName);
               if isfile(defaultConfigPath)

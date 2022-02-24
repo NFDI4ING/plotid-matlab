@@ -3,7 +3,7 @@
 % please run Initilisation.m before first time use
 
 %% Clear and set environment
-clear; clc; close all;
+clearEnv; % contains clear clc, close all
 addpath('Examples');
 
 %% Data (only necessary for this example)

@@ -57,7 +57,7 @@ end
 
 % find scriptpath
 if ~isfile(scriptPath)
-    scriptPath= which(['/',scriptPath]);
+    scriptPath= which(scriptPath);
     if ~isfile(scriptPath)
         msg = ['Script path: ',scriptPath, ' not found on matlab path', newline, ...
             '- check spelling or us a path']; 

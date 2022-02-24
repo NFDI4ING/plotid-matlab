@@ -23,3 +23,11 @@ plot(x.^2,y,'-r');
 [fig2, ID] = PlotID.TagPlot(fig2);
 
 PlotID.Publish(datapath,scriptPath, fig2, 'Method','centralized')
+
+%% Note:
+% If you rerun this script PlotId will tell you that a identical named (but
+% not binary idetical) file exists in the data folder. This is intended,
+% due protect the user from overwritting non (binary) identical files. The
+% reason for this is that two hdf files with the same data are not idetical
+% when recreated (see line 11). Usually you would use an existing file
+% without changing it.

@@ -6,7 +6,8 @@ classdef dataPath < handle
     properties (SetAccess = protected)
         DataPaths (1,:) cell % dataPaths
         tmpPath  % path to TMP files 
-        ID %ID
+        ID %PlotID
+        dataFolderName = 'data' %name for the data folder when using centralized
     end
     
     methods

@@ -1,4 +1,7 @@
-# V0.3
+# V1.0 RC1
 - Add changelog 
 - Add support for file or function name as scriptPath 
-- Fix a Bug in HDF linking 
+- Add support for  passing Variables in publish
+- Move centralized method in fuction
+- Improve usability
+- Improve documentation

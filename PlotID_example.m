@@ -53,6 +53,7 @@ fig2 = figure; plot(x,y,'-k'); box off; set(gca, 'TickDir', 'out', 'YLim', [0,4]
 % Publish(DataPaths,scriptPath, figure, options)
 
 % Path of the m.script that you use for creating your plot.
+% note: mfilename only works if called from within a script or function
 scriptPath = [mfilename('fullpath'),'.m']; 
 
 % file paths of the datasets used for the plot (don't forget the extension) 
@@ -63,11 +64,12 @@ locations =  datapath;
 %call publish
 PlotID.Publish(locations,scriptPath, fig2)
 
-% Your plot, script and all the data that your provide are now published.
+% Your plot, script and all the data that you provided are now published.
 
 % ---------------------------------
 %% Further examples and help
 % You find more examples in the Examples folder:
+%   - Passing Variables
 %   - Advanced usage 
 %   - Working with HDF5-files
 %   - Using a central data folder

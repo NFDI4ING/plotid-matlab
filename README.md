@@ -29,8 +29,10 @@ The **ProjectID** is your custom project number, it well be the prefix of the ID
 `PlotID.Publish(DataPaths,scriptPath,  figure, options)`
 
 `scriptPath` contains either the path to the script, this can be provided with the simple call of `scriptPath = [mfilename('fullpath'),'.m']` or the script or function name that is used for creating your plot. \
-`DataPaths` contains the path(s) to the research data, for multiple files you can use a cell array (they must be at the path). \
+`DataPaths` contains the path(s) to the research data, for multiple files you can use a cell array (We recommend using absolute paths). It is also possible to pass an arbitrary number of variables as struct.  \
 `figure` is the figure that should be published.
+
+**Please take also a look on the examples provided in the Example folder**.
  
 
 # PlotID.TagPlot()
@@ -46,12 +48,20 @@ you find the options for TagPlot below. The data type is in curled braces and th
 
 - ProjectID  {mustBeText}= '' 
 - Fontsize {mustBeInteger} = 8 
+- Color  {mustBeNonnegative} = 0.65*[1 1 1] 
 - Location  {mustBeText} = 'east'
 - Position  {mustBeVector} = [1,0.4] 
--  Rotation  {mustBeInteger} = 0  
+- DistanceToAxis {mustBeReal} = .02 
+- Rotation  {mustBeInteger} = 0  
+- PinToLegend {mustBeNumericOrLogical} = false 
+- QRcode  {mustBeNumericOrLogical} = false 
+- QRsize {mustBeNonnegative} = 0.15
 
 `options.ProjectID` is the project number (string or char), if empty the ID from the config file is used
 The ID is placed on the 'east' of the figure per default, if you want it somwhere else, use the `'Location'` option. 'north', 'east', 'south', 'west' are predefined, otherwise use the `'custom'` option and provide the desired 'Position'  as a vector relative to your x- and y-axis limits `[relX, relY]` .
+
+`options.PinToLegend` pins the ID to the figure's legend. If no legend was defined, plotID will create one.
+
 </details>
 
 ## CreateID()
@@ -72,7 +82,9 @@ FriendlyID Changes the Hex Number to a human friendly *datetime* and *dateStr*. 
 # PlotID.Publish() 
 `Publish(DataPaths,scriptPath, figure, options)` \
 Publishes saves plot, data and measuring script 
-Location sets the storage location. 'local' sets the storage location  to the current folder (an export folder will be created), 'server' is a remote path, that is defined in the config file. Two Methods are implemented 'individual' stores the data for each plot while 'centralized' uses a data folder and uses reference links to the original data (hdf5 only). ParentFolder is the folder Name where the exported data is stored if a path is used, PlotId will use this path a storagePath
+Location sets the storage location. 'local' sets the storage location to the current folder (an export folder will be created), 'manual' opens an explorer window, where you can choose the desired folder. If you define a export path in the config file, this will used per default (exportPath).
+
+Two Methods are implemented 'individual' stores the data for each plot while 'centralized' uses a data folder and uses reference links to the original data (hdf5 only). ParentFolder is the folder name where the exported data is stored if a path is used, PlotId will use this path a storagePath.
 
 <details><summary>detailed description</summary>
 
@@ -156,5 +168,6 @@ you need to provide the name of your custom config file to tagplot as well as to
 The authors would like to thank the Federal Government and the Heads of Government of the Länder, as well as the Joint Science Conference (GWK), for their funding and support within the framework of the NFDI4Ing consortium. Funded by the German Research Foundation (DFG) - project number 442146713.
 
 # Known Issues
+**Closed figure will cause error** Please do not cloase the figure, MATLAB deletes the object if you do so.
 # FAQs
 

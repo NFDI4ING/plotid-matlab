@@ -167,51 +167,8 @@ end
 %% Research data handling
 switch options.Method
     case 'centralized' 
-        DataFolderName = 'data';
-        % check if data folder exists
-        if ~isfolder(fullfile(storPath,DataFolderName))
-            mkdir(fullfile(storPath,DataFolderName));
-        end
-        % to get relative Paths
-        currentPath = fullfile(storPath);
+        [status, msg] = PlotID.centralized(storPath, dataObj, folderName);
         
-        %list all files
-        fList = dir(fullfile(storPath,DataFolderName, ['**',filesep,'*.*']));
-        %get list of files and folders in any subfolder
-        fList = fList(~[fList.isdir]);  %remove folders from list
-        fList = struct2table(fList);
-                
-        % Check if the new plot is based on the original data-set    
-            % copy the data(once)
-        for i=1:numel(dataObj.DataPaths)            
-            % check if identical file exists (status = 1)
-            [~, idx] = PlotID.fileCompare(dataObj.DataPaths{i},fList);
-            % create Linked HDF5 files for identical files
-            if any(idx)
-                fList.path = fullfile(fList.folder,fList.name);
-                sourcePath = fList{idx,'path'};
-                if ~iscell(sourcePath)
-                    sourcePath = {sourcePath};
-                end
-                relativeSourcePath = strrep(sourcePath,currentPath,'');
-                                
-                if contains(sourcePath,{'.h5','.hdf5'}) % Linking only for HDF5
-                    linkedHDFPath = fullfile(storPath,folderName);
-                    PlotID.createLinkedHDF5(relativeSourcePath{1,1},linkedHDFPath);
-                end
-            else % no identical file exists
-                %Copy the file in data and create the links (if hdf5)
-                [dataPath, status, msg] = PlotID.createFileCopy(dataObj.DataPaths{i},'data',storPath,ID,'dataCentral');
-                pathToData = strrep(dataPath,currentPath,'');
-                %WIP
-                if contains(dataObj.DataPaths{i},{'.h5','.hdf5'}) % Linking only for HDF5
-                   % and create also linked files in the plot folder 
-                   linkedHDFPath = fullfile(storPath,folderName);
-                   [status] = PlotID.createLinkedHDF5(pathToData,linkedHDFPath);
-                end  %if
-            end %if
-        end %for
-        clear DataFolderName 
     case 'individual'
         % Create a copy of the research data    
         [~, status, msg] = PlotID.createFileCopy(dataObj.DataPaths,folderName,storPath,ID, 'data');

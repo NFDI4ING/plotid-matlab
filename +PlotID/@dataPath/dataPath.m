@@ -1,5 +1,5 @@
 classdef dataPath < handle
-    %DATAPATH stores the datapaths to the research data
+    % DATAPATH stores the datapaths to the research data
     %   usage of a class is neccessary to support variables, argument
     %   validation and storing variables as tempory files
     

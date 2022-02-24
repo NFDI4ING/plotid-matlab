@@ -1,19 +1,19 @@
 classdef userDLG
-    %userDLG the userDLG Class is responsible for the user dialog
+    % userDLG the userDLG Class is responsible for the user dialog
     %   error handeling, user messages and warnings will be provided from
     %   this class, depending on the user options and error type.
     %   This reduces messaging overhead and code length in PlotID.Publish()
     
     properties
-        configError = false
-        scriptPublished = false
-        rdFilesPublished = false
-        figurePublished = false
-        msg = ''        
+        configError = false % error state of reading the config
+        scriptPublished = false % error state of publishing the script
+        rdFilesPublished = false  % error state of publishing the research data
+        figurePublished = false  % error state of publishing the figure
+        msg = ''        % message to the user
     end
     
     properties (SetAccess = protected)        
-        success = false
+        success = false % product of all states
         showMessages {mustBeNumericOrLogical}
         forcePublish {mustBeNumericOrLogical}
         ID %plotID

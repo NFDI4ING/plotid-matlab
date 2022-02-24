@@ -1,7 +1,7 @@
 classdef config < handle
-    %CONFIG class handles methods and attributes related to the config
+    % CONFIG class handles methods and attributes related to the config
     %file
-    %handle class used for dynamicy property updates
+    %   handle class used for dynamicy property updates
       
     properties (SetAccess = private)
         mandatoryFields = {'Author', 'ProjectID'} 

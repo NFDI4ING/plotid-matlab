@@ -1,5 +1,5 @@
 function [figs, IDs] = TagPlot(figs, options)
-%TagPlot adds IDs to figures
+% TagPlot adds IDs to figures
 %   The ID is placed visual on the figure window and as Tag (property of figure)
 %   TagPlot can tag multiple figures at once.
 %   If a single Plot is tagged IDs is a char, otherwise it is a cell array of

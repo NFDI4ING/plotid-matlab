@@ -1,9 +1,10 @@
 function [status, id] = fileCompare(filename,fileList)
-%% fileCompare checks if file1 is (binary) identical to a file in filelist
+% fileCompare checks if file1 is (binary) identical to a file in filelist
 % it returns a status and the id of the identical file
-% the functions uses the java libraries from matlab for windows systems 
-% or the unix function diff 
-% because of performance issues with windows system calls in matlab
+%
+%   the functions uses the java libraries from matlab for windows systems
+%   or the unix function diff because of performance issues with windows
+%   system calls in matlab
 
 if isempty(fileList)
    % no comparison necessary

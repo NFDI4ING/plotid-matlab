@@ -1,4 +1,4 @@
-clear; close all; clc;
+clearEnv;
 %%  multiple plots from the same data-set (centralized method)
 % A central data folder is used for saving the research data files, the
 % subfolders contain linked hdf5-files (if hdf5 is used) otherwise the data

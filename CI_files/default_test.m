@@ -2,8 +2,6 @@ function [result] = default_test()
 %default_test() This is a simple test if Plot ID works for the default settings
 %   Detailed explanation goes here
 
-clear; clc; close all;
-
 % set path
 % starting path of gitlab runner is in CI_files
 if contains(pwd,'CI_files')

@@ -36,8 +36,8 @@ function [fListClean] = removePltIdFiles(fList)
     PltID_classlist = packageContent.classes;
     
     % Class Methods need to be listed in an additional function
-    Class_flist = cell(1,numel(packageContent.classes)); %preallocate 
-    for i=1:numel(packageContent.classes)
+    Class_flist = cell(1,numel(PltID_classlist)); %preallocate 
+    for i=1:numel(PltID_classlist)
         temp = what(['PlotID',filesep,'@',PltID_classlist{i}]);
         Class_flist{i} = temp.m; 
     end

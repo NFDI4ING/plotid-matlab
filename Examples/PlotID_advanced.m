@@ -1,4 +1,4 @@
-clear; close all; clc;
+clearEnv;
 %%  Tag and export multiple plots
 % here the work flow for tagging and exporting multiple plots is shown
 

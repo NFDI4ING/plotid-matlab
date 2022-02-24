@@ -1,7 +1,7 @@
-clear; clc; close all;
+clearEnv;
 %% Example Script - How to pass Variables
 % This script how to pass variables instead or additional to the DataPaths
-
+addpath('Examples');
 %% Data (only necessary for this example)
 [x, y, datapath] = createExampleData('matlab');
 scriptPath = mfilename('fullpath');

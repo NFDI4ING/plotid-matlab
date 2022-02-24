@@ -1,10 +1,10 @@
-clear; close all; clc;
+clearEnv;
 %%  Tag the plot with a QR code (experimental)
 % here the work flow for tagging the plot with a QR code is shown
 % the content of the qr code is the ID
 
 % plots and data
-fig(1) = figure;
+fig = figure;
 [x1, y1, datapath1] = createExampleData('matlab');
 plot(x1,y1,'-b'); box off; hold on; set(gca, 'TickDir', 'out', 'YLim', [0,4]);
 

@@ -1,8 +1,8 @@
 #Based on STFS Workshop
 stages:
-    - Run
-Test Code:
-    stage: Run
+    - Testing
+Default Test:
+    stage: Testing
     tags:
         - matlab
         - bash
@@ -10,6 +10,24 @@ Test Code:
         - cd ./CI_files
         - chmod +x ./runner_linux.sh
         - ./runner_linux.sh
+        - cat ./log.txt
+    artifacts:
+        paths:
+         - ./CI_files/log.txt
+         - ./CI_files/matlab_log.txt
+
+        when: always
+        expire_in: 1 week
+
+Example Test:
+    stage: Testing
+    tags:
+        - matlab
+        - bash
+    script:
+        - cd ./CI_files
+        - chmod +x ./run_example_test.sh
+        - ./run_example_test.sh
         - cat ./log.txt
     artifacts:
         paths:

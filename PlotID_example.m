@@ -3,8 +3,8 @@
 % please run Initilisation.m before first time use
 
 %% Clear and set environment
-clearEnv; % contains clear clc, close all
 addpath('Examples');
+clearEnv; % contains clear clc, close all
 
 %% Data (only necessary for this example)
 [x, y, datapath] = createExampleData('matlab');

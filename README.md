@@ -14,10 +14,10 @@ Feel free to give feedback and feature requests or to take part in the developme
 **First use:**
 1. Put your PlotID folder in you [userpath](https://uk.mathworks.com/help/matlab/ref/userpath.html) on Windows this is 
 `C:\Users\USERNAME\Documents\MATLAB`. \
-When using a diffrent folder, make sure the folder is on your [search path](https://uk.mathworks.com/help/matlab/matlab_env/add-remove-or-reorder-folders-on-the-search-path.html).
+When using a different folder, make sure the folder is on your [search path](https://uk.mathworks.com/help/matlab/matlab_env/add-remove-or-reorder-folders-on-the-search-path.html).
 
 2. Run `Initialisation.m` and follow the command line instructions.\
-The **ProjectID** is your custom project number, it well be the prefix of the ID created by `PlotID` (e.g. JL-001).  Save your config file.
+The **ProjectID** is your custom project number, it will become the prefix of the ID created by `PlotID` (e.g. JL-001).  Save your config file.
 
 **Intended use:**\
 `PlotID` works in two Steps:
@@ -168,6 +168,6 @@ you need to provide the name of your custom config file to tagplot as well as to
 The authors would like to thank the Federal Government and the Heads of Government of the Länder, as well as the Joint Science Conference (GWK), for their funding and support within the framework of the NFDI4Ing consortium. Funded by the German Research Foundation (DFG) - project number 442146713.
 
 # Known Issues
-**Closed figure will cause error** Please do not cloase the figure, MATLAB deletes the object if you do so.
+**Closed figure will cause error** Please do not close the figure, MATLAB deletes the object if you do so.
 **Centralized Method does not work on Linux systems**
 

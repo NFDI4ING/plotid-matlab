@@ -8,10 +8,10 @@ function Publish(DataPaths,scriptPath, figure, options)
 %   the simple call of scriptPath = [mfilename('fullpath'),'.m']
 %
 %   Options:
-%   Location sets the storage location. 'local' sets the storage location
+%   'Location' sets the storage location. 'local' sets the storage location
 %   to the current folder (an export folder will be created), 'manual' opens
-%   an explorer window, where you can choose the folder. If you define a export
-%   path in the config file, this will used per default (exportPath).
+%   an user interface win you can choose the folder. If you define an export
+%   path in the config file, it will be used as default (exportPath).
 %   remote path, that is defined in the config file.
 %   Two Methods are implemented 'individual' stores the data for
 %   each plot while 'centralized' uses a data folder and uses reference links
@@ -41,10 +41,7 @@ arguments
 end
 
 %% argument validation 
-% strings will cause problems, therefore chars are used 
-if isstring(scriptPath)
-   scriptPath = char(scriptPath);
-end
+
 
 %catch multiple figures in fig
 if numel(figure) > 1
@@ -55,21 +52,41 @@ if numel(figure) > 1
     warning(msg);
 end
 
-% find scriptpath
-if ~isfile(scriptPath)
-    scriptPath= which(scriptPath);
-    if ~isfile(scriptPath)
-        msg = ['Script path: ',scriptPath, ' not found on matlab path', newline, ...
-            '- check spelling or us a path']; 
-        error(msg);
-    end
+% convert single path to cell and handle cell array
+if isstring(scriptPath) && ischar(scriptPath)
+    scriptPath={scriptPath};
 end
 
-% catch missing .m extension
-[~,~, scriptExt] = fileparts(scriptPath);
-if isempty(scriptExt)
-    scriptPath = [scriptPath,'.m'];
+% if it was string before, its a cell now, otherwise continue with elements
+if ~iscellstr(scriptPath) 
+   msg = ['Could not recognize script path as character array'];
+   error(msg)
 end
+
+for i=1:length(scriptPath)
+    % strings will cause problems, therefore chars are used 
+    if isstring(scriptPath{i})
+        scriptPath{i}= char(scriptPath{i});
+    end
+
+    % find scriptpath        
+    if ~isfile(scriptPath{i})
+        scriptPath{i}= which(scriptPath{i});
+        if ~isfile(scriptPath{i})
+            msg = ['Script path: ',scriptPath{i}, ' not found on matlab path', newline, ...
+                '- check spelling or us a path']; 
+            error(msg);
+        end
+    end
+    % catch missing .m extension
+    [~,~, scriptExt] = fileparts(scriptPath{i});
+    if isempty(scriptExt)
+        scriptPath{i} = [scriptPath{i},'.m'];
+    end
+
+end
+
+
 
 %get ID from Figure
 ID = figure.Tag;
@@ -109,7 +126,7 @@ switch options.Location
             storPath = options.ParentFolder;
         else
             % use the script path as export path
-            scriptLocation = fileparts(scriptPath);
+            scriptLocation = fileparts(scriptPath{1});
             storPath = fullfile(scriptLocation,options.ParentFolder);
         end    
     case 'exportPath' 
@@ -155,7 +172,7 @@ disp(['publishing of ', ID, ' started']);
 
 %% Create a copy of the script and user functions(optional)
 % script
-[~, status, msg] = PlotID.createFileCopy({scriptPath},folderName,storPath,ID, 'script');
+[~, status, msg] = PlotID.createFileCopy(scriptPath,folderName,storPath,ID, 'script');
 dlgObj.scriptPublished =status;
 dlgObj.userMSG(msg);
 

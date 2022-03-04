@@ -46,6 +46,11 @@ if isstring(scriptPath)
    scriptPath = char(scriptPath);
 end
 
+% ensure ParentFolder has no trailing fileseperator
+if contains(options.ParentFolder(end),filesep)
+    options.ParentFolder(end)='';
+end
+
 %catch multiple figures in fig
 if numel(figure) > 1
     figure = figure(1);

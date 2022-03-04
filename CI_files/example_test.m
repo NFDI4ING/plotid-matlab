@@ -22,7 +22,7 @@ end
 
 
 exampleList = {'PlotID_example','PlotID_advanced',...
-     'PlotID_QRcode', 'PlotID_variables' };
+     'PlotID_QRcode', 'PlotID_centralized','PlotID_variables'};
 
 
 % initialise

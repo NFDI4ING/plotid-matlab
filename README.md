@@ -169,5 +169,4 @@ The authors would like to thank the Federal Government and the Heads of Governme
 
 # Known Issues
 **Closed figure will cause error** Please do not cloase the figure, MATLAB deletes the object if you do so.
-**Centralized Method does not work on Linux systems**
 

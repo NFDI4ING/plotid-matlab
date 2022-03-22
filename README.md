@@ -125,6 +125,16 @@ The config file is a JSON-File. The config file stores user data and options of 
 ## Define an export path
 If you define an export path in the config.json this path is used as location for the exported data.
 
+## Example config.json
+
+```
+{
+  "Author": "Name",
+  "ProjectID": "XYZ01",
+  "ExportPath": "C:\\project\\plot_ID"
+}
+```
+
 ## Store custom options for Publish
 **add custom publish options to the config file** \
 you can define your custom options for publish in the config file. **Important:** They will always have priority against Name-Value pairs!
@@ -139,7 +149,7 @@ This method adds the default config to your config file
 configObj.addPublishOptions('default');
 ```
 
-You can change the options in the json file, but be carefull no argumentValidation will be done on options from the config file!
+You can change the options in the json file, but be careful no argumentValidation will be done on options from the config file!
 
 ## Working with multiple (project dependend) config files
 
